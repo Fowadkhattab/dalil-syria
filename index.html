@@ -1,95 +1,558 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#146b43">
-  <meta name="description" content="دليل سوريا — دليل المحلات والخدمات والمطاعم والعقارات والسيارات في المحافظات السورية.">
-  <meta property="og:title" content="دليل سوريا | معاً نبني سوريا أجمل">
-  <meta property="og:description" content="اكتشف المحلات والخدمات في سوريا من مكان واحد.">
-  <meta property="og:type" content="website">
-  <title>دليل سوريا | معاً نبني سوريا أجمل</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="./icon-192.svg" type="image/svg+xml">
-  <style>
-    :root{--green:#146b43;--deep:#0c3928;--red:#c93636;--ink:#17231d;--muted:#68756e;--cream:#f6f8f5;--line:#e4ebe5}
-    *{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
-    a{color:inherit;text-decoration:none}.top{background:var(--deep);color:#fff;padding:9px 5%;font-size:13px;text-align:center}
-    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-    .nav{max-width:1120px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--green)}
-    .flag{width:37px;height:26px;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 5px #0002}
-    .flag i{height:33.33%;display:block}.flag i:nth-child(1){background:#16834f}.flag i:nth-child(2){background:#fff;position:relative}.flag i:nth-child(2):after{content:"★ ★ ★";position:absolute;inset:0;text-align:center;color:#c93636;font-size:10px;line-height:9px;letter-spacing:1px}.flag i:nth-child(3){background:#202020}
-    .navlinks{display:flex;gap:18px;color:#46534b;font-size:14px}.navlinks a:hover{color:var(--green)}
-    .hero{position:relative;isolation:isolate;overflow:hidden;background:#123d2c url('./hero-syria.jpg') center 48%/cover no-repeat;color:#fff;padding:76px 20px 55px;text-align:center;min-height:470px;display:flex;align-items:center}
-    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,28,19,.42),rgba(5,28,19,.62));z-index:-1}
-    .hero-inner{max-width:850px;margin:auto;width:100%}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.3;margin:0 0 12px;text-shadow:0 2px 12px #0008}.hero p{margin:0 auto 25px;color:#fff;max-width:650px;font-size:18px;text-shadow:0 2px 8px #0008}
-    .slogan{display:inline-block;background:var(--green);padding:6px 24px;border-radius:30px;font-weight:bold;margin:0 0 26px;box-shadow:0 4px 16px #0004}
-    .search{background:#fff;border-radius:14px;padding:7px;display:flex;gap:8px;max-width:720px;margin:auto;box-shadow:0 10px 35px #061e1455}
-    .search input,.search select{border:0;outline:0;padding:12px;font:inherit;min-width:0;background:#fff;color:var(--ink)}.search input{flex:1}
-    .search button,.primary{border:0;background:var(--green);color:white;border-radius:10px;padding:10px 22px;font:inherit;font-weight:bold;cursor:pointer}
-    main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
-    h2{font-size:23px;margin:0;color:var(--deep)}.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
-    .categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 10px;text-align:center;cursor:pointer;transition:.15s}
-    .cat:hover,.cat.active{border-color:var(--green);box-shadow:0 5px 18px #146b4312;transform:translateY(-2px)}.cat .emoji{font-size:27px;display:block}.cat b{font-size:14px}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.listing{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}
-    .tag{display:inline-block;background:#eaf4ed;color:var(--green);padding:3px 9px;border-radius:20px;font-size:12px;margin-bottom:8px}
-    .listing h3{margin:0 0 5px;font-size:17px}.listing p{margin:0;color:var(--muted);font-size:13px}
-    .location{margin-top:12px;color:#59665f;font-size:13px}.empty{display:none;background:white;border-radius:12px;padding:20px;text-align:center;color:var(--muted)}
-    .cta{margin:36px 0;background:#eaf3ec;border:1px solid #d8e8dc;border-radius:18px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-    .cta h2{font-size:20px}.cta p{margin:5px 0 0;color:var(--muted);font-size:14px}
-    footer{background:var(--deep);color:#e8f2eb;padding:28px 20px;text-align:center;font-size:13px}footer p{margin:4px}
-    @media(max-width:720px){.navlinks{display:none}.categories{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.cta{display:block}.cta .primary{margin-top:14px}.search{flex-wrap:wrap}.search input{flex-basis:100%}.search select{flex:1}.hero{min-height:430px;padding:58px 16px 42px}.hero p{font-size:16px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08783d">
+<meta name="description" content="دليل سوريا الشامل للمحلات والخدمات والصيدليات والمشافي والمطاعم في المحافظات السورية.">
+<meta property="og:title" content="دليل سوريا | معاً نبني سوريا أجمل">
+<meta property="og:description" content="اكتشف المحلات والخدمات في سوريا من مكان واحد.">
+<meta property="og:type" content="website">
+<title>دليل سوريا | معاً نبني سوريا أجمل</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.svg" type="image/svg+xml">
+
+<style>
+:root {
+  --green:#08783d;
+  --deep:#064b2c;
+  --pale:#effaf2;
+  --ink:#17231d;
+  --muted:#68756e;
+  --white:#fff;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:#f5fbf6;
+  color:var(--ink);
+  line-height:1.65;
+}
+
+a { color:inherit; text-decoration:none; }
+
+.top {
+  background:var(--deep);
+  color:#fff;
+  padding:8px 12px;
+  text-align:center;
+  font-size:13px;
+}
+
+header {
+  background:#fff;
+  border-bottom:3px solid var(--green);
+}
+
+.nav {
+  max-width:1180px;
+  margin:auto;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.brand {
+  font-weight:900;
+  color:var(--green);
+  font-size:21px;
+}
+
+.flag {
+  display:inline-flex;
+  vertical-align:middle;
+  flex-direction:column;
+  width:34px;
+  height:23px;
+  border-radius:4px;
+  overflow:hidden;
+  margin-left:7px;
+}
+
+.flag i { height:33.33%; display:block; }
+.flag i:nth-child(1) { background:#16834f; }
+.flag i:nth-child(2) { background:#fff; position:relative; }
+.flag i:nth-child(2):after {
+  content:"★ ★ ★";
+  position:absolute;
+  inset:0;
+  text-align:center;
+  color:#c93636;
+  font-size:9px;
+  line-height:8px;
+}
+.flag i:nth-child(3) { background:#202020; }
+
+.navlinks {
+  display:flex;
+  gap:18px;
+  font-size:14px;
+  color:#425349;
+}
+
+.hero {
+  max-width:1180px;
+  margin:14px auto 0;
+  padding:0 14px;
+}
+
+.hero img {
+  display:block;
+  width:100%;
+  height:clamp(190px,34vw,390px);
+  object-fit:cover;
+  border:5px solid var(--green);
+  border-radius:24px;
+  box-shadow:0 5px 14px #064b2c22;
+}
+
+.hero-caption {
+  text-align:center;
+  color:var(--deep);
+  font-weight:800;
+  font-size:clamp(18px,3vw,27px);
+  margin:8px 0 0;
+}
+
+main {
+  max-width:1180px;
+  margin:18px auto;
+  padding:0 14px;
+}
+
+.panel {
+  background:#fff;
+  border:3px solid var(--green);
+  border-radius:20px;
+  padding:14px;
+  margin:16px 0;
+  box-shadow:0 4px 12px #08783d12;
+}
+
+.search {
+  display:grid;
+  grid-template-columns:1fr 190px 190px auto;
+  gap:9px;
+}
+
+.search input,.search select {
+  width:100%;
+  min-width:0;
+  border:1px solid #c9dfcf;
+  border-radius:12px;
+  padding:13px;
+  font:inherit;
+  background:#fff;
+}
+
+.search button {
+  border:0;
+  background:var(--green);
+  color:white;
+  border-radius:12px;
+  padding:12px 22px;
+  font:inherit;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.section-title {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:22px 0 14px;
+  color:var(--deep);
+  font-size:22px;
+  font-weight:900;
+}
+
+.section-title:before,.section-title:after {
+  content:"";
+  height:4px;
+  background:var(--green);
+  border-radius:5px;
+  flex:1;
+}
+
+.section-title span {
+  background:var(--green);
+  color:#fff;
+  border-radius:30px;
+  padding:5px 24px;
+  white-space:nowrap;
+}
+
+.group {
+  border:3px solid var(--green);
+  border-radius:18px;
+  padding:12px;
+  margin:13px 0;
+  background:#fff;
+}
+
+.group h3 {
+  margin:0 0 10px;
+  color:var(--deep);
+  font-size:17px;
+}
+
+.categories {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+}
+
+.cat {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:9px;
+  min-height:74px;
+  padding:10px;
+  background:#fafffb;
+  border:2px solid #25a653;
+  border-radius:16px;
+  text-align:right;
+  font:inherit;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.cat:hover,.cat.active {
+  background:#e8f8ec;
+  border-color:var(--deep);
+  box-shadow:0 3px 10px #08783d20;
+  transform:translateY(-1px);
+}
+
+.emoji {
+  font-size:28px;
+  min-width:34px;
+  text-align:center;
+}
+
+.cat b { font-size:14px; }
+
+.extra {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+}
+
+.extra .cat {
+  justify-content:center;
+  text-align:center;
+  flex-direction:column;
+  min-height:88px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.listing {
+  background:#fff;
+  border:2px solid #25a653;
+  border-radius:16px;
+  padding:15px;
+}
+
+.tag {
+  display:inline-block;
+  background:#e8f7ec;
+  color:var(--deep);
+  padding:3px 9px;
+  border-radius:20px;
+  font-size:12px;
+}
+
+.listing h4 { margin:7px 0 3px; }
+.listing p { margin:0; color:var(--muted); font-size:13px; }
+.location { margin-top:8px; font-size:13px; color:#59665f; }
+
+.empty {
+  display:none;
+  padding:18px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.cta {
+  background:#effaf2;
+  border:3px solid var(--green);
+  border-radius:18px;
+  padding:20px;
+  text-align:center;
+  margin:20px 0;
+}
+
+.cta h2 { margin:0; color:var(--deep); }
+.cta p { margin:5px 0; color:var(--muted); }
+
+footer {
+  background:var(--deep);
+  color:#e8f2eb;
+  text-align:center;
+  padding:24px 12px;
+  margin-top:24px;
+}
+
+@media(max-width:800px) {
+  .search { grid-template-columns:1fr 1fr; }
+  .search input { grid-column:1/-1; }
+  .categories { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .extra { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cards { grid-template-columns:1fr; }
+  .navlinks { display:none; }
+}
+
+@media(max-width:390px) {
+  .cat { gap:5px; padding:8px; }
+  .cat b { font-size:12px; }
+  .emoji { font-size:24px; min-width:28px; }
+}
+</style>
 </head>
+
 <body>
-  <div class="top">دليلك للخدمات والمحلات في كل المحافظات السورية</div>
-  <header><nav class="nav">
-    <a class="brand" href="#"><span class="flag"><i></i><i></i><i></i></span> دليل سوريا</a>
-    <div class="navlinks"><a href="#categories">الأقسام</a><a href="#listings">دليل الخدمات</a><a href="#about">عن الدليل</a></div>
-  </nav></header>
-  <section class="hero"><div class="hero-inner">
-    <h1>مرحباً بكم في دليل سوريا</h1>
-    <p>اكتشف سوريا.. وتعرّف على أفضل الأماكن والخدمات في محافظاتنا</p>
-    <div class="slogan">سوريا أجمل.. معاً</div>
-    <div class="search">
-      <input id="q" type="search" placeholder="ابحث عن محل أو خدمة أو مكان في سوريا..." aria-label="ابحث في الدليل">
-      <select id="city" aria-label="اختر المحافظة"><option value="">كل المحافظات</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option></select>
-      <button id="searchBtn">بحث</button>
-    </div>
-  </div></section>
-  <main>
-    <section id="categories">
-      <div class="section-head"><div><h2>تصفّح الأقسام</h2><p class="sub">اختَر القسم الذي تبحث عنه</p></div></div>
-      <div class="categories">
-        <button class="cat active" data-cat=""><span class="emoji">🧭</span><b>الكل</b></button>
-        <button class="cat" data-cat="محلات"><span class="emoji">🛍️</span><b>محلات</b></button>
-        <button class="cat" data-cat="مطاعم"><span class="emoji">🍽️</span><b>مطاعم</b></button>
-        <button class="cat" data-cat="عقارات"><span class="emoji">🏠</span><b>عقارات</b></button>
-        <button class="cat" data-cat="سيارات"><span class="emoji">🚗</span><b>سيارات</b></button>
-      </div>
-    </section>
-    <section id="listings" style="margin-top:34px">
-      <div class="section-head"><div><h2>استكشف الدليل</h2><p class="sub">نماذج توضيحية لشكل الإعلانات — ليست إعلانات حقيقية</p></div></div>
-      <div class="cards" id="cards">
-        <article class="listing" data-cat="محلات" data-city="دمشق"><span class="tag">محلات</span><h3>متجر الأمل</h3><p>نموذج توضيحي لإعلان متجر محلي.</p><div class="location">📍 دمشق</div></article>
-        <article class="listing" data-cat="مطاعم" data-city="حلب"><span class="tag">مطاعم</span><h3>مطعم الياسمين</h3><p>نموذج توضيحي لإعلان مطعم.</p><div class="location">📍 حلب</div></article>
-        <article class="listing" data-cat="عقارات" data-city="حمص"><span class="tag">عقارات</span><h3>مكتب الدار</h3><p>نموذج توضيحي لخدمة عقارية.</p><div class="location">📍 حمص</div></article>
-        <article class="listing" data-cat="سيارات" data-city="اللاذقية"><span class="tag">سيارات</span><h3>معرض الطريق</h3><p>نموذج توضيحي لإعلان سيارات.</p><div class="location">📍 اللاذقية</div></article>
-        <article class="listing" data-cat="محلات" data-city="درعا"><span class="tag">محلات</span><h3>سوق البلد</h3><p>نموذج توضيحي لمحل تجاري.</p><div class="location">📍 درعا</div></article>
-        <article class="listing" data-cat="مطاعم" data-city="طرطوس"><span class="tag">مطاعم</span><h3>مذاق الساحل</h3><p>نموذج توضيحي لمطعم.</p><div class="location">📍 طرطوس</div></article>
-      </div>
-      <div class="empty" id="empty">ما لقينا نتائج مطابقة. جرّب كلمة أو محافظة ثانية.</div>
-    </section>
-    <section class="cta" id="about"><div><h2>عندك محل أو خدمة؟</h2><p>قريباً ستتمكن من إضافة إعلانك إلى دليل سوريا بعد إطلاق التسجيل ومراجعة الإعلانات.</p></div><span class="primary" style="background:#146b43;cursor:default">الإضافة قريباً</span></section>
-  </main>
-  <footer><p><b>دليل سوريا</b> — معاً.. نبني سوريا أجمل</p><p>نسخة تجريبية أولية | جميع الحقوق محفوظة</p></footer>
-  <script>
-    const q=document.getElementById('q'), city=document.getElementById('city'), cards=[...document.querySelectorAll('.listing')], empty=document.getElementById('empty');
-    let category='';
-    function filter(){let count=0;cards.forEach(c=>{const okCat=!category||c.dataset.cat===category;const okCity=!city.value||c.dataset.city===city.value;const okQ=!q.value||c.textContent.toLowerCase().includes(q.value.trim().toLowerCase());c.style.display=okCat&&okCity&&okQ?'block':'none';if(okCat&&okCity&&okQ)count++});empty.style.display=count?'none':'block'}
-    document.getElementById('searchBtn').addEventListener('click',filter);q.addEventListener('keydown',e=>{if(e.key==='Enter')filter()});city.addEventListener('change',filter);
-    document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;filter()}));
-    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
-  </script>
-</body></html>
+
+<div class="top">
+دليلك الشامل للمحلات والخدمات في جميع المحافظات السورية
+</div>
+
+<header>
+<nav class="nav">
+<a class="brand" href="#">
+<span class="flag"><i></i><i></i><i></i></span>
+دليل سوريا
+</a>
+<div class="navlinks">
+<a href="#categories">الأقسام</a>
+<a href="#listings">نماذج الدليل</a>
+<a href="#about">عن الدليل</a>
+</div>
+</nav>
+</header>
+
+<section class="hero">
+<img src="./hero-syria.jpg" alt="معالم من سوريا والعلم السوري">
+<div class="hero-caption">معاً.. نبني سوريا أجمل</div>
+</section>
+
+<main>
+
+<section class="panel" aria-label="البحث في الدليل">
+<div class="search">
+<input id="q" type="search" placeholder="ابحث عن محل أو خدمة..." aria-label="ابحث في الدليل">
+
+<select id="city" aria-label="اختر المحافظة">
+<option value="">كل المحافظات</option>
+<option>دمشق</option>
+<option>ريف دمشق</option>
+<option>حلب</option>
+<option>حمص</option>
+<option>حماة</option>
+<option>اللاذقية</option>
+<option>طرطوس</option>
+<option>إدلب</option>
+<option>دير الزور</option>
+<option>الرقة</option>
+<option>الحسكة</option>
+<option>درعا</option>
+<option>السويداء</option>
+<option>القنيطرة</option>
+</select>
+
+<select id="kind" aria-label="نوع الخدمة">
+<option value="">كل أنواع الخدمات</option>
+<option>صحة</option>
+<option>تعليم</option>
+<option>تسوق</option>
+<option>مطاعم</option>
+<option>نقل</option>
+<option>عقارات</option>
+<option>سيارات</option>
+<option>خدمات</option>
+</select>
+
+<button id="searchBtn">بحث</button>
+</div>
+</section>
+
+<section id="categories">
+<div class="section-title"><span>أقسام الدليل</span></div>
+
+<div class="group">
+<h3>🛍️ التسوق والطعام</h3>
+<div class="categories">
+<button class="cat" data-cat="تسوق"><span class="emoji">🏪</span><b>المحلات والخدمات</b></button>
+<button class="cat" data-cat="تسوق"><span class="emoji">🛒</span><b>الأسواق والسوبرماركت</b></button>
+<button class="cat" data-cat="مطاعم"><span class="emoji">🍽️</span><b>المطاعم والمقاهي</b></button>
+<button class="cat" data-cat="تسوق"><span class="emoji">🥖</span><b>الأفران والمخابز</b></button>
+</div>
+</div>
+
+<div class="group">
+<h3>🏥 الصحة والطب</h3>
+<div class="categories">
+<button class="cat" data-cat="صحة"><span class="emoji">💊</span><b>الصيدليات</b></button>
+<button class="cat" data-cat="صحة"><span class="emoji">🏥</span><b>المشافي والمراكز الطبية</b></button>
+<button class="cat" data-cat="صحة"><span class="emoji">🩺</span><b>الأطباء والعيادات</b></button>
+<button class="cat" data-cat="صحة"><span class="emoji">🔬</span><b>المخابر والتحاليل</b></button>
+<button class="cat" data-cat="صحة"><span class="emoji">🦷</span><b>أطباء الأسنان</b></button>
+<button class="cat" data-cat="صحة"><span class="emoji">🚑</span><b>الإسعاف والطوارئ</b></button>
+</div>
+</div>
+
+<div class="group">
+<h3>🎓 التعليم والتدريب</h3>
+<div class="categories">
+<button class="cat" data-cat="تعليم"><span class="emoji">🏫</span><b>المدارس والجامعات</b></button>
+<button class="cat" data-cat="تعليم"><span class="emoji">📚</span><b>المعاهد والدورات</b></button>
+<button class="cat" data-cat="تعليم"><span class="emoji">🧸</span><b>رياض الأطفال والحضانات</b></button>
+<button class="cat" data-cat="تعليم"><span class="emoji">💻</span><b>التدريب التقني</b></button>
+</div>
+</div>
+
+<div class="group">
+<h3>🚗 العقارات والنقل والسيارات</h3>
+<div class="categories">
+<button class="cat" data-cat="عقارات"><span class="emoji">🏠</span><b>العقارات والإيجارات</b></button>
+<button class="cat" data-cat="سيارات"><span class="emoji">🚘</span><b>السيارات وقطع الغيار</b></button>
+<button class="cat" data-cat="سيارات"><span class="emoji">🔧</span><b>الصيانة والميكانيك</b></button>
+<button class="cat" data-cat="نقل"><span class="emoji">🚌</span><b>النقل والمواصلات</b></button>
+</div>
+</div>
+
+<div class="group">
+<h3>🧰 الخدمات والأعمال</h3>
+<div class="categories">
+<button class="cat" data-cat="خدمات"><span class="emoji">🛠️</span><b>الحرفيون والصيانة</b></button>
+<button class="cat" data-cat="خدمات"><span class="emoji">🏦</span><b>البنوك والحوالات</b></button>
+<button class="cat" data-cat="خدمات"><span class="emoji">⚖️</span><b>المحامون والمحاسبون</b></button>
+<button class="cat" data-cat="خدمات"><span class="emoji">📦</span><b>الشحن والتوصيل</b></button>
+<button class="cat" data-cat="خدمات"><span class="emoji">🏨</span><b>الفنادق والسياحة</b></button>
+<button class="cat" data-cat="خدمات"><span class="emoji">💼</span><b>فرص العمل والتوظيف</b></button>
+<button class="cat" data-cat="خدمات"><span class="emoji">🏛️</span><b>المؤسسات والخدمات العامة</b></button>
+<button class="cat" data-cat="خدمات"><span class="emoji">🧹</span><b>خدمات منزلية متنوعة</b></button>
+</div>
+</div>
+</section>
+
+<section>
+<div class="section-title"><span>خدمات إضافية</span></div>
+<div class="group">
+<div class="extra">
+<div class="cat"><span class="emoji">🥇</span><b>أسعار الذهب والعملات</b></div>
+<div class="cat"><span class="emoji">🧮</span><b>حاسبة العملات</b></div>
+<div class="cat"><span class="emoji">🌤️</span><b>الطقس</b></div>
+<div class="cat"><span class="emoji">📰</span><b>أخبار سوريا</b></div>
+<div class="cat"><span class="emoji">ℹ️</span><b>معلومات مفيدة</b></div>
+</div>
+</div>
+</section>
+
+<section id="listings">
+<div class="section-title"><span>نماذج من الدليل</span></div>
+<p style="text-align:center;color:#68756e;font-size:13px">
+هذه أمثلة توضيحية للتصميم وليست إعلانات أو بيانات منشآت حقيقية.
+</p>
+
+<div class="cards" id="cards">
+<article class="listing" data-cat="تسوق" data-city="دمشق">
+<span class="tag">تسوق</span>
+<h4>مثال: متجر محلي</h4>
+<p>سيظهر هنا وصف المحل وطرق التواصل بعد تفعيل إضافة الإعلانات.</p>
+<div class="location">📍 دمشق</div>
+</article>
+
+<article class="listing" data-cat="صحة" data-city="حلب">
+<span class="tag">صحة</span>
+<h4>مثال: صيدلية</h4>
+<p>سيظهر هنا عنوان الصيدلية ومعلوماتها بعد إضافة بياناتها.</p>
+<div class="location">📍 حلب</div>
+</article>
+
+<article class="listing" data-cat="مطاعم" data-city="حمص">
+<span class="tag">مطاعم</span>
+<h4>مثال: مطعم</h4>
+<p>سيظهر هنا وصف المطعم وساعات العمل بعد إضافة بياناته.</p>
+<div class="location">📍 حمص</div>
+</article>
+</div>
+
+<div class="empty" id="empty">
+ما لقينا نتائج مطابقة. جرّب كلمة أو محافظة ثانية.
+</div>
+</section>
+
+<section class="cta" id="about">
+<h2>عندك محل أو خدمة؟</h2>
+<p>قريباً ستتمكن من إضافة إعلانك إلى دليل سوريا بعد إطلاق التسجيل ومراجعة الإعلانات.</p>
+</section>
+
+</main>
+
+<footer>
+<b>دليل سوريا</b>
+<p>معاً.. نبني سوريا أجمل</p>
+<small>نسخة تجريبية أولية | جميع الحقوق محفوظة</small>
+</footer>
+
+<script>
+const q=document.getElementById('q');
+const city=document.getElementById('city');
+const kind=document.getElementById('kind');
+const cards=[...document.querySelectorAll('.listing')];
+const empty=document.getElementById('empty');
+let category='';
+
+function filter(){
+ let count=0;
+
+ cards.forEach(c=>{
+  const okCat=!category||c.dataset.cat===category;
+  const okKind=!kind.value||c.dataset.cat===kind.value;
+  const okCity=!city.value||c.dataset.city===city.value;
+  const okQ=!q.value||c.textContent.toLowerCase().includes(q.value.trim().toLowerCase());
+
+  const show=okCat&&okKind&&okCity&&okQ;
+  c.style.display=show?'block':'none';
+  if(show) count++;
+ });
+
+ empty.style.display=count?'none':'block';
+}
+
+document.getElementById('searchBtn').addEventListener('click',filter);
+q.addEventListener('keydown',e=>{if(e.key==='Enter')filter()});
+city.addEventListener('change',filter);
+kind.addEventListener('change',filter);
+
+document.querySelectorAll('.cat[data-cat]').forEach(b=>{
+ b.addEventListener('click',()=>{
+  document.querySelectorAll('.cat[data-cat]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  category=b.dataset.cat;
+  filter();
+  document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+ });
+});
+
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+ });
+}
+</script>
+
+</body>
+</html>
