@@ -144,4 +144,118 @@ $('loginBtn').addEventListener('click',async()=>{
 });
 $('logoutBtn').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){status($('authStatus'),error.message,true);return}clearEditor();await refreshSession();status($('authStatus'),'تم تسجيل الخروج.')});
 
-async function uploadImages(f
+async function uploadImages(files){
+ const urls=[];
+ for(const file of files){
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('صيغة صورة غير مدعومة.');
+  if(file.size>3*1024*1024)throw new Error('حجم كل صورة يجب ألا يتجاوز 3 ميغابايت.');
+  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+  const path=`${user.id}/${crypto.randomUUID()}.${ext}`;
+  const {error}=await supabase.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+  if(error)throw error;
+  const {data}=supabase.storage.from(bucket).getPublicUrl(path);urls.push(data.publicUrl);
+ }
+ return urls;
+}
+$('listingForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!user){status($('listingStatus'),'سجّل الدخول أولاً.',true);return}
+ const website=val('fWebsite');if(website&&!safeUrl(website)){status($('listingStatus'),'رابط الموقع غير صحيح. استخدم رابطاً يبدأ بـ https://',true);return}
+ const files=[...$('fImages').files];if(files.length>4){status($('listingStatus'),'يمكنك رفع 4 صور كحد أقصى.',true);return}
+ const btn=$('saveListingBtn');btn.disabled=true;btn.textContent='جارٍ الحفظ...';
+ try{
+  let imageUrls=editingId?[...(allListings.find(x=>x.id===editingId)?.image_urls||[])]:[];
+  if(files.length)imageUrls=[...imageUrls,...await uploadImages(files)];
+  const row={name:val('fName'),category:val('fCategory'),governorate:val('fCity'),area:val('fArea')||null,address:val('fAddress')||null,phone:val('fPhone')||null,whatsapp:val('fWhatsapp')||null,website_url:website?safeUrl(website):null,description:val('fDescription')||null,image_urls:imageUrls};
+  let result;
+  if(editingId)result=await supabase.from('listings').update(row).eq('id',editingId).eq('owner_id',user.id);
+  else result=await supabase.from('listings').insert({...row,owner_id:user.id,status:'active'});
+  if(result.error)throw result.error;
+  status($('listingStatus'),editingId?'تم تحديث الإعلان.':'تم نشر الإعلان بنجاح.');
+  clearEditor();await loadPublicListings();await loadMyListings();
+ }catch(err){status($('listingStatus'),'لم تكتمل العملية: '+(err.message||'خطأ غير معروف'),true)}
+ finally{btn.disabled=false;btn.textContent=editingId?'حفظ التعديلات':'نشر الإعلان'}
+});
+function renderCard(item){
+ const card=document.createElement('article');card.className='listing'+(item.is_featured?' featured':'');card.dataset.cat=item.category||'';card.dataset.city=item.governorate||'';
+ if(item.image_urls?.length){const img=document.createElement('img');img.className='listing-img';img.src=item.image_urls[0];img.alt=item.name;img.loading='lazy';card.append(img)}
+ const tag=textEl('span',item.is_featured?'★ إعلان مميز':item.category||'خدمات','tag');card.append(tag);
+ card.append(textEl('h3',item.name));
+ card.append(textEl('p',item.description||'لا يوجد وصف مضاف.'));
+ card.append(textEl('div','📍 '+[item.governorate,item.area,item.address].filter(Boolean).join(' — '),'location'));
+ const actions=document.createElement('div');actions.className='listing-actions';
+ if(item.phone){const a=textEl('a','اتصال');a.href='tel:'+item.phone;actions.append(a)}
+ if(item.whatsapp){const wa=textEl('a','واتساب');wa.href='https://wa.me/'+item.whatsapp.replace(/\D/g,'');wa.target='_blank';wa.rel='noopener noreferrer';actions.append(wa)}
+ if(item.website_url){const a=textEl('a','الموقع الإلكتروني','website');a.href=item.website_url;a.target='_blank';a.rel='noopener noreferrer';actions.append(a)}
+ if(item.image_urls?.length>1){const a=textEl('a',`عرض الصور (${item.image_urls.length})`);a.href=item.image_urls[0];a.target='_blank';actions.append(a)}
+ const report=textEl('button','إبلاغ','secondary small');report.type='button';report.addEventListener('click',()=>reportListing(item.id));actions.append(report);
+ card.append(actions);return card;
+}
+async function loadPublicListings(){
+ const {data,error}=await supabase.from('listings').select('id,name,category,governorate,area,address,phone,whatsapp,website_url,description,image_urls,is_featured,created_at').eq('status','active').order('is_featured',{ascending:false}).order('created_at',{ascending:false}).limit(150);
+ if(error){$('cards').replaceChildren(textEl('div','تعذر تحميل الإعلانات حالياً.','empty'));return}
+ allListings=data||[];$('cards').replaceChildren();
+ const emptyState=document.createElement('div');emptyState.id='empty';emptyState.className='empty';emptyState.textContent='ما لقينا نتائج مطابقة. جرّب كلمة أو محافظة ثانية.';$('cards').append(emptyState);
+ allListings.forEach(x=>$('cards').append(renderCard(x)));
+ applyFilter();
+}
+async function loadMyListings(){
+ if(!user)return;const {data,error}=await supabase.from('listings').select('id,name,category,governorate,status,created_at').eq('owner_id',user.id).order('created_at',{ascending:false});
+ const host=$('myListingsList');host.replaceChildren();
+ if(error){host.append(textEl('p','تعذر تحميل إعلاناتك: '+error.message));return}
+ if(!data?.length){host.append(textEl('p','ما عندك إعلانات بعد. أضف أول إعلان من النموذج أعلاه.'));return}
+ data.forEach(item=>{
+  const row=document.createElement('div');row.className='dashboard-item';const info=document.createElement('div');info.append(textEl('b',item.name),textEl('p',`${item.category} — ${item.governorate} — الحالة: ${item.status}`));
+  const actions=document.createElement('div');actions.className='actions';
+  const edit=textEl('button','تعديل','secondary small');edit.addEventListener('click',()=>startEdit(item.id));
+  const del=textEl('button','حذف الإعلان','danger small');del.addEventListener('click',()=>deleteOwn(item.id,item.name));
+  actions.append(edit,del);row.append(info,actions);host.append(row);
+ });
+}
+async function startEdit(id){
+ const {data,error}=await supabase.from('listings').select('*').eq('id',id).eq('owner_id',user.id).single();
+ if(error){status($('authStatus'),'تعذر فتح الإعلان للتعديل: '+error.message,true);return}
+ editingId=id;$('editorTitle').textContent='تعديل الإعلان';$('saveListingBtn').textContent='حفظ التعديلات';$('cancelEditBtn').classList.remove('hidden');
+ $('fName').value=data.name||'';$('fCategory').value=data.category||'';$('fCity').value=data.governorate||'';$('fArea').value=data.area||'';$('fAddress').value=data.address||'';$('fPhone').value=data.phone||'';$('fWhatsapp').value=data.whatsapp||'';$('fWebsite').value=data.website_url||'';$('fDescription').value=data.description||'';$('fImages').value='';
+ $('editor').scrollIntoView({behavior:'smooth'});
+}
+async function deleteOwn(id,name){
+ if(!confirm(`هل تريد حذف إعلان «${name}»؟`))return;
+ const {error}=await supabase.from('listings').delete().eq('id',id).eq('owner_id',user.id);
+ if(error){status($('authStatus'),'تعذر حذف الإعلان: '+error.message,true);return}
+ await loadPublicListings();await loadMyListings();status($('authStatus'),'تم حذف الإعلان.');
+}
+async function reportListing(id){
+ const reason=prompt('اكتب سبب الإبلاغ باختصار:');if(!reason||!reason.trim())return;
+ const {error}=await supabase.from('listing_reports').insert({listing_id:id,reason:reason.trim().slice(0,800),reporter_user_id:user?.id||null});
+ if(error){alert('تعذر إرسال البلاغ: '+error.message);return}alert('تم إرسال البلاغ، شكراً لمساعدتك.');
+}
+async function loadAdmin(){
+ const [{data:listings,error:e1},{data:reports,error:e2}] = await Promise.all([
+  supabase.from('listings').select('id,name,category,governorate,status,is_featured').order('created_at',{ascending:false}).limit(100),
+  supabase.from('listing_reports').select('id,listing_id,reason,created_at').eq('resolved',false).order('created_at',{ascending:false}).limit(100)
+ ]);
+ const lh=$('adminListings');lh.replaceChildren();
+ if(e1)lh.append(textEl('p','خطأ: '+e1.message));else (listings||[]).forEach(item=>{
+  const row=document.createElement('div');row.className='dashboard-item';const info=document.createElement('div');info.append(textEl('b',item.name),textEl('p',`${item.category} — ${item.governorate} — ${item.status}${item.is_featured?' — مميز':''}`));
+  const actions=document.createElement('div');actions.className='actions';
+  const toggle=textEl('button',item.status==='active'?'إخفاء':'إعادة النشر','secondary small');toggle.addEventListener('click',()=>adminUpdate(item.id,{status:item.status==='active'?'hidden':'active'}));
+  const feature=textEl('button',item.is_featured?'إلغاء التمييز':'تمييز','secondary small');feature.addEventListener('click',()=>adminUpdate(item.id,{is_featured:!item.is_featured}));
+  const remove=textEl('button','حذف نهائي','danger small');remove.addEventListener('click',()=>adminDelete(item.id));
+  actions.append(toggle,feature,remove);row.append(info,actions);lh.append(row);
+ });
+ const rh=$('reportsList');rh.replaceChildren();
+ if(e2)rh.append(textEl('p','خطأ: '+e2.message));else if(!reports?.length)rh.append(textEl('p','لا توجد بلاغات جديدة.'));
+ else reports.forEach(r=>{
+  const row=document.createElement('div');row.className='dashboard-item';const info=document.createElement('div');info.append(textEl('b','بلاغ على إعلان: '+r.listing_id),textEl('p',r.reason));
+  const done=textEl('button','إغلاق البلاغ','secondary small');done.addEventListener('click',()=>resolveReport(r.id));row.append(info,done);rh.append(row);
+ });
+}
+async function adminUpdate(id,changes){const {error}=await supabase.from('listings').update(changes).eq('id',id);if(error){status($('adminStatus'),'تعذر تحديث الإعلان: '+error.message,true);return}await loadAdmin();await loadPublicListings()}
+async function adminDelete(id){if(!confirm('تأكيد الحذف النهائي لهذا الإعلان؟'))return;const {error}=await supabase.from('listings').delete().eq('id',id);if(error){status($('adminStatus'),error.message,true);return}await loadAdmin();await loadPublicListings()}
+async function resolveReport(id){const {error}=await supabase.from('listing_reports').update({resolved:true}).eq('id',id);if(error){status($('adminStatus'),error.message,true);return}await loadAdmin()}
+
+supabase.auth.onAuthStateChange((_event)=>{setTimeout(async()=>{await refreshSession();await loadPublicListings()},0)});
+await refreshSession();await loadPublicListings();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
+</script>
+</body></html>
