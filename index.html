@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -47,6 +46,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .search input,.search select{border:0;outline:0;padding:12px;font:inherit;min-width:0;background:#fff;color:var(--ink)}
 .search input{flex:1}
 button,.button{font:inherit;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
 .primary{border:0;background:var(--red);color:white;border-radius:10px;padding:10px 20px;font-weight:bold}
 .green{background:var(--green)}
 .secondary{border:1px solid var(--green);background:#edf5ef;color:var(--green);border-radius:10px;padding:9px 16px;font-weight:bold}
@@ -77,6 +77,9 @@ h3{margin:0 0 5px}
 .listing p{margin:0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 .location{margin-top:10px;color:#59665f;font-size:13px}
 .listing-img{width:100%;height:170px;object-fit:cover;border-radius:10px;margin-bottom:10px;background:#edf3ee}
+.gallery{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.gallery a{display:block}
+.gallery img{width:65px;height:58px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}
 .listing-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 .listing-actions a,.listing-actions button{font-size:12px}
 .website{color:var(--green);text-decoration:underline;font-weight:bold}
@@ -95,6 +98,10 @@ h3{margin:0 0 5px}
 .dashboard-list{display:grid;gap:10px;margin-top:15px}
 .dashboard-item{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .dashboard-item p{margin:0;color:var(--muted);font-size:12px}
+.current-images{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.current-image{border:1px solid var(--line);border-radius:10px;padding:7px;width:125px}
+.current-image img{width:100%;height:75px;object-fit:cover;border-radius:7px}
+.current-image label{display:flex;gap:5px;align-items:center;font-size:12px;margin-top:5px}
 .cta{margin:36px 0;background:#eaf3ec;border:1px solid var(--green);border-radius:18px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
 .cta h2{font-size:20px}
 .cta p{margin:5px 0 0;color:var(--muted);font-size:14px}
@@ -301,7 +308,8 @@ footer p{margin:4px}
 <option>سيارات</option><option>نقل</option><option>شحن</option>
 <option>سياحة</option><option>صيانة</option><option>بنوك</option>
 <option>محامون</option><option>عمل</option><option>خدمات منزلية</option>
-<option>عامة</option><option>ذهب</option><option>أخرى</option>
+<option>عامة</option><option>ذهب</option><option>حاسبة</option>
+<option>طقس</option><option>أخبار</option><option>أخرى</option>
 </select>
 
 <select id="fCity" required>
@@ -316,15 +324,20 @@ footer p{margin:4px}
 <input id="fArea" maxlength="120" placeholder="المنطقة أو المدينة">
 <input id="fAddress" maxlength="250" placeholder="العنوان بالتفصيل">
 <input id="fPhone" type="tel" maxlength="40" placeholder="رقم الهاتف">
-<input id="fWhatsapp" type="tel" maxlength="40" placeholder="رقم واتساب (اختياري)">
+<input id="fWhatsapp" type="tel" maxlength="40" placeholder="رقم واتساب مع مفتاح الدولة">
 <input id="fWebsite" type="url" placeholder="رابط موقعك الإلكتروني (اختياري)">
 <textarea id="fDescription" maxlength="1200" placeholder="وصف مختصر عن المحل أو الخدمات"></textarea>
-<label>صور الإعلان (حتى 4 صور)
+<label>صور الإعلان (حتى 4 صور بالمجموع)
 <input id="fImages" type="file" accept="image/jpeg,image/png,image/webp" multiple>
 </label>
 </div>
 
-<p class="hint">الصور بصيغ JPG أو PNG أو WEBP، وبحد أقصى 4 صور، 3 ميغابايت للصورة.</p>
+<div id="currentImagesWrap" class="hidden">
+ <p class="hint">الصور الحالية: أزل علامة الصح عن الصورة التي تريد حذفها من الإعلان.</p>
+ <div id="currentImages" class="current-images"></div>
+</div>
+
+<p class="hint">الصور بصيغ JPG أو PNG أو WEBP، وبحد أقصى 4 صور بالمجموع، و3 ميغابايت للصورة الواحدة.</p>
 
 <div class="actions">
 <button class="primary" id="saveListingBtn" type="submit">نشر الإعلان</button>
@@ -382,8 +395,9 @@ const SUPABASE_KEY='sb_publishable_xXWIfoszaaXF2l88t6Yihg_Tg7zW3Lm';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const $=id=>document.getElementById(id);
-let user=null,editingId=null,isAdmin=false,allListings=[];
+let user=null,editingId=null,isAdmin=false,allListings=[],editingImages=[];
 let activeCategory='';
+let sessionRefreshRunning=false;
 const bucket='listing-images';
 
 function status(el,msg,error=false){
@@ -401,10 +415,27 @@ function safeUrl(s){
 function textEl(tag,txt,cls){
  const n=document.createElement(tag);
  if(cls)n.className=cls;
- n.textContent=txt||'';
+ n.textContent=txt??'';
  return n;
 }
-
+function cleanPhone(s){
+ return String(s||'').replace(/[^\d+]/g,'');
+}
+function publicImageUrl(url){
+ try{
+  const u=new URL(url);
+  return u.protocol==='https:'||u.protocol==='http:'?u.href:null;
+ }catch{return null}
+}
+function showEmpty(message){
+ $('cards').replaceChildren();
+ const empty=document.createElement('div');
+ empty.id='empty';
+ empty.className='empty';
+ empty.style.display='block';
+ empty.textContent=message;
+ $('cards').append(empty);
+}
 function applyFilter(){
  const q=val('q').toLowerCase(),city=val('city');
  let shown=0;
@@ -415,11 +446,15 @@ function applyFilter(){
   card.classList.toggle('hidden',!ok);
   if(ok)shown++;
  });
- $('empty').style.display=shown?'none':'block';
- if(!shown)$('empty').textContent='ما لقينا نتائج مطابقة. جرّب كلمة أو محافظة ثانية.';
+ const empty=$('empty');
+ if(empty){
+  empty.style.display=shown?'none':'block';
+  if(!shown)empty.textContent='ما لقينا نتائج مطابقة. جرّب كلمة أو محافظة ثانية.';
+ }
 }
 
 $('searchBtn').addEventListener('click',applyFilter);
+$('q').addEventListener('input',applyFilter);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')applyFilter()});
 $('city').addEventListener('change',applyFilter);
 
@@ -441,45 +476,105 @@ document.querySelectorAll('.group').forEach(g=>{
  });
 });
 
+function renderCurrentImages(urls){
+ const host=$('currentImages');
+ host.replaceChildren();
+ editingImages=[...(urls||[])];
+ $('currentImagesWrap').classList.toggle('hidden',!editingImages.length);
+
+ editingImages.forEach((url,index)=>{
+  const item=document.createElement('div');
+  item.className='current-image';
+
+  const img=document.createElement('img');
+  img.src=url;
+  img.alt='صورة الإعلان '+(index+1);
+  img.loading='lazy';
+
+  const label=document.createElement('label');
+  const check=document.createElement('input');
+  check.type='checkbox';
+  check.checked=true;
+  check.dataset.imageIndex=String(index);
+  check.addEventListener('change',updateImageCount);
+
+  label.append(check,document.createTextNode(' الاحتفاظ بالصورة'));
+  item.append(img,label);
+  host.append(item);
+ });
+ updateImageCount();
+}
+function getKeptImages(){
+ return [...$('currentImages').querySelectorAll('input[type="checkbox"]')]
+  .filter(x=>x.checked)
+  .map(x=>editingImages[Number(x.dataset.imageIndex)])
+  .filter(Boolean);
+}
+function updateImageCount(){
+ const kept=getKeptImages();
+ const newCount=$('fImages').files.length;
+ const total=kept.length+newCount;
+ const hint=$('currentImagesWrap').querySelector('.hint');
+ if(hint){
+  hint.textContent=`الصور المحتفظ بها: ${kept.length} — الصور الجديدة المختارة: ${newCount} — المجموع: ${total} من 4.`;
+  hint.style.color=total>4?'#a21f1f':'';
+ }
+}
+$('fImages').addEventListener('change',updateImageCount);
+
 function clearEditor(){
  editingId=null;
+ editingImages=[];
  $('listingForm').reset();
  $('editorTitle').textContent='إضافة إعلان جديد';
  $('saveListingBtn').textContent='نشر الإعلان';
  $('cancelEditBtn').classList.add('hidden');
+ $('currentImages').replaceChildren();
+ $('currentImagesWrap').classList.add('hidden');
  $('listingStatus').style.display='none';
 }
 $('cancelEditBtn').addEventListener('click',clearEditor);
 
 async function refreshSession(){
- const {data:{session}}=await supabase.auth.getSession();
- user=session?.user||null;
+ if(sessionRefreshRunning)return;
+ sessionRefreshRunning=true;
+ try{
+  const {data:{session},error}=await supabase.auth.getSession();
+  if(error)throw error;
+  user=session?.user||null;
 
- $('loginArea').classList.toggle('hidden',!!user);
- $('signedInBox').classList.toggle('hidden',!user);
- $('editor').classList.toggle('hidden',!user);
- $('myListings').classList.toggle('hidden',!user);
+  $('loginArea').classList.toggle('hidden',!!user);
+  $('signedInBox').classList.toggle('hidden',!user);
+  $('editor').classList.toggle('hidden',!user);
+  $('myListings').classList.toggle('hidden',!user);
 
- $('profileLabel').textContent=user?'👤 حسابي الشخصي':'👤 حسابي';
- $('profileEmail').textContent=user?user.email:'أهلاً بك في دليل سوريا';
- $('memberLinks').classList.toggle('hidden',!user);
- $('loginLink').classList.toggle('hidden',!!user);
- $('menuLogout').classList.toggle('hidden',!user);
+  $('profileLabel').textContent=user?'👤 حسابي الشخصي':'👤 حسابي';
+  $('profileEmail').textContent=user?user.email:'أهلاً بك في دليل سوريا';
+  $('memberLinks').classList.toggle('hidden',!user);
+  $('loginLink').classList.toggle('hidden',!!user);
+  $('menuLogout').classList.toggle('hidden',!user);
 
- if(user){
-  $('signedInEmail').textContent='البريد الإلكتروني: '+user.email;
-  await checkAdmin();
-  await loadMyListings();
- }else{
-  $('authStatus').style.display='none';
-  $('adminPanel').classList.add('hidden');
-  $('adminLink').classList.add('hidden');
-  isAdmin=false;
-  $('myListingsList').replaceChildren();
+  if(user){
+   $('signedInEmail').textContent='البريد الإلكتروني: '+user.email;
+   await checkAdmin();
+   await loadMyListings();
+  }else{
+   $('authStatus').style.display='none';
+   $('adminPanel').classList.add('hidden');
+   $('adminLink').classList.add('hidden');
+   isAdmin=false;
+   $('myListingsList').replaceChildren();
+   if(editingId)clearEditor();
+  }
+ }catch(err){
+  status($('authStatus'),'تعذر التحقق من جلسة الدخول: '+err.message,true);
+ }finally{
+  sessionRefreshRunning=false;
  }
 }
 
 async function checkAdmin(){
+ isAdmin=false;
  const {data,error}=await supabase
   .from('admin_users')
   .select('user_id')
@@ -489,7 +584,6 @@ async function checkAdmin(){
  isAdmin=!error&&!!data;
  $('adminPanel').classList.toggle('hidden',!isAdmin);
  $('adminLink').classList.toggle('hidden',!isAdmin);
-
  if(isAdmin)await loadAdmin();
 }
 
@@ -504,122 +598,132 @@ async function logout(){
  await refreshSession();
  status($('authStatus'),'تم تسجيل الخروج بنجاح.');
 }
-
 $('logoutBtn').addEventListener('click',logout);
 $('menuLogout').addEventListener('click',logout);
 
 $('signupBtn').addEventListener('click',async()=>{
  const email=val('email'),password=$('password').value;
-
  if(!email||password.length<8){
   status($('authStatus'),'أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.',true);
   return;
  }
-
- const {data,error}=await supabase.auth.signUp({
-  email,password,
-  options:{emailRedirectTo:location.origin}
- });
-
- if(error){
-  status($('authStatus'),'تعذّر إنشاء الحساب: '+error.message,true);
-  return;
- }
-
- if(data.session){
-  status($('authStatus'),'تم إنشاء الحساب وتسجيل الدخول.');
-  await refreshSession();
-  await loadPublicListings();
- }else{
-  status($('authStatus'),'تم إرسال رسالة تأكيد إلى بريدك. افتحها ثم ارجع وسجّل الدخول.');
+ const btn=$('signupBtn');
+ btn.disabled=true;
+ try{
+  const {data,error}=await supabase.auth.signUp({
+   email,password,
+   options:{emailRedirectTo:location.origin}
+  });
+  if(error)throw error;
+  if(data.session){
+   status($('authStatus'),'تم إنشاء الحساب وتسجيل الدخول.');
+   await refreshSession();
+   await loadPublicListings();
+  }else{
+   status($('authStatus'),'تم إرسال رسالة تأكيد إلى بريدك. افتحها ثم ارجع وسجّل الدخول.');
+  }
+ }catch(err){
+  status($('authStatus'),'تعذّر إنشاء الحساب: '+err.message,true);
+ }finally{
+  btn.disabled=false;
  }
 });
 
 $('loginBtn').addEventListener('click',async()=>{
  const email=val('email'),password=$('password').value;
-
  if(!email||!password){
   status($('authStatus'),'أدخل البريد وكلمة المرور.',true);
   return;
  }
-
- const {error}=await supabase.auth.signInWithPassword({email,password});
-
- if(error){
-  status($('authStatus'),'تعذّر تسجيل الدخول: '+error.message,true);
-  return;
+ const btn=$('loginBtn');
+ btn.disabled=true;
+ try{
+  const {error}=await supabase.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  $('password').value='';
+  await refreshSession();
+  await loadPublicListings();
+  $('profileMenu').open=false;
+  status($('authStatus'),'تم تسجيل الدخول بنجاح.');
+ }catch(err){
+  status($('authStatus'),'تعذّر تسجيل الدخول: '+err.message,true);
+ }finally{
+  btn.disabled=false;
  }
-
- status($('authStatus'),'تم تسجيل الدخول بنجاح.');
- $('password').value='';
- await refreshSession();
- await loadPublicListings();
- $('profileMenu').open=false;
 });
 
 async function uploadImages(files){
- const urls=[];
+ const urls=[],paths=[];
+ try{
+  for(const file of files){
+   if(!['image/jpeg','image/png','image/webp'].includes(file.type))
+    throw new Error('صيغة صورة غير مدعومة. استخدم JPG أو PNG أو WEBP.');
+   if(file.size>3*1024*1024)
+    throw new Error('حجم كل صورة يجب ألا يتجاوز 3 ميغابايت.');
 
- for(const file of files){
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type))
-   throw new Error('صيغة صورة غير مدعومة.');
+   const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+   const path=`${user.id}/${crypto.randomUUID()}.${ext}`;
+   const {error}=await supabase.storage.from(bucket).upload(path,file,{
+    cacheControl:'3600',upsert:false,contentType:file.type
+   });
+   if(error)throw error;
 
-  if(file.size>3*1024*1024)
-   throw new Error('حجم كل صورة يجب ألا يتجاوز 3 ميغابايت.');
-
-  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
-  const path=`${user.id}/${crypto.randomUUID()}.${ext}`;
-
-  const {error}=await supabase.storage.from(bucket).upload(path,file,{
-   cacheControl:'3600',upsert:false,contentType:file.type
-  });
-
-  if(error)throw error;
-
-  const {data}=supabase.storage.from(bucket).getPublicUrl(path);
-  urls.push(data.publicUrl);
+   paths.push(path);
+   const {data}=supabase.storage.from(bucket).getPublicUrl(path);
+   urls.push(data.publicUrl);
+  }
+  return {urls,paths};
+ }catch(err){
+  if(paths.length){
+   await supabase.storage.from(bucket).remove(paths);
+  }
+  throw err;
  }
- return urls;
+}
+
+async function removeUnusedUploadedFiles(paths){
+ if(paths?.length){
+  const {error}=await supabase.storage.from(bucket).remove(paths);
+  if(error)console.warn('تعذر حذف بعض الصور غير المستخدمة:',error.message);
+ }
 }
 
 $('listingForm').addEventListener('submit',async e=>{
  e.preventDefault();
-
  if(!user){
   status($('listingStatus'),'سجّل الدخول أولاً.',true);
   return;
  }
 
  const website=val('fWebsite');
-
  if(website&&!safeUrl(website)){
   status($('listingStatus'),'رابط الموقع غير صحيح. استخدم رابطاً يبدأ بـ https://',true);
   return;
  }
 
  const files=[...$('fImages').files];
-
- if(files.length>4){
-  status($('listingStatus'),'يمكنك رفع 4 صور كحد أقصى.',true);
+ const keptImages=editingId?getKeptImages():[];
+ if(keptImages.length+files.length>4){
+  status($('listingStatus'),'المجموع النهائي للصور لا يمكن أن يتجاوز 4 صور. أزل بعض الصور أو اختر صوراً أقل.',true);
   return;
  }
 
+ const wasEditing=!!editingId;
+ const currentId=editingId;
  const btn=$('saveListingBtn');
  btn.disabled=true;
  btn.textContent='جارٍ الحفظ...';
 
+ let uploadedPaths=[];
+ let saveSucceeded=false;
+
  try{
-  let imageUrls=editingId
-   ?[...(allListings.find(x=>x.id===editingId)?.image_urls||[])]
-   :[];
-
+  let newUploads={urls:[],paths:[]};
   if(files.length){
-   imageUrls=[...imageUrls,...await uploadImages(files)];
+   newUploads=await uploadImages(files);
+   uploadedPaths=newUploads.paths;
   }
-
-  if(imageUrls.length>4){
-   throw new Error('المجموع النهائي للصور لا يمكن أن يتجاوز 4 صور.');
-  }
+  const imageUrls=[...keptImages,...newUploads.urls];
 
   const row={
    name:val('fName'),
@@ -635,23 +739,33 @@ $('listingForm').addEventListener('submit',async e=>{
   };
 
   let result;
-
-  if(editingId){
+  if(wasEditing){
    result=await supabase.from('listings')
-    .update(row).eq('id',editingId).eq('owner_id',user.id);
+    .update(row)
+    .eq('id',currentId)
+    .eq('owner_id',user.id)
+    .select('id')
+    .maybeSingle();
+   if(result.error)throw result.error;
+   if(!result.data)throw new Error('لم يتم العثور على الإعلان أو لا تملك صلاحية تعديله.');
   }else{
    result=await supabase.from('listings')
-    .insert({...row,owner_id:user.id,status:'active'});
+    .insert({...row,owner_id:user.id,status:'active'})
+    .select('id')
+    .single();
+   if(result.error)throw result.error;
   }
 
-  if(result.error)throw result.error;
-
-  status($('listingStatus'),editingId?'تم تحديث الإعلان.':'تم نشر الإعلان بنجاح.');
-  clearEditor();
+  saveSucceeded=true;
   await loadPublicListings();
   await loadMyListings();
 
+  clearEditor();
+  status($('listingStatus'),wasEditing?'تم تحديث الإعلان بنجاح.':'تم نشر الإعلان بنجاح.');
+  $('listingStatus').scrollIntoView({behavior:'smooth',block:'center'});
+
  }catch(err){
+  if(!saveSucceeded)await removeUnusedUploadedFiles(uploadedPaths);
   status($('listingStatus'),'لم تكتمل العملية: '+(err.message||'خطأ غير معروف'),true);
  }finally{
   btn.disabled=false;
@@ -665,13 +779,33 @@ function renderCard(item){
  card.dataset.cat=item.category||'';
  card.dataset.city=item.governorate||'';
 
- if(item.image_urls?.length){
+ const urls=(item.image_urls||[]).map(publicImageUrl).filter(Boolean);
+ if(urls.length){
   const img=document.createElement('img');
   img.className='listing-img';
-  img.src=item.image_urls[0];
-  img.alt=item.name;
+  img.src=urls[0];
+  img.alt=item.name||'صورة الإعلان';
   img.loading='lazy';
   card.append(img);
+
+  if(urls.length>1){
+   const gallery=document.createElement('div');
+   gallery.className='gallery';
+   urls.slice(1).forEach((url,index)=>{
+    const a=document.createElement('a');
+    a.href=url;
+    a.target='_blank';
+    a.rel='noopener noreferrer';
+    a.setAttribute('aria-label','عرض الصورة '+(index+2));
+    const thumb=document.createElement('img');
+    thumb.src=url;
+    thumb.alt='صورة إضافية '+(index+2);
+    thumb.loading='lazy';
+    a.append(thumb);
+    gallery.append(a);
+   });
+   card.append(gallery);
+  }
  }
 
  card.append(textEl('span',item.is_featured?'★ إعلان مميز':item.category||'خدمات','tag'));
@@ -684,31 +818,28 @@ function renderCard(item){
 
  if(item.phone){
   const a=textEl('a','اتصال');
-  a.href='tel:'+item.phone;
+  a.href='tel:'+cleanPhone(item.phone);
   actions.append(a);
  }
-
  if(item.whatsapp){
-  const wa=textEl('a','واتساب');
-  wa.href='https://wa.me/'+item.whatsapp.replace(/\D/g,'');
-  wa.target='_blank';
-  wa.rel='noopener noreferrer';
-  actions.append(wa);
+  const digits=String(item.whatsapp).replace(/\D/g,'');
+  if(digits.length>=8){
+   const wa=textEl('a','واتساب');
+   wa.href='https://wa.me/'+digits;
+   wa.target='_blank';
+   wa.rel='noopener noreferrer';
+   actions.append(wa);
+  }
  }
-
  if(item.website_url){
-  const a=textEl('a','الموقع الإلكتروني','website');
-  a.href=item.website_url;
-  a.target='_blank';
-  a.rel='noopener noreferrer';
-  actions.append(a);
- }
-
- if(item.image_urls?.length>1){
-  const a=textEl('a',`عرض الصور (${item.image_urls.length})`);
-  a.href=item.image_urls[0];
-  a.target='_blank';
-  actions.append(a);
+  const url=publicImageUrl(item.website_url);
+  if(url){
+   const a=textEl('a','الموقع الإلكتروني','website');
+   a.href=url;
+   a.target='_blank';
+   a.rel='noopener noreferrer';
+   actions.append(a);
+  }
  }
 
  const report=textEl('button','إبلاغ','secondary small');
@@ -729,7 +860,8 @@ async function loadPublicListings(){
   .limit(150);
 
  if(error){
-  $('cards').replaceChildren(textEl('div','تعذر تحميل الإعلانات حالياً.','empty'));
+  showEmpty('تعذر تحميل الإعلانات حالياً. تحقق من اتصال الموقع ثم أعد المحاولة.');
+  console.error(error);
   return;
  }
 
@@ -748,7 +880,6 @@ async function loadPublicListings(){
 
 async function loadMyListings(){
  if(!user)return;
-
  const {data,error}=await supabase.from('listings')
   .select('id,name,category,governorate,status,created_at')
   .eq('owner_id',user.id)
@@ -761,7 +892,6 @@ async function loadMyListings(){
   host.append(textEl('p','تعذر تحميل إعلاناتك: '+error.message));
   return;
  }
-
  if(!data?.length){
   host.append(textEl('p','ما عندك إعلانات بعد. أضف أول إعلان من النموذج أعلاه.'));
   return;
@@ -817,17 +947,23 @@ async function startEdit(id){
  $('fDescription').value=data.description||'';
  $('fImages').value='';
 
+ renderCurrentImages((data.image_urls||[]).filter(publicImageUrl));
+ $('listingStatus').style.display='none';
  $('editor').scrollIntoView({behavior:'smooth'});
 }
 
 async function deleteOwn(id,name){
  if(!confirm(`هل تريد حذف إعلان «${name}»؟`))return;
 
- const {error}=await supabase.from('listings')
-  .delete().eq('id',id).eq('owner_id',user.id);
+ const {data,error}=await supabase.from('listings')
+  .delete().eq('id',id).eq('owner_id',user.id).select('id');
 
  if(error){
   status($('authStatus'),'تعذر حذف الإعلان: '+error.message,true);
+  return;
+ }
+ if(!data?.length){
+  status($('authStatus'),'لم يتم حذف الإعلان؛ ربما لا تملك صلاحية حذفه.',true);
   return;
  }
 
@@ -839,10 +975,15 @@ async function deleteOwn(id,name){
 async function reportListing(id){
  const reason=prompt('اكتب سبب الإبلاغ باختصار:');
  if(!reason||!reason.trim())return;
+ const cleanReason=reason.trim().slice(0,800);
+ if(cleanReason.length<3){
+  alert('يرجى كتابة سبب أوضح (3 أحرف على الأقل).');
+  return;
+ }
 
  const {error}=await supabase.from('listing_reports').insert({
   listing_id:id,
-  reason:reason.trim().slice(0,800),
+  reason:cleanReason,
   reporter_user_id:user?.id||null
  });
 
@@ -854,6 +995,8 @@ async function reportListing(id){
 }
 
 async function loadAdmin(){
+ if(!isAdmin||!user)return;
+
  const [
   {data:listings,error:e1},
   {data:reports,error:e2}
@@ -872,9 +1015,11 @@ async function loadAdmin(){
  lh.replaceChildren();
 
  if(e1){
-  lh.append(textEl('p','خطأ: '+e1.message));
+  lh.append(textEl('p','تعذر تحميل الإعلانات: '+e1.message));
+ }else if(!listings?.length){
+  lh.append(textEl('p','لا توجد إعلانات حالياً.'));
  }else{
-  (listings||[]).forEach(item=>{
+  listings.forEach(item=>{
    const row=document.createElement('div');
    row.className='dashboard-item';
 
@@ -906,7 +1051,7 @@ async function loadAdmin(){
  rh.replaceChildren();
 
  if(e2){
-  rh.append(textEl('p','خطأ: '+e2.message));
+  rh.append(textEl('p','تعذر تحميل البلاغات: '+e2.message));
  }else if(!reports?.length){
   rh.append(textEl('p','لا توجد بلاغات جديدة.'));
  }else{
@@ -930,48 +1075,66 @@ async function loadAdmin(){
 }
 
 async function adminUpdate(id,changes){
- const {error}=await supabase.from('listings').update(changes).eq('id',id);
+ if(!isAdmin)return;
+ const {data,error}=await supabase.from('listings')
+  .update(changes).eq('id',id).select('id').maybeSingle();
 
  if(error){
   status($('adminStatus'),'تعذر تحديث الإعلان: '+error.message,true);
   return;
  }
+ if(!data){
+  status($('adminStatus'),'لم يتم تحديث الإعلان. تحقق من صلاحيات المدير.',true);
+  return;
+ }
 
+ status($('adminStatus'),'تم تحديث الإعلان.');
  await loadAdmin();
  await loadPublicListings();
 }
 
 async function adminDelete(id){
+ if(!isAdmin)return;
  if(!confirm('تأكيد الحذف النهائي لهذا الإعلان؟'))return;
 
- const {error}=await supabase.from('listings').delete().eq('id',id);
+ const {data,error}=await supabase.from('listings')
+  .delete().eq('id',id).select('id');
 
  if(error){
-  status($('adminStatus'),error.message,true);
+  status($('adminStatus'),'تعذر حذف الإعلان: '+error.message,true);
+  return;
+ }
+ if(!data?.length){
+  status($('adminStatus'),'لم يتم حذف الإعلان. تحقق من صلاحيات المدير.',true);
   return;
  }
 
+ status($('adminStatus'),'تم حذف الإعلان.');
  await loadAdmin();
  await loadPublicListings();
 }
 
 async function resolveReport(id){
+ if(!isAdmin)return;
  const {error}=await supabase.from('listing_reports')
   .update({resolved:true}).eq('id',id);
 
  if(error){
-  status($('adminStatus'),error.message,true);
+  status($('adminStatus'),'تعذر إغلاق البلاغ: '+error.message,true);
   return;
  }
-
+ status($('adminStatus'),'تم إغلاق البلاغ.');
  await loadAdmin();
 }
 
-supabase.auth.onAuthStateChange(()=>{
- setTimeout(async()=>{
+let authEventTimer;
+supabase.auth.onAuthStateChange((event,session)=>{
+ if(event==='TOKEN_REFRESHED')return;
+ clearTimeout(authEventTimer);
+ authEventTimer=setTimeout(async()=>{
   await refreshSession();
   await loadPublicListings();
- },0);
+ },100);
 });
 
 await refreshSession();
@@ -979,7 +1142,9 @@ await loadPublicListings();
 
 if('serviceWorker' in navigator){
  window.addEventListener('load',()=>{
-  navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+  navigator.serviceWorker.register('./service-worker.js').catch(err=>{
+   console.warn('تعذر تشغيل Service Worker:',err);
+  });
  });
 }
 </script>
