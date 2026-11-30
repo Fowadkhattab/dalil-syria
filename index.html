@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -13,212 +12,136 @@
 <link rel="icon" href="./icon-192.svg" type="image/svg+xml">
 <style>
 :root{--green:#146b43;--deep:#0c3928;--red:#c93636;--ink:#17231d;--muted:#68756e;--cream:#f6f8f5;--line:#dce9df}
-*{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
-a{color:inherit;text-decoration:none}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}a{color:inherit;text-decoration:none}
 .top{background:var(--deep);color:#fff;padding:9px 5%;font-size:13px;text-align:center}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.nav{max-width:1120px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--green)}
-.flag{width:37px;height:26px;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 5px #0002}
-.flag i{height:33.33%;display:block}
-.flag i:nth-child(1){background:#16834f}
-.flag i:nth-child(2){background:#fff;position:relative}
-.flag i:nth-child(2):after{content:"★ ★ ★";position:absolute;inset:0;text-align:center;color:#c93636;font-size:10px;line-height:9px;letter-spacing:1px}
-.flag i:nth-child(3){background:#202020}
-.navlinks{display:flex;gap:18px;color:#46534b;font-size:14px}
-.hero{background:linear-gradient(90deg,#0c3928d9,#146b43a8),url('./hero-syria.jpg') center/cover no-repeat;color:#fff;padding:65px 20px 48px;text-align:center;min-height:290px;display:flex;align-items:center;justify-content:center}
-.hero-inner{max-width:850px;margin:auto}
-.hero h1{font-size:clamp(28px,5vw,45px);line-height:1.3;margin:0 0 12px}
-.hero p{margin:0 auto 25px;color:#f0f7f2;max-width:650px}
-.search{background:#fff;border-radius:14px;padding:7px;display:flex;gap:8px;max-width:680px;margin:auto;box-shadow:0 10px 35px #061e1433}
-.search input,.search select{border:0;outline:0;padding:12px;font:inherit;min-width:0;background:#fff;color:var(--ink)}
-.search input{flex:1}
-.search button,.primary{border:0;background:var(--red);color:white;border-radius:10px;padding:10px 22px;font:inherit;font-weight:bold;cursor:pointer}
-main{max-width:1120px;margin:34px auto;padding:0 20px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
-h2{font-size:23px;margin:0;color:var(--deep)}
-.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
-.groups{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.group{background:#fff;border:2px solid var(--green);border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #146b430d}
-.group summary{list-style:none;cursor:pointer;padding:15px 17px;display:flex;align-items:center;gap:12px;font-weight:800;color:var(--deep);font-size:16px}
-.group summary::-webkit-details-marker{display:none}
-.group summary:after{content:"＋";margin-right:auto;color:var(--green);font-size:22px;font-weight:400}
-.group[open] summary{background:#edf5ef;border-bottom:1px solid #d5e6d9}
-.group[open] summary:after{content:"−"}
-.group-icon{font-size:25px}
-.subcats{padding:13px;display:flex;flex-wrap:wrap;gap:8px}
-.subcat{border:1px solid #cfe0d3;background:#f8fbf8;color:#24563c;border-radius:9px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
-.subcat:hover,.subcat.active{background:var(--green);border-color:var(--green);color:white}
-.allcat{border:1px solid var(--green);background:#eaf4ed;color:var(--green);border-radius:9px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;font-weight:bold}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.listing{background:#fff;border:1px solid var(--green);border-radius:14px;padding:17px}
-.tag{display:inline-block;background:#eaf4ed;color:var(--green);padding:3px 9px;border-radius:20px;font-size:12px;margin-bottom:8px}
-.listing h3{margin:0 0 5px;font-size:17px}
-.listing p{margin:0;color:var(--muted);font-size:13px}
-.location{margin-top:12px;color:#59665f;font-size:13px}
-.empty{display:none;background:white;border-radius:12px;padding:20px;text-align:center;color:var(--muted)}
-.cta{margin:36px 0;background:#eaf3ec;border:1px solid var(--green);border-radius:18px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.cta h2{font-size:20px}
-.cta p{margin:5px 0 0;color:var(--muted);font-size:14px}
-footer{background:var(--deep);color:#e8f2eb;padding:28px 20px;text-align:center;font-size:13px}
-footer p{margin:4px}
-@media(max-width:720px){
-.navlinks{display:none}
-.groups{grid-template-columns:1fr}
-.cards{grid-template-columns:1fr}
-.cta{display:block}
-.cta .primary{margin-top:14px}
-.search{flex-wrap:wrap}
-.search input{flex-basis:100%}
-.search select{flex:1}
-}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{max-width:1120px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--green)}.flag{width:37px;height:26px;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 5px #0002}.flag i{height:33.33%;display:block}.flag i:nth-child(1){background:#16834f}.flag i:nth-child(2){background:#fff;position:relative}.flag i:nth-child(2):after{content:"★ ★ ★";position:absolute;inset:0;text-align:center;color:#c93636;font-size:10px;line-height:9px;letter-spacing:1px}.flag i:nth-child(3){background:#202020}
+.navlinks{display:flex;gap:16px;color:#46534b;font-size:14px;align-items:center}.navlinks a:hover{color:var(--green)}
+.hero{background:linear-gradient(90deg,#0c3928df,#146b43a8),url('./hero-syria.jpg') center/cover no-repeat;color:#fff;padding:65px 20px 48px;text-align:center;min-height:290px;display:flex;align-items:center;justify-content:center}.hero-inner{max-width:850px;margin:auto}.hero h1{font-size:clamp(28px,5vw,45px);line-height:1.3;margin:0 0 12px}.hero p{margin:0 auto 25px;color:#f0f7f2;max-width:650px}
+.search{background:#fff;border-radius:14px;padding:7px;display:flex;gap:8px;max-width:720px;margin:auto;box-shadow:0 10px 35px #061e1433}.search input,.search select{border:0;outline:0;padding:12px;font:inherit;min-width:0;background:#fff;color:var(--ink)}.search input{flex:1}
+button,.button{font:inherit;cursor:pointer}.primary{border:0;background:var(--red);color:white;border-radius:10px;padding:10px 20px;font-weight:bold}.green{background:var(--green)}.secondary{border:1px solid var(--green);background:#edf5ef;color:var(--green);border-radius:10px;padding:9px 16px;font-weight:bold}.danger{border:1px solid #c93636;background:#fff1f1;color:#a21f1f;border-radius:10px;padding:8px 13px}.small{padding:6px 10px;font-size:12px}
+main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}h2{font-size:23px;margin:0;color:var(--deep)}h3{margin:0 0 5px}.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:13px}.group{background:#fff;border:2px solid var(--green);border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #146b430d}.group summary{list-style:none;cursor:pointer;padding:15px 17px;display:flex;align-items:center;gap:12px;font-weight:800;color:var(--deep);font-size:16px}.group summary::-webkit-details-marker{display:none}.group summary:after{content:"＋";margin-right:auto;color:var(--green);font-size:22px;font-weight:400}.group[open] summary{background:#edf5ef;border-bottom:1px solid #d5e6d9}.group[open] summary:after{content:"−"}.group-icon{font-size:25px}
+.subcats{padding:13px;display:flex;flex-wrap:wrap;gap:8px}.subcat{border:1px solid #cfe0d3;background:#f8fbf8;color:#24563c;border-radius:9px;padding:8px 12px;font-size:13px}.subcat:hover,.subcat.active{background:var(--green);border-color:var(--green);color:white}.allcat{border:1px solid var(--green);background:#eaf4ed;color:var(--green);border-radius:9px;padding:8px 12px;font-size:13px;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.listing{background:#fff;border:1px solid var(--green);border-radius:14px;padding:16px;min-width:0}.listing.featured{border:2px solid #c99a27;box-shadow:0 4px 16px #c99a271c}.tag{display:inline-block;background:#eaf4ed;color:var(--green);padding:3px 9px;border-radius:20px;font-size:12px;margin-bottom:8px}.featured .tag{background:#fff5d9;color:#7a5900}.listing p{margin:0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.location{margin-top:10px;color:#59665f;font-size:13px}.listing-img{width:100%;height:170px;object-fit:cover;border-radius:10px;margin-bottom:10px;background:#edf3ee}.listing-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.listing-actions a,.listing-actions button{font-size:12px}.website{color:var(--green);text-decoration:underline;font-weight:bold}.empty{display:none;background:white;border-radius:12px;padding:20px;text-align:center;color:var(--muted);grid-column:1/-1}
+.panel{background:#fff;border:2px solid var(--green);border-radius:16px;padding:20px;margin:26px 0}.panel h2{margin-bottom:5px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}.fields input,.fields select,.fields textarea,.authfields input{width:100%;padding:12px;border:1px solid #cbdccf;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}.fields textarea{grid-column:1/-1;min-height:95px;resize:vertical}.authfields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.status{margin-top:12px;padding:10px;border-radius:9px;background:#f1f6f2;color:var(--deep);font-size:14px;display:none;overflow-wrap:anywhere}.status.error{background:#fff0f0;color:#9b1c1c}.hint{font-size:12px;color:var(--muted)}.hidden{display:none!important}.dashboard-list{display:grid;gap:10px;margin-top:15px}.dashboard-item{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.dashboard-item p{margin:0;color:var(--muted);font-size:12px}.cta{margin:36px 0;background:#eaf3ec;border:1px solid var(--green);border-radius:18px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px}.cta h2{font-size:20px}.cta p{margin:5px 0 0;color:var(--muted);font-size:14px}footer{background:var(--deep);color:#e8f2eb;padding:28px 20px;text-align:center;font-size:13px}footer p{margin:4px}
+@media(max-width:720px){.navlinks{display:none}.groups{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.cta{display:block}.cta .primary{margin-top:14px}.search{flex-wrap:wrap}.search input{flex-basis:100%}.search select{flex:1}.fields,.authfields{grid-template-columns:1fr}.dashboard-item{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <div class="top">دليلك للخدمات والمحلات في كل المحافظات السورية</div>
-<header>
-<nav class="nav">
+<header><nav class="nav">
 <a class="brand" href="#"><span class="flag"><i></i><i></i><i></i></span> دليل سوريا</a>
-<div class="navlinks"><a href="#categories">الأقسام</a><a href="#listings">دليل الخدمات</a><a href="#about">عن الدليل</a></div>
-</nav>
-</header>
-<section class="hero">
-<div class="hero-inner">
-<h1>كل سوريا.. أقرب إليك</h1>
-<p>اكتشف المحلات والخدمات والمطاعم والعقارات والسيارات في مكان واحد.</p>
-<div class="search">
-<input id="q" type="search" placeholder="شو عم تدور عليه؟" aria-label="ابحث في الدليل">
-<select id="city" aria-label="اختر المحافظة">
-<option value="">كل المحافظات</option>
-<option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option>
-</select>
-<button id="searchBtn">ابحث</button>
-</div>
-</div>
-</section>
+<div class="navlinks"><a href="#categories">الأقسام</a><a href="#listings">دليل الخدمات</a><a href="#account">حسابي</a><a href="#about">عن الدليل</a></div>
+</nav></header>
+<section class="hero"><div class="hero-inner">
+<h1>كل سوريا.. أقرب إليك</h1><p>اكتشف المحلات والخدمات والمطاعم والعقارات والسيارات في مكان واحد.</p>
+<div class="search"><input id="q" type="search" placeholder="شو عم تدور عليه؟" aria-label="ابحث في الدليل">
+<select id="city" aria-label="اختر المحافظة"><option value="">كل المحافظات</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option></select>
+<button class="primary" id="searchBtn">ابحث</button></div></div></section>
+
 <main>
-<section id="categories">
-<div class="section-head">
-<div><h2>تصفّح الأقسام</h2><p class="sub">اضغط على المجموعة لعرض أقسامها الفرعية</p></div>
-</div>
+<section id="categories"><div class="section-head"><div><h2>تصفّح الأقسام</h2><p class="sub">اضغط على المجموعة لعرض أقسامها الفرعية</p></div></div>
 <div class="groups" id="groups">
-<details class="group">
-<summary><span class="group-icon">🛍️</span> التسوق والطعام</summary>
-<div class="subcats">
-<button class="allcat" data-cat="">عرض الكل</button>
-<button class="subcat" data-cat="محلات">محلات ومتاجر</button>
-<button class="subcat" data-cat="مطاعم">مطاعم ومقاهي</button>
-<button class="subcat" data-cat="أسواق">أسواق ومراكز تجارية</button>
-<button class="subcat" data-cat="حلويات">حلويات ومخابز</button>
-</div>
-</details>
-<details class="group">
-<summary><span class="group-icon">🏥</span> الصحة والطب</summary>
-<div class="subcats">
-<button class="allcat" data-cat="">عرض الكل</button>
-<button class="subcat" data-cat="صيدليات">صيدليات</button>
-<button class="subcat" data-cat="مشافي">مشافي ومراكز طبية</button>
-<button class="subcat" data-cat="أطباء">أطباء وعيادات</button>
-<button class="subcat" data-cat="مخابر">مخابر وتحاليل</button>
-<button class="subcat" data-cat="أسنان">أطباء أسنان</button>
-<button class="subcat" data-cat="إسعاف">إسعاف وطوارئ</button>
-</div>
-</details>
-<details class="group">
-<summary><span class="group-icon">🎓</span> التعليم والتدريب</summary>
-<div class="subcats">
-<button class="allcat" data-cat="">عرض الكل</button>
-<button class="subcat" data-cat="مدارس">مدارس وجامعات</button>
-<button class="subcat" data-cat="معاهد">معاهد ودورات</button>
-<button class="subcat" data-cat="حضانات">حضانات</button>
-<button class="subcat" data-cat="تدريب">تدريب تقني ومهني</button>
-</div>
-</details>
-<details class="group">
-<summary><span class="group-icon">🏠</span> العقارات والنقل والسيارات</summary>
-<div class="subcats">
-<button class="allcat" data-cat="">عرض الكل</button>
-<button class="subcat" data-cat="عقارات">عقارات ومكاتب</button>
-<button class="subcat" data-cat="سيارات">سيارات ومعارض</button>
-<button class="subcat" data-cat="نقل">نقل ومواصلات</button>
-<button class="subcat" data-cat="شحن">شحن وتوصيل</button>
-<button class="subcat" data-cat="سياحة">فنادق وسياحة</button>
-</div>
-</details>
-<details class="group">
-<summary><span class="group-icon">🧰</span> الخدمات والأعمال</summary>
-<div class="subcats">
-<button class="allcat" data-cat="">عرض الكل</button>
-<button class="subcat" data-cat="صيانة">حرفيون وصيانة</button>
-<button class="subcat" data-cat="بنوك">بنوك وحوالات</button>
-<button class="subcat" data-cat="محامون">محامون ومحاسبون</button>
-<button class="subcat" data-cat="عمل">فرص عمل</button>
-<button class="subcat" data-cat="خدمات منزلية">خدمات منزلية</button>
-<button class="subcat" data-cat="عامة">مؤسسات وخدمات عامة</button>
-</div>
-</details>
-<details class="group">
-<summary><span class="group-icon">✨</span> خدمات ومعلومات إضافية</summary>
-<div class="subcats">
-<button class="allcat" data-cat="">عرض الكل</button>
-<button class="subcat" data-cat="ذهب">الذهب والعملات</button>
-<button class="subcat" data-cat="حاسبة">حاسبة</button>
-<button class="subcat" data-cat="طقس">الطقس</button>
-<button class="subcat" data-cat="أخبار">أخبار ومعلومات</button>
-</div>
-</details>
-</div>
+<details class="group"><summary><span class="group-icon">🛍️</span> التسوق والطعام</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="محلات">محلات ومتاجر</button><button class="subcat" data-cat="مطاعم">مطاعم ومقاهي</button><button class="subcat" data-cat="أسواق">أسواق ومراكز تجارية</button><button class="subcat" data-cat="حلويات">حلويات ومخابز</button></div></details>
+<details class="group"><summary><span class="group-icon">🏥</span> الصحة والطب</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="صيدليات">صيدليات</button><button class="subcat" data-cat="مشافي">مشافي ومراكز طبية</button><button class="subcat" data-cat="أطباء">أطباء وعيادات</button><button class="subcat" data-cat="مخابر">مخابر وتحاليل</button><button class="subcat" data-cat="أسنان">أطباء أسنان</button><button class="subcat" data-cat="إسعاف">إسعاف وطوارئ</button></div></details>
+<details class="group"><summary><span class="group-icon">🎓</span> التعليم والتدريب</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="مدارس">مدارس وجامعات</button><button class="subcat" data-cat="معاهد">معاهد ودورات</button><button class="subcat" data-cat="حضانات">حضانات</button><button class="subcat" data-cat="تدريب">تدريب تقني ومهني</button></div></details>
+<details class="group"><summary><span class="group-icon">🏠</span> العقارات والنقل والسيارات</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="عقارات">عقارات ومكاتب</button><button class="subcat" data-cat="سيارات">سيارات ومعارض</button><button class="subcat" data-cat="نقل">نقل ومواصلات</button><button class="subcat" data-cat="شحن">شحن وتوصيل</button><button class="subcat" data-cat="سياحة">فنادق وسياحة</button></div></details>
+<details class="group"><summary><span class="group-icon">🧰</span> الخدمات والأعمال</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="صيانة">حرفيون وصيانة</button><button class="subcat" data-cat="بنوك">بنوك وحوالات</button><button class="subcat" data-cat="محامون">محامون ومحاسبون</button><button class="subcat" data-cat="عمل">فرص عمل</button><button class="subcat" data-cat="خدمات منزلية">خدمات منزلية</button><button class="subcat" data-cat="عامة">مؤسسات وخدمات عامة</button></div></details>
+<details class="group"><summary><span class="group-icon">✨</span> خدمات ومعلومات إضافية</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="ذهب">الذهب والعملات</button><button class="subcat" data-cat="حاسبة">حاسبة</button><button class="subcat" data-cat="طقس">الطقس</button><button class="subcat" data-cat="أخبار">أخبار ومعلومات</button></div></details>
+</div></section>
+
+<section id="account" class="panel">
+<h2>حساب صاحب المحل</h2><p class="sub">أنشئ حساباً أو سجّل الدخول لإضافة إعلاناتك وإدارتها.</p>
+<div class="authfields"><input id="email" type="email" autocomplete="email" placeholder="البريد الإلكتروني"><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور (8 أحرف على الأقل)"></div>
+<div class="actions"><button class="primary" id="signupBtn">إنشاء حساب</button><button class="secondary" id="loginBtn">تسجيل الدخول</button><button class="secondary hidden" id="logoutBtn">تسجيل الخروج</button></div>
+<div class="status" id="authStatus" role="status"></div>
 </section>
-<section id="listings" style="margin-top:34px">
-<div class="section-head">
-<div><h2>استكشف الدليل</h2><p class="sub">نماذج توضيحية لشكل الإعلانات — ليست إعلانات حقيقية</p></div>
-</div>
-<div class="cards" id="cards">
-<article class="listing" data-cat="محلات" data-city="دمشق"><span class="tag">محلات</span><h3>متجر الأمل</h3><p>نموذج توضيحي لإعلان متجر محلي.</p><div class="location">📍 دمشق</div></article>
-<article class="listing" data-cat="مطاعم" data-city="حلب"><span class="tag">مطاعم</span><h3>مطعم الياسمين</h3><p>نموذج توضيحي لإعلان مطعم.</p><div class="location">📍 حلب</div></article>
-<article class="listing" data-cat="عقارات" data-city="حمص"><span class="tag">عقارات</span><h3>مكتب الدار</h3><p>نموذج توضيحي لخدمة عقارية.</p><div class="location">📍 حمص</div></article>
-<article class="listing" data-cat="سيارات" data-city="اللاذقية"><span class="tag">سيارات</span><h3>معرض الطريق</h3><p>نموذج توضيحي لإعلان سيارات.</p><div class="location">📍 اللاذقية</div></article>
-<article class="listing" data-cat="محلات" data-city="درعا"><span class="tag">محلات</span><h3>سوق البلد</h3><p>نموذج توضيحي لمحل تجاري.</p><div class="location">📍 درعا</div></article>
-<article class="listing" data-cat="مطاعم" data-city="طرطوس"><span class="tag">مطاعم</span><h3>مذاق الساحل</h3><p>نموذج توضيحي لمطعم.</p><div class="location">📍 طرطوس</div></article>
-</div>
-<div class="empty" id="empty">ما لقينا نتائج مطابقة. جرّب كلمة أو محافظة ثانية.</div>
+
+<section id="editor" class="panel hidden">
+<h2 id="editorTitle">إضافة إعلان جديد</h2><p class="sub">أضف معلومات دقيقة وصوراً واضحة. النشر فوري بعد الإرسال.</p>
+<form id="listingForm"><div class="fields">
+<input id="fName" required maxlength="120" placeholder="اسم المحل أو الخدمة">
+<select id="fCategory" required><option value="">اختر القسم</option><option>محلات</option><option>مطاعم</option><option>أسواق</option><option>حلويات</option><option>صيدليات</option><option>مشافي</option><option>أطباء</option><option>مخابر</option><option>أسنان</option><option>إسعاف</option><option>مدارس</option><option>معاهد</option><option>حضانات</option><option>تدريب</option><option>عقارات</option><option>سيارات</option><option>نقل</option><option>شحن</option><option>سياحة</option><option>صيانة</option><option>بنوك</option><option>محامون</option><option>عمل</option><option>خدمات منزلية</option><option>عامة</option><option>ذهب</option><option>أخرى</option></select>
+<select id="fCity" required><option value="">اختر المحافظة</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option></select>
+<input id="fArea" maxlength="120" placeholder="المنطقة أو المدينة"><input id="fAddress" maxlength="250" placeholder="العنوان بالتفصيل">
+<input id="fPhone" type="tel" maxlength="40" placeholder="رقم الهاتف"><input id="fWhatsapp" type="tel" maxlength="40" placeholder="رقم واتساب (اختياري)">
+<input id="fWebsite" type="url" placeholder="رابط موقعك الإلكتروني (اختياري)">
+<textarea id="fDescription" maxlength="1200" placeholder="وصف مختصر عن المحل أو الخدمات"></textarea>
+<label>صور الإعلان (حتى 4 صور)<input id="fImages" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+</div><p class="hint">الصور بصيغ JPG أو PNG أو WEBP، وبحد أقصى 4 صور، 3 ميغابايت للصورة.</p>
+<div class="actions"><button class="primary" id="saveListingBtn" type="submit">نشر الإعلان</button><button class="secondary hidden" id="cancelEditBtn" type="button">إلغاء التعديل</button></div></form>
+<div class="status" id="listingStatus" role="status"></div>
 </section>
-<section class="cta" id="about">
-<div><h2>عندك محل أو خدمة؟</h2><p>قريباً ستتمكن من إضافة إعلانك إلى دليل سوريا بعد إطلاق التسجيل ومراجعة الإعلانات.</p></div>
-<span class="primary" style="background:#146b43;cursor:default">الإضافة قريباً</span>
+
+<section id="myListings" class="panel hidden"><h2>إعلاناتي</h2><p class="sub">يمكنك تعديل إعلانك أو حذفه في أي وقت.</p><div id="myListingsList" class="dashboard-list"></div></section>
+
+<section id="adminPanel" class="panel hidden"><h2>لوحة إدارة الدليل</h2><p class="sub">إدارة البلاغات والإعلانات. لا تظهر هذه اللوحة إلا للحساب الذي تضيفه كمدير في قاعدة البيانات.</p>
+<h3 style="margin-top:18px">الإعلانات</h3><div id="adminListings" class="dashboard-list"></div>
+<h3 style="margin-top:22px">البلاغات</h3><div id="reportsList" class="dashboard-list"></div>
+<div class="status" id="adminStatus"></div>
 </section>
+
+<section id="listings" style="margin-top:34px"><div class="section-head"><div><h2>استكشف الدليل</h2><p class="sub">الإعلانات المنشورة من أصحابها تظهر هنا مباشرة.</p></div></div>
+<div class="cards" id="cards"><div class="empty" id="empty" style="display:block">جارٍ تحميل الإعلانات...</div></div></section>
+<section class="cta" id="about"><div><h2>عندك محل أو خدمة؟</h2><p>أنشئ حساباً مجانياً وأضف بيانات محلك إلى دليل سوريا.</p></div><a class="primary green" href="#account">سجّل وأضف إعلانك</a></section>
 </main>
-<footer><p><b>دليل سوريا</b> — معاً.. نبني سوريا أجمل</p><p>نسخة تجريبية أولية | جميع الحقوق محفوظة</p></footer>
-<script>
-const q=document.getElementById('q'),city=document.getElementById('city'),cards=[...document.querySelectorAll('.listing')],empty=document.getElementById('empty');
-let category='';
-function filter(){
-let count=0;
-cards.forEach(c=>{
-const okCat=!category||c.dataset.cat===category;
-const okCity=!city.value||c.dataset.city===city.value;
-const okQ=!q.value||c.textContent.toLowerCase().includes(q.value.trim().toLowerCase());
-const show=okCat&&okCity&&okQ;
-c.style.display=show?'block':'none';
-if(show)count++;
-});
-empty.style.display=count?'none':'block';
+<footer><p><b>دليل سوريا</b> — معاً.. نبني سوريا أجمل</p><p>دليل مستقل — تحقق من بيانات مقدمي الخدمات قبل التعامل معهم.</p></footer>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://ujbvznbjkoisuuedaqhb.supabase.co';
+const SUPABASE_KEY='sb_publishable_xXWIfoszaaXF2l88t6Yihg_Tg7zW3Lm';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let user=null, editingId=null, isAdmin=false, allListings=[];
+let activeCategory='';
+const bucket='listing-images';
+
+function status(el,msg,error=false){el.textContent=msg;el.classList.toggle('error',error);el.style.display='block'}
+function val(id){return $(id).value.trim()}
+function safeUrl(s){try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
+function textEl(tag,txt,cls){const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=txt||'';return n}
+function applyFilter(){
+ const q=val('q').toLowerCase(),city=val('city');let shown=0;
+ $('cards').querySelectorAll('.listing').forEach(card=>{
+  const ok=(!activeCategory||card.dataset.cat===activeCategory)&&(!city||card.dataset.city===city)&&(!q||card.textContent.toLowerCase().includes(q));
+  card.classList.toggle('hidden',!ok);if(ok)shown++;
+ });
+ $('empty').style.display=shown?'none':'block';
+ if(!shown)$('empty').textContent='ما لقينا نتائج مطابقة. جرّب كلمة أو محافظة ثانية.';
 }
-document.getElementById('searchBtn').addEventListener('click',filter);
-q.addEventListener('keydown',e=>{if(e.key==='Enter')filter()});
-city.addEventListener('change',filter);
-document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{
-document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('active'));
-b.classList.add('active');
-category=b.dataset.cat;
-filter();
-document.getElementById('listings').scrollIntoView({behavior:'smooth'});
-}));
-document.querySelectorAll('.group').forEach(g=>g.addEventListener('toggle',()=>{
-if(g.open)document.querySelectorAll('.group').forEach(other=>{if(other!==g)other.open=false});
-}));
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
-</script>
-</body>
-</html>
+$('searchBtn').addEventListener('click',applyFilter);$('q').addEventListener('keydown',e=>{if(e.key==='Enter')applyFilter()});$('city').addEventListener('change',applyFilter);
+document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeCategory=b.dataset.cat;applyFilter();$('listings').scrollIntoView({behavior:'smooth'})}));
+document.querySelectorAll('.group').forEach(g=>g.addEventListener('toggle',()=>{if(g.open)document.querySelectorAll('.group').forEach(x=>{if(x!==g)x.open=false})}));
+
+function clearEditor(){editingId=null;$('listingForm').reset();$('editorTitle').textContent='إضافة إعلان جديد';$('saveListingBtn').textContent='نشر الإعلان';$('cancelEditBtn').classList.add('hidden');$('listingStatus').style.display='none'}
+$('cancelEditBtn').addEventListener('click',clearEditor);
+async function refreshSession(){
+ const {data:{session}}=await supabase.auth.getSession();user=session?.user||null;
+ $('logoutBtn').classList.toggle('hidden',!user);$('signupBtn').classList.toggle('hidden',!!user);$('loginBtn').classList.toggle('hidden',!!user);
+ $('editor').classList.toggle('hidden',!user);$('myListings').classList.toggle('hidden',!user);
+ if(user){status($('authStatus'),'تم تسجيل الدخول: '+user.email);await checkAdmin();await loadMyListings()}
+ else{$('authStatus').style.display='none';$('adminPanel').classList.add('hidden');isAdmin=false}
+}
+async function checkAdmin(){
+ const {data,error}=await supabase.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+ isAdmin=!error&&!!data;$('adminPanel').classList.toggle('hidden',!isAdmin);
+ if(isAdmin)await loadAdmin();
+}
+$('signupBtn').addEventListener('click',async()=>{
+ const email=val('email'),password=$('password').value;
+ if(!email||password.length<8){status($('authStatus'),'أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.',true);return}
+ const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:location.origin}});
+ if(error){status($('authStatus'),'تعذّر إنشاء الحساب: '+error.message,true);return}
+ if(data.session){status($('authStatus'),'تم إنشاء الحساب وتسجيل الدخول.');await refreshSession();await loadPublicListings()}
+ else status($('authStatus'),'تم إرسال رسالة تأكيد إلى بريدك. افتحها ثم ارجع وسجّل الدخول.');
+});
+$('loginBtn').addEventListener('click',async()=>{
+ const email=val('email'),password=$('password').value;if(!email||!password){status($('authStatus'),'أدخل البريد وكلمة المرور.',true);return}
+ const {error}=await supabase.auth.signInWithPassword({email,password});if(error){status($('authStatus'),'تعذّر تسجيل الدخول: '+error.message,true);return}
+ status($('authStatus'),'تم تسجيل الدخول بنجاح.');await refreshSession();await loadPublicListings();
+});
+$('logoutBtn').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){status($('authStatus'),error.message,true);return}clearEditor();await refreshSession();status($('authStatus'),'تم تسجيل الخروج.')});
+
+async function uploadImages(f
