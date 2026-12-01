@@ -108,7 +108,7 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 <div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="side-drawer" id="sideDrawer" aria-label="القائمة الجانبية"><div class="drawer-head"><strong>قائمة دليل سوريا</strong><button type="button" class="drawer-close" id="closeSidebar" aria-label="إغلاق">✕</button></div>
 
 <div class="drawer-section"><button class="install-app" id="installAppBtn" type="button" hidden>⬇ تثبيت التطبيق</button></div>
-<div class="drawer-section"><h3>بحث شامل في الدليل</h3><div class="search-tools"><div class="search search-query"><input id="q" type="search" placeholder="ابحث في جميع الإعلانات" aria-label="ابحث في جميع الإعلانات"><button class="primary" id="searchBtn">بحث شامل</button></div><div class="search search-city"><label for="city">📍 المحافظة</label><select id="city" aria-label="اختر المحافظة"><option value="">كل المحافظات</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option></select></div></div></div>
+<div class="drawer-section"><h3>ابحث في الدليل</h3><div class="search-tools"><div class="search search-query"><input id="q" type="search" placeholder="اكتب كلمة للبحث في كل الدليل" aria-label="ابحث في الدليل"><button class="primary" id="searchBtn">ابحث في الدليل</button></div><div class="search search-city"><label for="city">📍 المحافظة</label><select id="city" aria-label="اختر المحافظة"><option value="">كل المحافظات</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option></select></div></div></div>
 <section id="categories"><div class="section-head"><div><h2>تصفّح الأقسام</h2><p class="sub">اضغط على المجموعة لعرض أقسامها الفرعية</p></div></div>
 <div class="groups" id="groups">
 <details class="group"><summary><span class="group-icon">🛍️</span> التسوق والطعام</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="محلات">محلات ومتاجر</button><button class="subcat" data-cat="مطاعم">مطاعم ومقاهي</button><button class="subcat" data-cat="أسواق">أسواق ومراكز تجارية</button><button class="subcat" data-cat="حلويات">حلويات ومخابز</button></div></details>
@@ -311,7 +311,7 @@ $('listingForm').addEventListener('submit',async e=>{
 function renderCard(item){
  const card=document.createElement('article');card.className='listing'+(item.is_featured?' featured':'');card.dataset.cat=item.category||'';card.dataset.city=item.governorate||'';card.dataset.owner=item.owner_id||'';
  // فهرس البحث الشامل: اسم المحل والإعلان والقسم والموقع والتواصل والوصف
- card.dataset.search=[item.name,item.category,item.governorate,item.area,item.address,item.description,item.website_url,item.phone,item.whatsapp].filter(Boolean).join(' ').toLocaleLowerCase('ar');
+ const shopSearchName=businessProfiles[item.owner_id]?.business_name||'';card.dataset.search=[item.name,shopSearchName,item.category,item.governorate,item.area,item.address,item.description,item.website_url,item.phone,item.whatsapp].filter(Boolean).join(' ').toLocaleLowerCase('ar');
  if(item.image_urls?.length){const img=document.createElement('img');img.className='listing-img';img.src=item.image_urls[0];img.alt=item.name;img.loading='lazy';card.append(img)}
  const tag=textEl('span',item.is_featured?'★ إعلان مميز':item.category||'خدمات','tag');card.append(tag);
  const shopName=businessProfiles[item.owner_id]?.business_name||item.name;
@@ -328,7 +328,7 @@ function renderCard(item){
  card.append(actions);return card;
 }
 async function loadPublicListings(){
- const {data,error}=await supabase.from('listings').select('id,name,category,governorate,area,address,phone,whatsapp,website_url,description,image_urls,is_featured,created_at,owner_id').eq('status','active').order('is_featured',{ascending:false}).order('created_at',{ascending:false}).limit(150);
+ const {data,error}=await supabase.from('listings').select('id,name,category,governorate,area,address,phone,whatsapp,website_url,description,image_urls,is_featured,created_at,owner_id').eq('status','active').order('is_featured',{ascending:false}).order('created_at',{ascending:false}).limit(1000);
  if(error){$('cards').replaceChildren(textEl('div','تعذر تحميل الإعلانات حالياً.','empty'));return}
  allListings=data||[];businessProfiles={};
  const ownerIds=[...new Set(allListings.map(x=>x.owner_id).filter(Boolean))];
