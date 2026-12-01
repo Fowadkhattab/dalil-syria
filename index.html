@@ -95,6 +95,11 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 .shop-link:hover{background:#e5f1e8}
 #businessName{grid-column:1/-1}
 
+
+/* تثبيت زر القائمة ليبقى متاحاً أثناء التنقل والتمرير في الموقع */
+.hero-header{position:fixed!important;top:0;left:0;right:0;width:100%;z-index:70!important}
+.hero-header .nav{pointer-events:auto}
+.hero-header .side-open{position:relative;z-index:71;pointer-events:auto}
 </style>
 </head>
 <body>
@@ -172,7 +177,8 @@ const bucket='listing-images';
 const drawer=$('sideDrawer'),backdrop=$('drawerBackdrop');
 function closeSidebar(){drawer.classList.remove('open','account-mode');backdrop.classList.remove('open');$('drawerAccountView').classList.add('hidden');document.body.style.overflow=''}
 function openAccountView(){drawer.classList.add('open','account-mode');backdrop.classList.add('open');$('drawerAccountView').classList.remove('hidden');$('account').classList.remove('hidden');document.body.style.overflow='hidden'}
-$('openSidebar').addEventListener('click',()=>{drawer.classList.remove('account-mode');$('drawerAccountView').classList.add('hidden');drawer.classList.add('open');backdrop.classList.add('open');document.body.style.overflow='hidden'});
+function openDirectoryMenu(){drawer.classList.remove('account-mode');$('drawerAccountView').classList.add('hidden');drawer.classList.add('open');backdrop.classList.add('open');document.body.style.overflow='hidden'}
+$('openSidebar').addEventListener('click',openDirectoryMenu);
 $('closeSidebar').addEventListener('click',closeSidebar);backdrop.addEventListener('click',closeSidebar);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar()});
 
@@ -203,7 +209,7 @@ function openShop(ownerId){if(!ownerId)return;activeOwnerId=ownerId;const shopNa
 $('allShopsBtn').addEventListener('click',openDirectory);
 
 $('openAccountSidebar').addEventListener('click',openAccountView);
-$('visitorAccountLink').addEventListener('click',openAccountView);
+$('visitorAccountLink').addEventListener('click',()=>{openAccountView();$('account').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('businessName').focus({preventScroll:true}),250)});
 
 document.querySelectorAll('.group').forEach(g=>g.addEventListener('toggle',()=>{if(g.open)document.querySelectorAll('.group').forEach(x=>{if(x!==g)x.open=false})}));
 
