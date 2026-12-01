@@ -163,9 +163,10 @@ function val(id){return $(id).value.trim()}
 function safeUrl(s){try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
 function textEl(tag,txt,cls){const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=txt||'';return n}
 function applyFilter(){
- const q=val('q').toLowerCase(),city=val('city');let shown=0;
+ const q=val('q').trim().toLocaleLowerCase('ar'),city=val('city');let shown=0;
  $('cards').querySelectorAll('.listing').forEach(card=>{
-  const ok=(!activeCategory||card.dataset.cat===activeCategory)&&(!city||card.dataset.city===city)&&(!q||card.textContent.toLowerCase().includes(q));
+  const searchable=card.dataset.search||card.textContent.toLocaleLowerCase('ar');
+  const ok=(!activeCategory||card.dataset.cat===activeCategory)&&(!city||card.dataset.city===city)&&(!q||searchable.includes(q));
   card.classList.toggle('hidden',!ok);if(ok)shown++;
  });
  $('empty').style.display=shown?'none':'block';
@@ -261,6 +262,8 @@ $('listingForm').addEventListener('submit',async e=>{
 });
 function renderCard(item){
  const card=document.createElement('article');card.className='listing'+(item.is_featured?' featured':'');card.dataset.cat=item.category||'';card.dataset.city=item.governorate||'';
+ // فهرس البحث الشامل: اسم المحل والإعلان والقسم والموقع والتواصل والوصف
+ card.dataset.search=[item.name,item.category,item.governorate,item.area,item.address,item.description,item.website_url,item.phone,item.whatsapp].filter(Boolean).join(' ').toLocaleLowerCase('ar');
  if(item.image_urls?.length){const img=document.createElement('img');img.className='listing-img';img.src=item.image_urls[0];img.alt=item.name;img.loading='lazy';card.append(img)}
  const tag=textEl('span',item.is_featured?'★ إعلان مميز':item.category||'خدمات','tag');card.append(tag);
  card.append(textEl('h3',item.name));
