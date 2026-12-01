@@ -225,6 +225,7 @@ async function checkAdmin(){
  if(isAdmin)await loadAdmin();
 }
 $('signupBtn').addEventListener('click',async()=>{
+ $('businessName').classList.remove('hidden');
  const email=val('email'),password=$('password').value,businessName=val('businessName');
  if(!businessName){status($('authStatus'),'اكتب اسم المحل أو النشاط التجاري أولاً.',true);return}
  if(!email||password.length<8){status($('authStatus'),'أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.',true);return}
@@ -234,6 +235,7 @@ $('signupBtn').addEventListener('click',async()=>{
  else status($('authStatus'),'تم إرسال رسالة تأكيد إلى بريدك. افتحها ثم ارجع وسجّل الدخول.');
 });
 $('loginBtn').addEventListener('click',async()=>{
+ $('businessName').classList.add('hidden');
  const email=val('email'),password=$('password').value;if(!email||!password){status($('authStatus'),'أدخل البريد وكلمة المرور.',true);return}
  const {error}=await supabase.auth.signInWithPassword({email,password});if(error){status($('authStatus'),'تعذّر تسجيل الدخول: '+error.message,true);return}
  status($('authStatus'),'تم تسجيل الدخول بنجاح.');await refreshSession();await loadPublicListings();
@@ -326,7 +328,9 @@ async function loadMyListings(){
  const host=$('myListingsList');host.replaceChildren();
  if(error){host.append(textEl('p','تعذر تحميل إعلاناتك: '+error.message));return}
  const requestRows=reqError?[]:(requests||[]);
- if(data?.length){$('ownerWelcomeEmail').textContent='، '+data[0].name;}
+ const publicBusinessName=businessProfiles[user.id]?.business_name||user.user_metadata?.business_name;
+ if(publicBusinessName){$('ownerWelcomeEmail').textContent='، '+publicBusinessName;}
+ else if(data?.length){$('ownerWelcomeEmail').textContent='، '+data[0].name;}
  else{$('ownerWelcomeEmail').textContent='، صاحب دليل سوريا';}
  if(!data?.length){host.append(textEl('p','ما عندك إعلانات بعد. اضغط «إضافة إعلان» للبدء.'));return}
  data.forEach(item=>{
