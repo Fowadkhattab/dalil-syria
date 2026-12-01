@@ -233,9 +233,9 @@ async function refreshSession(){
  $('openAccountSidebar').hidden=!user;
  $('visitorAccountLink').classList.toggle('hidden',!!user);
  $('signupBtn').classList.toggle('hidden',!!user);$('loginBtn').classList.toggle('hidden',!!user);$('forgotPasswordBtn').classList.toggle('hidden',!!user);
- $('loginArea').classList.toggle('hidden',!!user);$('signedInBox').classList.toggle('hidden',!user);$('memberLinks').classList.toggle('hidden',!user);$('loginMenuLink').classList.toggle('hidden',!!user);
- $('profileEmail').textContent='';$('cta').classList.add('hidden');$('account').classList.add('hidden');$('ownerWelcome').classList.toggle('show',!!user);$('ownerWelcomeEmail').textContent='';
- if(user){$('signedInEmail').textContent=user.email;await loadBusinessProfile();$('profileBusinessName').value=businessProfiles[user.id]?.business_name||user.user_metadata?.business_name||'';await checkAdmin();$('menuAdmin').classList.toggle('hidden',!isAdmin);await loadMyListings();showOwnerPanel('home')}
+ $('loginArea').classList.toggle('hidden',!!user);$('signedInBox').classList.toggle('hidden',!user);$('memberLinks').classList.toggle('hidden',!user);
+ $('cta').classList.add('hidden');$('account').classList.add('hidden');$('ownerWelcome').classList.toggle('show',!!user);$('ownerWelcomeEmail').textContent='';
+ if(user){await loadBusinessProfile();$('profileBusinessName').value=businessProfiles[user.id]?.business_name||user.user_metadata?.business_name||'';await checkAdmin();$('menuAdmin').classList.toggle('hidden',!isAdmin);await loadMyListings();showOwnerPanel('home')}
  else{isAdmin=false;$('adminPanel').classList.add('hidden');$('myListings').classList.add('hidden');$('editor').classList.add('hidden');$('account').classList.add('hidden');}
 }
 async function checkAdmin(){
