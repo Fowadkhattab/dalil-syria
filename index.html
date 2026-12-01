@@ -28,23 +28,27 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 .profile-menu{position:relative}.profile-menu summary{list-style:none;cursor:pointer;background:#edf5ef;color:var(--green);border:1px solid var(--green);border-radius:10px;padding:8px 13px;font-weight:bold;font-size:14px;white-space:nowrap}.profile-menu summary::-webkit-details-marker{display:none}.profile-dropdown{position:absolute;top:calc(100% + 8px);left:0;width:230px;background:#fff;border:2px solid var(--green);border-radius:13px;padding:9px;box-shadow:0 8px 25px #0002;z-index:30}.profile-dropdown button,.profile-dropdown a{display:block;width:100%;text-align:right;padding:9px 10px;border:0;border-radius:8px;background:#fff;color:var(--deep);font:inherit;font-size:13px;cursor:pointer}.profile-dropdown button:hover,.profile-dropdown a:hover{background:#edf5ef}.profile-email{padding:8px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-bottom:5px}.promotion-status{font-size:13px;color:var(--deep);margin-top:7px}.promotion-box{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.promotion-box select{padding:7px;border:1px solid #cbdccf;border-radius:8px;font:inherit}.owner-message{margin:8px 0;padding:10px;background:#edf5ef;border-radius:9px;color:var(--deep)}
 .owner-welcome{display:none;max-width:1120px;margin:12px auto 0;padding:12px 16px;background:#eaf4ed;border:1px solid var(--green);border-radius:12px;align-items:center;justify-content:space-between;gap:12px;color:var(--deep)}.owner-welcome.show{display:flex}.owner-welcome p{margin:0;font-size:14px}.owner-welcome strong{color:var(--green)}.owner-welcome-actions{display:flex;gap:7px;flex-wrap:wrap}.owner-welcome-actions button{font-size:12px}@media(max-width:720px){.owner-welcome{margin:10px 12px;align-items:flex-start;flex-direction:column}.nav{flex-wrap:wrap}.navlinks{display:flex;order:3;width:100%;justify-content:center;gap:12px;font-size:12px}.profile-menu{margin-right:auto}}
 @media(max-width:720px){.groups{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.cta{display:block}.cta .primary{margin-top:14px}.search{flex-wrap:wrap}.search input{flex-basis:100%}.search select{flex:1}.fields,.authfields{grid-template-columns:1fr}.dashboard-item{align-items:flex-start;flex-direction:column}}
+
+/* تصميم الواجهة بالصورة والقائمة الجانبية */
+.hero{position:relative;display:block;min-height:390px;padding:0 20px 55px;background-position:center;background-size:cover}.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,#082d20c9 0%,#0c39287a 48%,#0c3928b8 100%);pointer-events:none}.hero-header{position:relative;z-index:3;background:transparent;border:0}.hero-header .nav{max-width:1180px;padding:17px 20px;color:#fff}.hero-header .brand{color:#fff}.hero-header .flag{width:42px;height:30px}.hero-header .profile-menu summary,.hero-header .side-open,.hero-header .install-app{background:#ffffffeb;color:var(--deep);border:1px solid #fff}.hero-header .profile-dropdown{color:var(--deep)}.hero-header .side-open{margin-right:auto}.hero-header .nav{justify-content:flex-start}.hero-header .profile-menu{margin-right:auto}.hero-header .install-app{border-radius:10px;padding:8px 12px;font:inherit;font-weight:bold;cursor:pointer}.hero-inner{position:relative;z-index:1;padding-top:35px}.top-listings{max-width:1120px;margin:22px auto 10px;padding:0 20px}.top-listings .section-head{margin-bottom:12px}.drawer-backdrop{position:fixed;inset:0;background:#071b12a6;z-index:80;opacity:0;visibility:hidden;transition:.2s}.side-drawer{position:fixed;z-index:81;top:0;right:0;width:min(390px,88vw);height:100dvh;overflow-y:auto;background:#f8fbf8;padding:16px;box-shadow:-8px 0 30px #0002;transform:translateX(105%);transition:transform .25s}.side-drawer.open{transform:translateX(0)}.drawer-backdrop.open{opacity:1;visibility:visible}.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:var(--deep);font-size:18px}.drawer-close{border:0;background:#eaf4ed;color:var(--green);border-radius:9px;padding:7px 12px;font-size:18px}.side-drawer #categories{display:block;margin:12px 0}.side-drawer #categories .section-head{margin:8px 0 12px}.side-drawer .groups{grid-template-columns:1fr;gap:9px}.side-drawer .group summary{padding:12px;font-size:14px}.side-drawer .subcats{padding:10px}.side-drawer .owner-welcome{margin:0 0 12px;padding:12px;display:none;flex-direction:column;align-items:stretch}.side-drawer .owner-welcome.show{display:flex}.side-drawer .owner-welcome p{font-size:13px}.side-drawer .owner-welcome-actions{display:grid;grid-template-columns:1fr 1fr}.side-drawer #categories h2{font-size:19px}.top-listings .cards{margin-bottom:20px}
+@media(max-width:720px){.hero{min-height:390px;padding:0 12px 40px}.hero-header .nav{padding:12px 5px;gap:8px;flex-wrap:wrap}.hero-header .brand{font-size:17px}.hero-header .side-open{font-size:12px;padding:7px 9px}.hero-header .profile-menu summary{font-size:12px;padding:7px 9px}.hero-header .install-app{font-size:11px;padding:7px 8px}.hero-inner{padding-top:45px}.top-listings{margin-top:18px;padding:0 13px}.side-drawer{padding:13px}}
 </style>
 </head>
 <body>
 <div class="top">دليلك للخدمات والمحلات في كل المحافظات السورية</div>
-<header><nav class="nav">
+
+
+<section class="hero"><div class="hero-shade"></div><header class="hero-header"><nav class="nav">
 <a class="brand" href="#"><span class="flag"><i></i><i></i><i></i></span> دليل سوريا</a>
-<div class="navlinks"><a href="#categories">الأقسام</a><a href="#listings">دليل الخدمات</a><a href="#about">عن الدليل</a></div><details class="profile-menu" id="profileMenu"><summary id="profileLabel">👤 حسابي</summary><div class="profile-dropdown"><div class="profile-email" id="profileEmail">أهلاً بك في دليل سوريا</div><div id="memberLinks" class="hidden"><button type="button" id="menuMyListings">🏪 إعلاناتي وإدارتها</button><button type="button" id="menuAddListing">➕ إضافة إعلان</button><button type="button" id="menuAccount">👤 بيانات الحساب</button><button type="button" id="menuAdmin" class="hidden">⚙️ إدارة الدليل</button><button type="button" id="menuLogout">🚪 تسجيل الخروج</button></div><a href="#account" id="loginMenuLink">🔐 تسجيل الدخول / إنشاء حساب</a></div></details>
-</nav></header>
-<div class="owner-welcome" id="ownerWelcome"><p>مرحباً <strong id="ownerWelcomeEmail"></strong> — أنت الآن تتصفح دليل سوريا كالمعتاد، ويمكنك رؤية إعلانات الجميع.</p><div class="owner-welcome-actions"><button class="secondary small" type="button" id="welcomeMyListings">إعلاناتي</button><button class="primary green small" type="button" id="welcomeAddListing">＋ إضافة إعلان</button></div></div>
-<section class="hero"><div class="hero-inner">
+<button class="secondary small side-open" id="openSidebar" type="button">☰ القائمة</button><details class="profile-menu" id="profileMenu"><summary id="profileLabel">👤 حسابي</summary><div class="profile-dropdown"><div class="profile-email" id="profileEmail">أهلاً بك في دليل سوريا</div><div id="memberLinks" class="hidden"><button type="button" id="menuMyListings">🏪 إعلاناتي وإدارتها</button><button type="button" id="menuAddListing">➕ إضافة إعلان</button><button type="button" id="menuAccount">👤 بيانات الحساب</button><button type="button" id="menuAdmin" class="hidden">⚙️ إدارة الدليل</button><button type="button" id="menuLogout">🚪 تسجيل الخروج</button></div><a href="#account" id="loginMenuLink">🔐 تسجيل الدخول / إنشاء حساب</a></div></details>
+<button class="install-app" id="installAppBtn" type="button" hidden>⬇ تثبيت التطبيق</button></nav></header><div class="hero-inner">
 <h1>كل سوريا.. أقرب إليك</h1><p>اكتشف المحلات والخدمات والمطاعم والعقارات والسيارات في مكان واحد.</p>
 <div class="search"><input id="q" type="search" placeholder="شو عم تدور عليه؟" aria-label="ابحث في الدليل">
 <select id="city" aria-label="اختر المحافظة"><option value="">كل المحافظات</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option></select>
 <button class="primary" id="searchBtn">ابحث</button></div></div></section>
-
-<main>
-<section id="categories"><div class="section-head"><div><h2>تصفّح الأقسام</h2><p class="sub">اضغط على المجموعة لعرض أقسامها الفرعية</p></div></div>
+<section id="listings" class="top-listings"><div class="section-head"><div><h2>استكشف الدليل</h2><p class="sub">الإعلانات المنشورة من أصحابها تظهر هنا مباشرة.</p></div></div>
+<div class="cards" id="cards"><div class="empty" id="empty" style="display:block">جارٍ تحميل الإعلانات...</div></div></section>
+<div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="side-drawer" id="sideDrawer" aria-label="القائمة الجانبية"><div class="drawer-head"><strong>قائمة دليل سوريا</strong><button type="button" class="drawer-close" id="closeSidebar" aria-label="إغلاق">✕</button></div><div class="owner-welcome" id="ownerWelcome"><p>مرحباً <strong id="ownerWelcomeEmail"></strong> — أنت الآن تتصفح دليل سوريا كالمعتاد، ويمكنك رؤية إعلانات الجميع.</p><div class="owner-welcome-actions"><button class="secondary small" type="button" id="welcomeMyListings">إعلاناتي</button><button class="primary green small" type="button" id="welcomeAddListing">＋ إضافة إعلان</button></div></div><section id="categories"><div class="section-head"><div><h2>تصفّح الأقسام</h2><p class="sub">اضغط على المجموعة لعرض أقسامها الفرعية</p></div></div>
 <div class="groups" id="groups">
 <details class="group"><summary><span class="group-icon">🛍️</span> التسوق والطعام</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="محلات">محلات ومتاجر</button><button class="subcat" data-cat="مطاعم">مطاعم ومقاهي</button><button class="subcat" data-cat="أسواق">أسواق ومراكز تجارية</button><button class="subcat" data-cat="حلويات">حلويات ومخابز</button></div></details>
 <details class="group"><summary><span class="group-icon">🏥</span> الصحة والطب</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="صيدليات">صيدليات</button><button class="subcat" data-cat="مشافي">مشافي ومراكز طبية</button><button class="subcat" data-cat="أطباء">أطباء وعيادات</button><button class="subcat" data-cat="مخابر">مخابر وتحاليل</button><button class="subcat" data-cat="أسنان">أطباء أسنان</button><button class="subcat" data-cat="إسعاف">إسعاف وطوارئ</button></div></details>
@@ -52,7 +56,9 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 <details class="group"><summary><span class="group-icon">🏠</span> العقارات والنقل والسيارات</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="عقارات">عقارات ومكاتب</button><button class="subcat" data-cat="سيارات">سيارات ومعارض</button><button class="subcat" data-cat="نقل">نقل ومواصلات</button><button class="subcat" data-cat="شحن">شحن وتوصيل</button><button class="subcat" data-cat="سياحة">فنادق وسياحة</button></div></details>
 <details class="group"><summary><span class="group-icon">🧰</span> الخدمات والأعمال</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="صيانة">حرفيون وصيانة</button><button class="subcat" data-cat="بنوك">بنوك وحوالات</button><button class="subcat" data-cat="محامون">محامون ومحاسبون</button><button class="subcat" data-cat="عمل">فرص عمل</button><button class="subcat" data-cat="خدمات منزلية">خدمات منزلية</button><button class="subcat" data-cat="عامة">مؤسسات وخدمات عامة</button></div></details>
 <details class="group"><summary><span class="group-icon">✨</span> خدمات ومعلومات إضافية</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="ذهب">الذهب والعملات</button><button class="subcat" data-cat="حاسبة">حاسبة</button><button class="subcat" data-cat="طقس">الطقس</button><button class="subcat" data-cat="أخبار">أخبار ومعلومات</button></div></details>
-</div></section>
+</div></section></aside>
+<main>
+
 
 <section id="account" class="panel">
 <h2>حساب صاحب المحل</h2><p class="sub">أنشئ حساباً أو سجّل الدخول لإضافة إعلاناتك وإدارتها.</p>
@@ -88,8 +94,7 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 <div class="status" id="adminStatus"></div>
 </section>
 
-<section id="listings" style="margin-top:34px"><div class="section-head"><div><h2>استكشف الدليل</h2><p class="sub">الإعلانات المنشورة من أصحابها تظهر هنا مباشرة.</p></div></div>
-<div class="cards" id="cards"><div class="empty" id="empty" style="display:block">جارٍ تحميل الإعلانات...</div></div></section>
+
 <section class="cta" id="cta"><div id="about"><div><h2>عندك محل أو خدمة؟</h2><p>أنشئ حساباً مجانياً وأضف بيانات محلك إلى دليل سوريا.</p></div><a class="primary green" href="#account">سجّل وأضف إعلانك</a></div></section>
 </main>
 <footer><p><b>دليل سوريا</b> — معاً.. نبني سوريا أجمل</p><p>دليل مستقل — تحقق من بيانات مقدمي الخدمات قبل التعامل معهم.</p></footer>
@@ -103,6 +108,17 @@ const $=id=>document.getElementById(id);
 let user=null, editingId=null, isAdmin=false, allListings=[];
 let activeCategory='';
 const bucket='listing-images';
+const drawer=$('sideDrawer'),backdrop=$('drawerBackdrop');
+function closeSidebar(){drawer.classList.remove('open');backdrop.classList.remove('open');document.body.style.overflow=''}
+$('openSidebar').addEventListener('click',()=>{drawer.classList.add('open');backdrop.classList.add('open');document.body.style.overflow='hidden'});
+$('closeSidebar').addEventListener('click',closeSidebar);backdrop.addEventListener('click',closeSidebar);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar()});
+
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;$('installAppBtn').hidden=false});
+$('installAppBtn').addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installAppBtn').hidden=true});
+window.addEventListener('appinstalled',()=>$('installAppBtn').hidden=true);
+
 
 function status(el,msg,error=false){el.textContent=msg;el.classList.toggle('error',error);el.style.display='block'}
 function val(id){return $(id).value.trim()}
