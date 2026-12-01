@@ -80,7 +80,7 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 .owner-welcome-actions{gap:6px!important}
 .owner-welcome-actions button{font-size:11px!important;padding:6px 9px!important}
 .drawer-account{margin-top:5px!important}
-.visitor-reminder{display:block;width:100%;margin:7px 0 2px;padding:4px 2px;border:0;background:transparent;color:#738078;text-align:right;font:inherit;font-size:10px;line-height:1.5;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.visitor-reminder-bar{max-width:1120px;margin:10px auto 0;padding:0 20px;text-align:center}.visitor-reminder{display:inline-block;width:auto;margin:0;padding:7px 14px;border:1px solid #d5e6d9;border-radius:20px;background:#f3f8f4;color:#496454;text-align:center;font:inherit;font-size:12px;line-height:1.5;cursor:pointer}.visitor-reminder-bar.hidden{display:none!important}@media(max-width:720px){.visitor-reminder-bar{margin:8px auto 0;padding:0 13px}.visitor-reminder{font-size:11px;padding:6px 12px}}.visitor-reminder{display:block;width:100%;margin:7px 0 2px;padding:4px 2px;border:0;background:transparent;color:#738078;text-align:right;font:inherit;font-size:10px;line-height:1.5;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .side-drawer.account-mode .drawer-account-view{display:block!important}
 .side-drawer.account-mode .drawer-account-view #account{display:block!important}
 .side-drawer.account-mode .drawer-account-view #account.hidden{display:block!important}
@@ -101,12 +101,13 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 <section class="hero"><div class="hero-shade"></div><header class="hero-header"><nav class="nav">
 <a class="brand" href="#"><span class="flag"><i></i><i></i><i></i></span> دليل سوريا</a>
 <button class="secondary small side-open" id="openSidebar" type="button">☰ القائمة</button><button class="secondary small side-open" id="openAccountSidebar" type="button" hidden>👤 حسابي</button></nav></header></section>
+<div class="visitor-reminder-bar" id="visitorReminderBar"><button class="visitor-reminder" id="visitorAccountLink" type="button">لديك محل أو خدمة؟ اشترك مجاناً لإضافة إعلانك</button></div>
 <section id="listings" class="top-listings"><div class="section-head"><div><h2>الإعلانات</h2><p class="sub">جميع إعلانات المحلات والخدمات في سوريا.</p></div></div>
 <div id="shopViewBar" class="shop-view-bar hidden"><span id="shopViewTitle"></span><button type="button" class="secondary small" id="allShopsBtn">↩ العودة إلى الإعلانات العامة</button></div>
 <div class="cards" id="cards"><div class="empty" id="empty" style="display:block">جارٍ تحميل الإعلانات...</div></div></section>
 <div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="side-drawer" id="sideDrawer" aria-label="القائمة الجانبية"><div class="drawer-head"><strong>قائمة دليل سوريا</strong><button type="button" class="drawer-close" id="closeSidebar" aria-label="إغلاق">✕</button></div>
 
-<div class="drawer-section drawer-navigation"><h3>تصفّح الدليل</h3><button class="drawer-action" type="button" id="drawerExplore">🔎 استكشف الدليل</button><button class="drawer-action all-listings-action" type="button" id="drawerAllListings">📋 كل الأقسام — جميع الإعلانات</button><button class="visitor-reminder" id="visitorAccountLink" type="button">لديك محل أو خدمة؟ اشترك مجاناً لإضافة إعلانك</button><button class="install-app" id="installAppBtn" type="button" hidden>⬇ تثبيت التطبيق</button></div>
+<div class="drawer-section drawer-navigation"><h3>تصفّح الدليل</h3><button class="drawer-action" type="button" id="drawerExplore">🔎 استكشف الدليل</button><button class="drawer-action all-listings-action" type="button" id="drawerAllListings">📋 كل الأقسام — جميع الإعلانات</button><button class="install-app" id="installAppBtn" type="button" hidden>⬇ تثبيت التطبيق</button></div>
 <div class="drawer-section"><h3>البحث في الدليل</h3><div class="search-tools"><div class="search search-query"><input id="q" type="search" placeholder="ابحث في جميع الإعلانات" aria-label="ابحث في جميع الإعلانات"><button class="primary" id="searchBtn">بحث شامل</button></div><div class="search search-city"><label for="city">📍 المحافظة</label><select id="city" aria-label="اختر المحافظة"><option value="">كل المحافظات</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option></select></div></div></div>
 <section id="categories"><div class="section-head"><div><h2>تصفّح الأقسام</h2><p class="sub">اضغط على المجموعة لعرض أقسامها الفرعية</p></div></div>
 <div class="groups" id="groups">
@@ -231,7 +232,7 @@ $('saveBusinessName').addEventListener('click',async()=>{
 async function refreshSession(){
  const {data:{session}}=await supabase.auth.getSession();user=session?.user||null;
  $('openAccountSidebar').hidden=!user;
- $('visitorAccountLink').classList.toggle('hidden',!!user);
+ $('visitorReminderBar').classList.toggle('hidden',!!user);
  $('signupBtn').classList.toggle('hidden',!!user);$('loginBtn').classList.toggle('hidden',!!user);$('forgotPasswordBtn').classList.toggle('hidden',!!user);
  $('loginArea').classList.toggle('hidden',!!user);$('signedInBox').classList.toggle('hidden',!user);$('memberLinks').classList.toggle('hidden',!user);
  $('cta').classList.add('hidden');$('account').classList.add('hidden');$('ownerWelcome').classList.toggle('show',!!user);$('ownerWelcomeEmail').textContent='';
