@@ -168,8 +168,8 @@ document.querySelectorAll('.group').forEach(g=>g.addEventListener('toggle',()=>{
 
 function clearEditor(){editingId=null;$('listingForm').reset();$('editorTitle').textContent='إضافة إعلان جديد';$('saveListingBtn').textContent='نشر الإعلان';$('cancelEditBtn').classList.add('hidden');$('listingStatus').style.display='none'}
 $('cancelEditBtn').addEventListener('click',()=>{clearEditor();showOwnerPanel('home')});
-function showOwnerPanel(which='home'){if(!user)return;['account','editor','myListings','adminPanel'].forEach(id=>$(id).classList.add('hidden'));if(which==='account')$('account').classList.remove('hidden');if(which==='editor')$('editor').classList.remove('hidden');if(which==='listings')$('myListings').classList.remove('hidden');if(which==='admin'&&isAdmin)$('adminPanel').classList.remove('hidden');if(which!=='home')$(which==='listings'?'myListings':which==='admin'?'adminPanel':which).scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});$('profileMenu').open=false;}
-document.addEventListener('click',e=>{if(!e.target.closest('#profileMenu'))$('profileMenu').open=false});
+function showOwnerPanel(which='home'){if(!user)return;['account','editor','myListings','adminPanel'].forEach(id=>$(id).classList.add('hidden'));if(which==='account')$('account').classList.remove('hidden');if(which==='editor')$('editor').classList.remove('hidden');if(which==='listings')$('myListings').classList.remove('hidden');if(which==='admin'&&isAdmin)$('adminPanel').classList.remove('hidden');if(which!=='home')$(which==='listings'?'myListings':which==='admin'?'adminPanel':which).scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});}
+/* عناصر الحساب موجودة ضمن القائمة الجانبية الموحدة */
 $('menuAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});$('menuAccount').addEventListener('click',()=>{closeSidebar();showOwnerPanel('account')});$('menuMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('menuAdmin').addEventListener('click',()=>{closeSidebar();showOwnerPanel('admin')});
 $('welcomeMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('welcomeAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});
 async function refreshSession(){
@@ -213,7 +213,7 @@ $('saveNewPasswordBtn').addEventListener('click',async()=>{
  if(error){status($('authStatus'),'تعذر تحديث كلمة المرور: '+error.message,true);return}
  $('resetPasswordPanel').classList.add('hidden');$('newPassword').value='';$('confirmNewPassword').value='';status($('authStatus'),'تم تغيير كلمة المرور بنجاح. يمكنك الآن استخدام كلمة المرور الجديدة.');await refreshSession();
 });
-$('menuLogout').addEventListener('click',async()=>{closeSidebar();const {error}=await supabase.auth.signOut();if(error){status($('authStatus'),error.message,true);return}clearEditor();$('profileMenu').open=false;await refreshSession();status($('authStatus'),'تم تسجيل الخروج.')});
+$('menuLogout').addEventListener('click',async()=>{closeSidebar();const {error}=await supabase.auth.signOut();if(error){status($('authStatus'),error.message,true);return}clearEditor();await refreshSession();status($('authStatus'),'تم تسجيل الخروج.')});
 
 async function uploadImages(files){
  const urls=[];
