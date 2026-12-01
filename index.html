@@ -164,9 +164,9 @@ let user=null, editingId=null, isAdmin=false, allListings=[];
 let activeCategory='', activeOwnerId='', businessProfiles={};
 const bucket='listing-images';
 const drawer=$('sideDrawer'),backdrop=$('drawerBackdrop');
-function closeSidebar(){drawer.classList.remove('open','account-mode');backdrop.classList.remove('open');document.body.style.overflow=''}
+function closeSidebar(){drawer.classList.remove('open','account-mode');backdrop.classList.remove('open');$('drawerAccountView').classList.add('hidden');document.body.style.overflow=''}
 function openAccountView(){drawer.classList.add('open','account-mode');backdrop.classList.add('open');$('drawerAccountView').classList.remove('hidden');$('account').classList.remove('hidden');document.body.style.overflow='hidden'}
-$('openSidebar').addEventListener('click',()=>{drawer.classList.remove('account-mode');drawer.classList.add('open');backdrop.classList.add('open');document.body.style.overflow='hidden'});
+$('openSidebar').addEventListener('click',()=>{drawer.classList.remove('account-mode');$('drawerAccountView').classList.add('hidden');drawer.classList.add('open');backdrop.classList.add('open');document.body.style.overflow='hidden'});
 $('closeSidebar').addEventListener('click',closeSidebar);backdrop.addEventListener('click',closeSidebar);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar()});
 
