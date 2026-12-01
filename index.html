@@ -62,6 +62,16 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 @media(max-width:720px){.hero,.hero-header .nav{height:78px;min-height:78px}.hero-header .nav{padding:8px 4px}.hero-header .brand{font-size:16px}.hero-header .side-open{font-size:12px;padding:7px 9px}.top-listings{margin:14px auto 24px}.top-listings .section-head{margin-bottom:12px}}
 
 
+/* فصل حساب صاحب المحل عن قائمة الدليل */
+.side-drawer.account-mode> :not(.drawer-head):not(.drawer-account-view){display:none!important}
+.side-drawer .drawer-account-view{display:block}
+.side-drawer .drawer-account-view.hidden{display:none!important}
+.side-drawer .drawer-account-view #account{margin:8px 0;padding:14px;border-width:1px}
+.side-drawer .drawer-account-view #account h2{font-size:19px}
+.side-drawer .drawer-account-view .authfields{grid-template-columns:1fr}
+.side-drawer .drawer-account-view #signedInBox{display:block}
+.side-drawer .drawer-account-view #signedInBox.hidden{display:none!important}
+.side-drawer .drawer-account-view #account.panel.hidden{display:block!important}
 /* ترتيب القائمة: ترحيب بسيط، إعدادات الحساب، ثم البحث */
 .owner-welcome{display:none!important}
 .owner-welcome.show{display:block!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:5px 2px 8px!important;margin:4px 0 10px!important;color:var(--deep)!important;font-size:12px!important;line-height:1.5!important}
@@ -91,7 +101,7 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 <div class="cards" id="cards"><div class="empty" id="empty" style="display:block">جارٍ تحميل الإعلانات...</div></div></section>
 <div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="side-drawer" id="sideDrawer" aria-label="القائمة الجانبية"><div class="drawer-head"><strong>قائمة دليل سوريا</strong><button type="button" class="drawer-close" id="closeSidebar" aria-label="إغلاق">✕</button></div>
 <div class="owner-welcome" id="ownerWelcome"><p>مرحباً بك <strong id="ownerWelcomeEmail"></strong></p><div class="owner-welcome-actions"><button class="secondary small" type="button" id="welcomeMyListings">إعلاناتي</button><button class="primary green small" type="button" id="welcomeAddListing">＋ إضافة إعلان</button></div></div>
-<div class="drawer-section drawer-account"><h3>إعدادات الحساب</h3><div id="memberLinks" class="hidden"><button type="button" id="menuMyListings">🏪 إعلاناتي وإدارتها</button><button type="button" id="menuAddListing">➕ إضافة إعلان</button><button type="button" id="menuAccount">👤 بيانات الحساب</button><button type="button" id="menuAdmin" class="hidden">⚙️ إدارة الدليل</button><button type="button" id="menuLogout">🚪 تسجيل الخروج</button></div><a href="#account" id="loginMenuLink">🔐 تسجيل الدخول / إنشاء حساب</a><button class="install-app" id="installAppBtn" type="button" hidden>⬇ تثبيت التطبيق</button></div>
+<div class="drawer-section drawer-account"><h3>إعدادات الحساب</h3><div id="memberLinks" class="hidden"><button type="button" id="menuMyListings">🏪 إعلاناتي وإدارتها</button><button type="button" id="menuAddListing">➕ إضافة إعلان</button><button type="button" id="menuAdmin" class="hidden">⚙️ إدارة الدليل</button><button type="button" id="menuLogout">🚪 تسجيل الخروج</button></div><a href="#account" id="loginMenuLink">🔐 تسجيل الدخول / إنشاء حساب</a><button class="install-app" id="installAppBtn" type="button" hidden>⬇ تثبيت التطبيق</button></div>
 <div class="drawer-section"><h3>البحث في الدليل</h3><div class="search-tools"><div class="search search-query"><input id="q" type="search" placeholder="ابحث في جميع الإعلانات" aria-label="ابحث في جميع الإعلانات"><button class="primary" id="searchBtn">بحث شامل</button></div><div class="search search-city"><label for="city">📍 المحافظة</label><select id="city" aria-label="اختر المحافظة"><option value="">كل المحافظات</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option></select></div></div></div>
 <div class="drawer-section drawer-navigation"><h3>تصفّح الدليل</h3><button class="drawer-action" type="button" id="drawerExplore">🔎 استكشف الدليل</button><button class="drawer-action all-listings-action" type="button" id="drawerAllListings">📋 كل الأقسام — جميع الإعلانات</button></div><section id="categories"><div class="section-head"><div><h2>تصفّح الأقسام</h2><p class="sub">اضغط على المجموعة لعرض أقسامها الفرعية</p></div></div>
 <div class="groups" id="groups">
@@ -101,18 +111,18 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 <details class="group"><summary><span class="group-icon">🏠</span> العقارات والنقل والسيارات</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="عقارات">عقارات ومكاتب</button><button class="subcat" data-cat="سيارات">سيارات ومعارض</button><button class="subcat" data-cat="نقل">نقل ومواصلات</button><button class="subcat" data-cat="شحن">شحن وتوصيل</button><button class="subcat" data-cat="سياحة">فنادق وسياحة</button></div></details>
 <details class="group"><summary><span class="group-icon">🧰</span> الخدمات والأعمال</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="صيانة">حرفيون وصيانة</button><button class="subcat" data-cat="بنوك">بنوك وحوالات</button><button class="subcat" data-cat="محامون">محامون ومحاسبون</button><button class="subcat" data-cat="عمل">فرص عمل</button><button class="subcat" data-cat="خدمات منزلية">خدمات منزلية</button><button class="subcat" data-cat="عامة">مؤسسات وخدمات عامة</button></div></details>
 <details class="group"><summary><span class="group-icon">✨</span> خدمات ومعلومات إضافية</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="ذهب">الذهب والعملات</button><button class="subcat" data-cat="حاسبة">حاسبة</button><button class="subcat" data-cat="طقس">الطقس</button><button class="subcat" data-cat="أخبار">أخبار ومعلومات</button></div></details>
-</div></section></aside>
-<main>
-
-
-<section id="account" class="panel hidden">
+</div></section><div class="drawer-account-view hidden" id="drawerAccountView"><section id="account" class="panel hidden">
 <h2>حساب صاحب المحل</h2><p class="sub">أنشئ حساباً أو سجّل الدخول لإضافة إعلاناتك وإدارتها.</p>
 <div id="loginArea"><div class="authfields"><input id="businessName" type="text" autocomplete="organization" maxlength="120" placeholder="اسم المحل أو النشاط التجاري (يظهر للزوار)"><input id="email" type="email" autocomplete="email" placeholder="البريد الإلكتروني"><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور (8 أحرف على الأقل)"></div>
 <div class="actions"><button class="primary" id="signupBtn">إنشاء حساب</button><button class="secondary" id="loginBtn">تسجيل الدخول</button><button class="secondary" id="forgotPasswordBtn" type="button">نسيت كلمة المرور؟</button></div></div>
 <div id="signedInBox" class="hidden"><p>اسم المحل الظاهر للزوار</p><div class="authfields"><input id="profileBusinessName" type="text" maxlength="120" placeholder="اسم المحل أو النشاط التجاري"></div><div class="actions"><button class="primary" id="saveBusinessName" type="button">حفظ اسم المحل</button></div><p class="sub">هذا الاسم سيظهر على إعلاناتك، ويمكن للزوار فتح صفحة المحل لمشاهدة جميع إعلاناتك.</p></div>
 <div id="resetPasswordPanel" class="hidden"><h3>تعيين كلمة مرور جديدة</h3><p class="sub">اكتب كلمة مرور جديدة لحسابك مرتين.</p><div class="authfields"><input id="newPassword" type="password" autocomplete="new-password" placeholder="كلمة المرور الجديدة (8 أحرف على الأقل)"><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="تأكيد كلمة المرور الجديدة"></div><div class="actions"><button class="primary" id="saveNewPasswordBtn" type="button">حفظ كلمة المرور الجديدة</button></div></div>
 <div class="status" id="authStatus" role="status"></div>
-</section>
+</section></div></aside>
+<main>
+
+
+
 
 <section id="editor" class="panel hidden">
 <h2 id="editorTitle">إضافة إعلان جديد</h2><p class="sub">أضف معلومات دقيقة وصوراً واضحة. النشر فوري بعد الإرسال.</p>
@@ -154,8 +164,9 @@ let user=null, editingId=null, isAdmin=false, allListings=[];
 let activeCategory='', activeOwnerId='', businessProfiles={};
 const bucket='listing-images';
 const drawer=$('sideDrawer'),backdrop=$('drawerBackdrop');
-function closeSidebar(){drawer.classList.remove('open');backdrop.classList.remove('open');document.body.style.overflow=''}
-$('openSidebar').addEventListener('click',()=>{drawer.classList.add('open');backdrop.classList.add('open');document.body.style.overflow='hidden'});
+function closeSidebar(){drawer.classList.remove('open','account-mode');backdrop.classList.remove('open');document.body.style.overflow=''}
+function openAccountView(){drawer.classList.add('open','account-mode');backdrop.classList.add('open');$('drawerAccountView').classList.remove('hidden');$('account').classList.remove('hidden');document.body.style.overflow='hidden'}
+$('openSidebar').addEventListener('click',()=>{drawer.classList.remove('account-mode');drawer.classList.add('open');backdrop.classList.add('open');document.body.style.overflow='hidden'});
 $('closeSidebar').addEventListener('click',closeSidebar);backdrop.addEventListener('click',closeSidebar);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar()});
 
@@ -185,15 +196,15 @@ function openDirectory(){activeCategory='';activeOwnerId='';$('shopViewBar').cla
 function openShop(ownerId){if(!ownerId)return;activeOwnerId=ownerId;const shopName=businessProfiles[ownerId]?.business_name||allListings.find(x=>x.owner_id===ownerId)?.name||'المحل';$('shopViewTitle').textContent='إعلانات: '+shopName;$('shopViewBar').classList.remove('hidden');$('q').value='';$('city').value='';activeCategory='';document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('active'));applyFilter();$('listings').scrollIntoView({behavior:'smooth',block:'start'})}
 $('allShopsBtn').addEventListener('click',openDirectory);
 $('drawerExplore').addEventListener('click',openDirectory);$('drawerAllListings').addEventListener('click',openDirectory);
-$('openAccountSidebar').addEventListener('click',()=>{drawer.classList.add('open');backdrop.classList.add('open');document.body.style.overflow='hidden'});
-$('loginMenuLink').addEventListener('click',()=>{closeSidebar();$('account').classList.remove('hidden');$('account').scrollIntoView({behavior:'smooth',block:'start'})});
+$('openAccountSidebar').addEventListener('click',openAccountView);
+$('loginMenuLink').addEventListener('click',openAccountView);
 document.querySelectorAll('.group').forEach(g=>g.addEventListener('toggle',()=>{if(g.open)document.querySelectorAll('.group').forEach(x=>{if(x!==g)x.open=false})}));
 
 function clearEditor(){editingId=null;$('listingForm').reset();$('editorTitle').textContent='إضافة إعلان جديد';$('saveListingBtn').textContent='نشر الإعلان';$('cancelEditBtn').classList.add('hidden');$('listingStatus').style.display='none'}
 $('cancelEditBtn').addEventListener('click',()=>{clearEditor();showOwnerPanel('home')});
 function showOwnerPanel(which='home'){if(!user)return;['account','editor','myListings','adminPanel'].forEach(id=>$(id).classList.add('hidden'));if(which==='account')$('account').classList.remove('hidden');if(which==='editor')$('editor').classList.remove('hidden');if(which==='listings')$('myListings').classList.remove('hidden');if(which==='admin'&&isAdmin)$('adminPanel').classList.remove('hidden');if(which!=='home')$(which==='listings'?'myListings':which==='admin'?'adminPanel':which).scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});}
 /* عناصر الحساب موجودة ضمن القائمة الجانبية الموحدة */
-$('menuAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});$('menuAccount').addEventListener('click',()=>{closeSidebar();showOwnerPanel('account')});$('menuMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('menuAdmin').addEventListener('click',()=>{closeSidebar();showOwnerPanel('admin')});
+$('menuAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});$('menuMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('menuAdmin').addEventListener('click',()=>{closeSidebar();showOwnerPanel('admin')});
 $('welcomeMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('welcomeAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});
 async function loadBusinessProfile(){
  if(!user)return;
