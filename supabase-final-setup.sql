@@ -124,7 +124,7 @@ begin
 end $$;
 
 -- حصر الدوال ذات الصلاحيات المرتفعة بالمستخدمين المسجلين فقط.
-do $
+do $$
 begin
   if to_regprocedure('public.is_directory_admin()') is not null then
     execute 'alter function public.is_directory_admin() set search_path = pg_catalog, public';
@@ -141,7 +141,7 @@ begin
     execute 'revoke all on function public.reject_promotion_request(uuid) from public, anon';
     execute 'grant execute on function public.reject_promotion_request(uuid) to authenticated';
   end if;
-end $;
+end $$;
 
 commit;
 
