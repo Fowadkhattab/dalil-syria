@@ -120,16 +120,25 @@ begin
   end if;
 end $$;
 
--- وظائف الموافقة/الرفض يجب أن تكون قابلة للاستدعاء من الإدارة فقط.
-do $$
+-- حصر الدوال ذات الصلاحيات المرتفعة بالمستخدمين المسجلين فقط.
+do $
 begin
+  if to_regprocedure('public.is_directory_admin()') is not null then
+    execute 'alter function public.is_directory_admin() set search_path = pg_catalog, public';
+    execute 'revoke all on function public.is_directory_admin() from public, anon';
+    execute 'grant execute on function public.is_directory_admin() to authenticated';
+  end if;
   if to_regprocedure('public.approve_promotion_request(uuid)') is not null then
+    execute 'alter function public.approve_promotion_request(uuid) set search_path = pg_catalog, public';
+    execute 'revoke all on function public.approve_promotion_request(uuid) from public, anon';
     execute 'grant execute on function public.approve_promotion_request(uuid) to authenticated';
   end if;
   if to_regprocedure('public.reject_promotion_request(uuid)') is not null then
+    execute 'alter function public.reject_promotion_request(uuid) set search_path = pg_catalog, public';
+    execute 'revoke all on function public.reject_promotion_request(uuid) from public, anon';
     execute 'grant execute on function public.reject_promotion_request(uuid) to authenticated';
   end if;
-end $$;
+end $;
 
 commit;
 
