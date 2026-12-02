@@ -1,4 +1,4 @@
-const CACHE_NAME = "dalil-syria-v8";
+const CACHE_NAME = "dalil-syria-v9";
 const FILES = [
   "./",
   "./index.html",
