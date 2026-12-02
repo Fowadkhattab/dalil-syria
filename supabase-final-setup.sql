@@ -3,6 +3,9 @@
 -- لا يحذف إعلانات أو حسابات أو بيانات موجودة.
 begin;
 
+-- إتاحة مخطط public للـ Data API للأدوار التي تستخدم الموقع، مع بقاء التحكم عبر GRANT وRLS.
+grant usage on schema public to anon, authenticated;
+
 -- تأكد من وجود الجداول التي يعتمد عليها إصدار الموقع الحالي.
 do $$
 declare
