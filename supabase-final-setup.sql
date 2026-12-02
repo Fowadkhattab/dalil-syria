@@ -81,10 +81,23 @@ begin
       using (owner_id = auth.uid() or exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
   end if;
 
-  if not exists (select 1 from pg_policies where schemaname='public' and tablename='promotion_requests' and policyname='Owners can request promotion') then
-    create policy "Owners can request promotion"
+  if not exists (select 1 from pg_policies where schemaname='public' and tablename='promotion_requests' and policyname='Owners submit promotion requests') then
+    create policy "Owners submit promotion requests"
       on public.promotion_requests for insert to authenticated
-      with check (owner_id = auth.uid() and status = 'pending');
+      with check (
+        owner_id = auth.uid()
+        and status = 'pending'
+        and reviewed_at is null
+        and reviewed_by is null
+        and starts_at is null
+        and expires_at is null
+        and exists (
+          select 1 from public.listings l
+          where l.id = promotion_requests.listing_id
+            and l.owner_id = auth.uid()
+            and l.status = 'active'
+        )
+      );
   end if;
 
   if not exists (select 1 from pg_policies where schemaname='public' and tablename='promotion_requests' and policyname='Admins can update promotion requests') then
