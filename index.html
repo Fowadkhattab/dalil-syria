@@ -135,7 +135,7 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 <details class="group"><summary><span class="group-icon">🧰</span> الخدمات والأعمال</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="صيانة">حرفيون وصيانة</button><button class="subcat" data-cat="بنوك">بنوك وحوالات</button><button class="subcat" data-cat="محامون">محامون ومحاسبون</button><button class="subcat" data-cat="عمل">فرص عمل</button><button class="subcat" data-cat="خدمات منزلية">خدمات منزلية</button><button class="subcat" data-cat="عامة">مؤسسات وخدمات عامة</button></div></details>
 <details class="group"><summary><span class="group-icon">✨</span> خدمات ومعلومات إضافية</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="ذهب">الذهب والعملات</button><button class="subcat" data-cat="حاسبة">حاسبة</button><button class="subcat" data-cat="طقس">الطقس</button><button class="subcat" data-cat="أخبار">أخبار ومعلومات</button></div></details>
 </div></section><div class="drawer-account-view hidden" id="drawerAccountView"><div class="owner-welcome" id="ownerWelcome"><p>مرحباً بك <strong id="ownerWelcomeEmail"></strong></p><div class="owner-welcome-actions"><button class="secondary small" type="button" id="welcomeMyListings">إعلاناتي</button><button class="primary green small" type="button" id="welcomeAddListing">＋ إضافة إعلان</button></div></div><div class="drawer-section drawer-account"><h3>إعدادات الحساب</h3><div id="memberLinks" class="hidden"><button type="button" id="menuMyListings">🏪 إعلاناتي وإدارتها</button><button type="button" id="menuAddListing">➕ إضافة إعلان</button><button type="button" id="menuAdmin" class="hidden">⚙️ إدارة الدليل</button><button type="button" id="menuLogout">🚪 تسجيل الخروج</button></div></div><section id="account" class="panel hidden">
-<h2>حساب صاحب المحل</h2><p class="sub">أنشئ حساباً أو سجّل الدخول لإضافة إعلاناتك وإدارتها.</p>
+<h2 id="accountModalTitle">حساب صاحب المحل</h2><p class="sub">أنشئ حساباً أو سجّل الدخول لإضافة إعلاناتك وإدارتها.</p>
 <div id="loginArea"><div class="authfields"><input id="businessName" type="text" autocomplete="organization" maxlength="120" placeholder="اسم المحل أو النشاط التجاري (يظهر للزوار)"><input id="email" type="email" autocomplete="email" placeholder="البريد الإلكتروني"><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور (8 أحرف على الأقل)"></div>
 <div class="actions"><button class="primary" id="signupBtn">إنشاء حساب</button><button class="secondary" id="loginBtn">تسجيل الدخول</button><button class="secondary" id="forgotPasswordBtn" type="button">نسيت كلمة المرور؟</button></div></div>
 <div id="signedInBox" class="hidden"><p>اسم المحل الظاهر للزوار</p><div class="authfields"><input id="profileBusinessName" type="text" maxlength="120" placeholder="اسم المحل أو النشاط التجاري"></div><div class="actions"><button class="primary" id="saveBusinessName" type="button">حفظ اسم المحل</button></div><p class="sub">هذا الاسم سيظهر على إعلاناتك، ويمكن للزوار فتح صفحة المحل لمشاهدة جميع إعلاناتك.</p></div>
@@ -188,6 +188,7 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 /* تفعيل القائمة والتسجيل بشكل مستقل عن تحميل مكتبة Supabase */
 (function(){
  const el=id=>document.getElementById(id);
+ el('accountModalContent')?.append(el('account'));
  const drawer=el('sideDrawer'), backdrop=el('drawerBackdrop');
  if(!drawer||!backdrop)return;
  function closeMenu(){
@@ -227,6 +228,7 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
   modal?.setAttribute('aria-hidden','true');
   document.body.style.overflow='';
  };
+ window.closeAccountModalUI=closeAccountModal;
  el('visitorAccountLink')?.addEventListener('click',openAccountModal);
  el('closeAccountModal')?.addEventListener('click',closeAccountModal);
  el('accountModal')?.addEventListener('click',e=>{if(e.target===el('accountModal'))closeAccountModal()});
@@ -239,8 +241,7 @@ const SUPABASE_URL='https://ujbvznbjkoisuuedaqhb.supabase.co';
 const SUPABASE_KEY='sb_publishable_xXWIfoszaaXF2l88t6Yihg_Tg7zW3Lm';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-$('accountModalContent').append($('account'));
-let user=null, editingId=null, isAdmin=false, allListings=[];
+let user=null, editingId=null, editingImageUrls=[], isAdmin=false, allListings=[];
 let activeCategory='', activeOwnerId='', businessProfiles={};
 const bucket='listing-images';
 const drawer=$('sideDrawer'),backdrop=$('drawerBackdrop');
@@ -281,7 +282,7 @@ $('openAccountSidebar').addEventListener('click',openAccountView);
 
 document.querySelectorAll('.group').forEach(g=>g.addEventListener('toggle',()=>{if(g.open)document.querySelectorAll('.group').forEach(x=>{if(x!==g)x.open=false})}));
 
-function clearEditor(){editingId=null;$('listingForm').reset();$('editorTitle').textContent='إضافة إعلان جديد';$('saveListingBtn').textContent='نشر الإعلان';$('cancelEditBtn').classList.add('hidden');$('listingStatus').style.display='none'}
+function clearEditor(){editingId=null;editingImageUrls=[];$('listingForm').reset();$('editorTitle').textContent='إضافة إعلان جديد';$('saveListingBtn').textContent='نشر الإعلان';$('cancelEditBtn').classList.add('hidden');$('listingStatus').style.display='none'}
 $('cancelEditBtn').addEventListener('click',()=>{clearEditor();showOwnerPanel('home')});
 function showOwnerPanel(which='home'){if(!user)return;['account','editor','myListings','adminPanel'].forEach(id=>$(id).classList.add('hidden'));if(which==='account')$('account').classList.remove('hidden');if(which==='editor')$('editor').classList.remove('hidden');if(which==='listings')$('myListings').classList.remove('hidden');if(which==='admin'&&isAdmin)$('adminPanel').classList.remove('hidden');if(which!=='home')$(which==='listings'?'myListings':which==='admin'?'adminPanel':which).scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});}
 /* عناصر الحساب موجودة ضمن القائمة الجانبية الموحدة */
@@ -325,14 +326,14 @@ $('signupBtn').addEventListener('click',async()=>{
  if(!email||password.length<8){status($('authStatus'),'أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.',true);return}
  const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:location.origin,data:{business_name:businessName}}});
  if(error){status($('authStatus'),'تعذّر إنشاء الحساب: '+error.message,true);return}
- if(data.session){status($('authStatus'),'تم إنشاء الحساب وتسجيل الدخول.');await refreshSession();await loadPublicListings()}
+ if(data.session){status($('authStatus'),'تم إنشاء الحساب وتسجيل الدخول.');window.closeAccountModalUI?.();await refreshSession();await loadPublicListings()}
  else status($('authStatus'),'تم إرسال رسالة تأكيد إلى بريدك. افتحها ثم ارجع وسجّل الدخول.');
 });
 $('loginBtn').addEventListener('click',async()=>{
  $('businessName').classList.add('hidden');
  const email=val('email'),password=$('password').value;if(!email||!password){status($('authStatus'),'أدخل البريد وكلمة المرور.',true);return}
  const {error}=await supabase.auth.signInWithPassword({email,password});if(error){status($('authStatus'),'تعذّر تسجيل الدخول: '+error.message,true);return}
- status($('authStatus'),'تم تسجيل الدخول بنجاح.');await refreshSession();await loadPublicListings();
+ status($('authStatus'),'تم تسجيل الدخول بنجاح.');window.closeAccountModalUI?.();await refreshSession();await loadPublicListings();
 });
 $('forgotPasswordBtn').addEventListener('click',async()=>{
  const email=val('email');if(!email){status($('authStatus'),'اكتب بريدك الإلكتروني أولاً ثم اضغط نسيت كلمة المرور.',true);return}
@@ -347,7 +348,7 @@ $('saveNewPasswordBtn').addEventListener('click',async()=>{
  if(password!==confirmPassword){status($('authStatus'),'كلمتا المرور غير متطابقتين.',true);return}
  const {error}=await supabase.auth.updateUser({password});
  if(error){status($('authStatus'),'تعذر تحديث كلمة المرور: '+error.message,true);return}
- $('resetPasswordPanel').classList.add('hidden');$('newPassword').value='';$('confirmNewPassword').value='';status($('authStatus'),'تم تغيير كلمة المرور بنجاح. يمكنك الآن استخدام كلمة المرور الجديدة.');await refreshSession();
+ $('resetPasswordPanel').classList.add('hidden');$('newPassword').value='';$('confirmNewPassword').value='';status($('authStatus'),'تم تغيير كلمة المرور بنجاح. يمكنك الآن استخدام كلمة المرور الجديدة.');window.closeAccountModalUI?.();await refreshSession();
 });
 $('menuLogout').addEventListener('click',async()=>{closeSidebar();const {error}=await supabase.auth.signOut();if(error){status($('authStatus'),error.message,true);return}clearEditor();await refreshSession();status($('authStatus'),'تم تسجيل الخروج.')});
 
@@ -370,7 +371,8 @@ $('listingForm').addEventListener('submit',async e=>{
  const files=[...$('fImages').files];if(files.length>4){status($('listingStatus'),'يمكنك رفع 4 صور كحد أقصى.',true);return}
  const btn=$('saveListingBtn');btn.disabled=true;btn.textContent='جارٍ الحفظ...';
  try{
-  let imageUrls=editingId?[...(allListings.find(x=>x.id===editingId)?.image_urls||[])]:[];
+  let imageUrls=editingId?[...editingImageUrls]:[];
+  if(imageUrls.length+files.length>4)throw new Error('الحد الأقصى 4 صور للإعلان. احذف صوراً قديمة أو اختر عدداً أقل.');
   if(files.length)imageUrls=[...imageUrls,...await uploadImages(files)];
   const row={name:val('fName'),category:val('fCategory'),governorate:val('fCity'),area:val('fArea')||null,address:val('fAddress')||null,phone:val('fPhone')||null,whatsapp:val('fWhatsapp')||null,website_url:website?safeUrl(website):null,description:val('fDescription')||null,image_urls:imageUrls};
   let result;
@@ -403,7 +405,7 @@ function renderCard(item){
 }
 async function loadPublicListings(){
  const {data,error}=await supabase.from('listings').select('id,name,category,governorate,area,address,phone,whatsapp,website_url,description,image_urls,is_featured,created_at,owner_id').eq('status','active').order('is_featured',{ascending:false}).order('created_at',{ascending:false}).limit(1000);
- if(error){$('cards').replaceChildren(textEl('div','تعذر تحميل الإعلانات حالياً.','empty'));return}
+ if(error){const message=textEl('div','تعذر تحميل الإعلانات حالياً. يرجى المحاولة لاحقاً.','empty');message.style.display='block';$('cards').replaceChildren(message);return}
  allListings=data||[];businessProfiles={};
  const ownerIds=[...new Set(allListings.map(x=>x.owner_id).filter(Boolean))];
  if(ownerIds.length){const profiles=await supabase.from('business_profiles').select('user_id,business_name').in('user_id',ownerIds);if(!profiles.error)(profiles.data||[]).forEach(p=>businessProfiles[p.user_id]=p);}
@@ -444,7 +446,7 @@ async function loadMyListings(){
 async function startEdit(id){
  const {data,error}=await supabase.from('listings').select('*').eq('id',id).eq('owner_id',user.id).single();
  if(error){status($('authStatus'),'تعذر فتح الإعلان للتعديل: '+error.message,true);return}
- editingId=id;showOwnerPanel('editor');$('editorTitle').textContent='تعديل الإعلان';$('saveListingBtn').textContent='حفظ التعديلات';$('cancelEditBtn').classList.remove('hidden');
+ editingId=id;editingImageUrls=Array.isArray(data.image_urls)?data.image_urls:[];showOwnerPanel('editor');$('editorTitle').textContent='تعديل الإعلان';$('saveListingBtn').textContent='حفظ التعديلات';$('cancelEditBtn').classList.remove('hidden');
  $('fName').value=data.name||'';$('fCategory').value=data.category||'';$('fCity').value=data.governorate||'';$('fArea').value=data.area||'';$('fAddress').value=data.address||'';$('fPhone').value=data.phone||'';$('fWhatsapp').value=data.whatsapp||'';$('fWebsite').value=data.website_url||'';$('fDescription').value=data.description||'';$('fImages').value='';
  $('editor').scrollIntoView({behavior:'smooth'});
 }
