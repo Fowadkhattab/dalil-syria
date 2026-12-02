@@ -461,9 +461,24 @@ async function adminUpdate(id,changes){const {error}=await supabase.from('listin
 async function adminDelete(id){if(!confirm('تأكيد الحذف النهائي لهذا الإعلان؟'))return;const {error}=await supabase.from('listings').delete().eq('id',id);if(error){status($('adminStatus'),error.message,true);return}await loadAdmin();await loadPublicListings()}
 async function resolveReport(id){const {error}=await supabase.from('listing_reports').update({resolved:true}).eq('id',id);if(error){status($('adminStatus'),error.message,true);return}await loadAdmin()}
 
-supabase.auth.onAuthStateChange((event)=>{setTimeout(async()=>{if(event==='PASSWORD_RECOVERY'){$('resetPasswordPanel').classList.remove('hidden');$('account').classList.remove('hidden');$('account').scrollIntoView({behavior:'smooth'});}await refreshSession();if(event==='PASSWORD_RECOVERY'){$('resetPasswordPanel').classList.remove('hidden');$('account').classList.remove('hidden');$('account').scrollIntoView({behavior:'smooth',block:'start'});}await loadPublicListings()},0)});
+function showRecoveryPanel(){
+ $('account').classList.remove('hidden');
+ $('drawerAccountView').classList.remove('hidden');
+ $('sideDrawer').classList.add('open','account-mode');
+ $('drawerBackdrop').classList.add('open');
+ document.body.style.overflow='hidden';
+ $('loginArea').classList.add('hidden');
+ $('signedInBox').classList.add('hidden');
+ $('resetPasswordPanel').classList.remove('hidden');
+ $('resetPasswordPanel').scrollIntoView({behavior:'smooth',block:'center'});
+}
+supabase.auth.onAuthStateChange((event)=>{setTimeout(async()=>{
+ await refreshSession();
+ if(event==='PASSWORD_RECOVERY')showRecoveryPanel();
+ await loadPublicListings();
+},0)});
 await refreshSession();await loadPublicListings();
-if(location.hash.includes('type=recovery')||new URLSearchParams(location.search).get('type')==='recovery'){$('resetPasswordPanel').classList.remove('hidden');$('account').classList.remove('hidden');$('account').scrollIntoView({behavior:'smooth'});}
+if(location.hash.includes('type=recovery')||new URLSearchParams(location.search).get('type')==='recovery')showRecoveryPanel();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
 </script>
 </body></html>
