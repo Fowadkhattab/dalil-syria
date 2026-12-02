@@ -142,6 +142,27 @@ end $;
 
 commit;
 
--- بعد التشغيل: في Integrations > Data API تأكد من إتاحة الجداول الخمسة أعلاه،
--- ومن إتاحة دالتي approve_promotion_request و reject_promotion_request إن كانتا موجودتين.
+-- فحص تلقائي بعد الإعداد: يعرض حالة الصلاحيات المطلوبة دون كشف بيانات المستخدمين.
+with checks(item, ok) as (
+  select 'RLS listings', (select relrowsecurity from pg_class where oid='public.listings'::regclass)
+  union all select 'RLS business_profiles', (select relrowsecurity from pg_class where oid='public.business_profiles'::regclass)
+  union all select 'RLS admin_users', (select relrowsecurity from pg_class where oid='public.admin_users'::regclass)
+  union all select 'RLS listing_reports', (select relrowsecurity from pg_class where oid='public.listing_reports'::regclass)
+  union all select 'RLS promotion_requests', (select relrowsecurity from pg_class where oid='public.promotion_requests'::regclass)
+  union all select 'anon reads active listings', has_table_privilege('anon','public.listings','SELECT')
+  union all select 'anon reads public business profiles', has_table_privilege('anon','public.business_profiles','SELECT')
+  union all select 'authenticated reads admin membership', has_table_privilege('authenticated','public.admin_users','SELECT')
+  union all select 'authenticated manages own listings by RLS', has_table_privilege('authenticated','public.listings','INSERT') and has_table_privilege('authenticated','public.listings','UPDATE') and has_table_privilege('authenticated','public.listings','DELETE')
+  union all select 'authenticated accesses business profiles', has_table_privilege('authenticated','public.business_profiles','SELECT') and has_table_privilege('authenticated','public.business_profiles','INSERT') and has_table_privilege('authenticated','public.business_profiles','UPDATE')
+  union all select 'reports API grants', has_table_privilege('anon','public.listing_reports','INSERT') and has_table_privilege('authenticated','public.listing_reports','SELECT') and has_table_privilege('authenticated','public.listing_reports','UPDATE')
+  union all select 'promotion requests API grants', has_table_privilege('authenticated','public.promotion_requests','SELECT') and has_table_privilege('authenticated','public.promotion_requests','INSERT') and has_table_privilege('authenticated','public.promotion_requests','UPDATE')
+  union all select 'admin helper restricted to authenticated', to_regprocedure('public.is_directory_admin()') is not null and not has_function_privilege('anon','public.is_directory_admin()','EXECUTE') and has_function_privilege('authenticated','public.is_directory_admin()','EXECUTE')
+  union all select 'approve RPC restricted to authenticated', to_regprocedure('public.approve_promotion_request(uuid)') is not null and not has_function_privilege('anon','public.approve_promotion_request(uuid)','EXECUTE') and has_function_privilege('authenticated','public.approve_promotion_request(uuid)','EXECUTE')
+  union all select 'reject RPC restricted to authenticated', to_regprocedure('public.reject_promotion_request(uuid)') is not null and not has_function_privilege('anon','public.reject_promotion_request(uuid)','EXECUTE') and has_function_privilege('authenticated','public.reject_promotion_request(uuid)','EXECUTE')
+  union all select 'public listing-images bucket', exists(select 1 from storage.buckets where id='listing-images' and public)
+  union all select 'image upload owner policy', exists(select 1 from pg_policies where schemaname='storage' and tablename='objects' and policyname='Owners upload listing images')
+)
+select item, case when ok then 'OK' else 'CHECK REQUIRED' end as result
+from checks
+order by item;
 -- لا تفعّل أي دوال أخرى لمجرد أنها موجودة.
