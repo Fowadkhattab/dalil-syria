@@ -147,7 +147,7 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 <details class="group"><summary><span class="group-icon">🧰</span> الخدمات والأعمال</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="صيانة">حرفيون وصيانة</button><button class="subcat" data-cat="بنوك">بنوك وحوالات</button><button class="subcat" data-cat="محامون">محامون ومحاسبون</button><button class="subcat" data-cat="عمل">فرص عمل</button><button class="subcat" data-cat="خدمات منزلية">خدمات منزلية</button><button class="subcat" data-cat="عامة">مؤسسات وخدمات عامة</button></div></details>
 <details class="group"><summary><span class="group-icon">✨</span> خدمات ومعلومات إضافية</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="ذهب">الذهب والعملات</button><button class="subcat" data-cat="حاسبة">حاسبة</button><button class="subcat" data-cat="طقس">الطقس</button><button class="subcat" data-cat="أخبار">أخبار ومعلومات</button></div></details>
 </div></section><div class="drawer-account-view hidden" id="drawerAccountView"><div class="owner-welcome" id="ownerWelcome"><p>مرحباً بك <strong id="ownerWelcomeEmail"></strong></p><div class="owner-welcome-actions"><button class="secondary small" type="button" id="welcomeMyListings">إعلاناتي</button><button class="primary green small" type="button" id="welcomeAddListing">＋ إضافة إعلان</button></div></div><div class="drawer-section drawer-account"><h3>إعدادات الحساب</h3><div id="memberLinks" class="hidden"><button type="button" id="menuMyListings">🏪 إعلاناتي وإدارتها</button><button type="button" id="menuAddListing">➕ إضافة إعلان</button><button type="button" id="menuAdmin" class="hidden">⚙️ إدارة الدليل</button><button type="button" id="menuLogout">🚪 تسجيل الخروج</button></div></div><section id="account" class="panel hidden">
-<h2 id="accountModalTitle">حساب صاحب المحل</h2><p class="sub">أنشئ حساباً أو سجّل الدخول لإضافة إعلاناتك وإدارتها.</p>
+<h2 id="accountModalTitle">حساب صاحب المحل</h2><p class="sub">أنشئ حساباً وأضف إعلانك العادي مجاناً لأول 30 يوماً. بعد انتهاء المدة يمكنك تجديده برسوم أو اختيار إعلان مميز مدفوع.</p>
 <div id="loginArea"><div class="authfields"><input id="businessName" type="text" autocomplete="organization" maxlength="120" placeholder="اسم المحل أو النشاط التجاري (يظهر للزوار)"><input id="email" type="email" autocomplete="email" placeholder="البريد الإلكتروني"><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور (8 أحرف على الأقل)"></div>
 <div class="actions"><button class="primary" id="signupBtn">إنشاء حساب</button><button class="secondary" id="loginBtn">تسجيل الدخول</button><button class="secondary" id="forgotPasswordBtn" type="button">نسيت كلمة المرور؟</button></div></div>
 <div id="signedInBox" class="hidden"><p>اسم المحل الظاهر للزوار</p><div class="authfields"><input id="profileBusinessName" type="text" maxlength="120" placeholder="اسم المحل أو النشاط التجاري"></div><div class="actions"><button class="primary" id="saveBusinessName" type="button">حفظ اسم المحل</button></div><p class="sub">هذا الاسم سيظهر على إعلاناتك، ويمكن للزوار فتح صفحة المحل لمشاهدة جميع إعلاناتك.</p></div>
@@ -160,7 +160,7 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 
 
 <section id="editor" class="panel hidden">
-<h2 id="editorTitle">إضافة إعلان جديد</h2><p class="sub">أضف معلومات دقيقة وصوراً واضحة. النشر فوري بعد الإرسال.</p>
+<h2 id="editorTitle">إضافة إعلان جديد</h2><p class="sub">الإعلان العادي مجاني لأول 30 يوماً. بعد ذلك يتطلب التجديد برسوم أقل من الإعلان المميز، وإلا سيُخفى الإعلان.</p>
 <form id="listingForm"><div class="fields">
 <input id="fName" required maxlength="120" placeholder="اسم المحل أو الخدمة">
 <select id="fCategory" required><option value="">اختر القسم</option><option>محلات</option><option>مطاعم</option><option>أسواق</option><option>حلويات</option><option>صيدليات</option><option>مشافي</option><option>أطباء</option><option>مخابر</option><option>أسنان</option><option>إسعاف</option><option>مدارس</option><option>معاهد</option><option>حضانات</option><option>تدريب</option><option>عقارات</option><option>سيارات</option><option>نقل</option><option>شحن</option><option>سياحة</option><option>صيانة</option><option>بنوك</option><option>محامون</option><option>عمل</option><option>خدمات منزلية</option><option>عامة</option><option>ذهب</option><option>أخرى</option></select>
@@ -402,7 +402,7 @@ $('listingForm').addEventListener('submit',async e=>{
   if(editingId)result=await supabase.from('listings').update(row).eq('id',editingId).eq('owner_id',user.id);
   else result=await supabase.from('listings').insert({...row,owner_id:user.id,status:'active'});
   if(result.error)throw result.error;
-  const successMessage=editingId?'تم تحديث الإعلان بنجاح.':'تم نشر الإعلان بنجاح.';
+  const successMessage=editingId?'تم تحديث الإعلان بنجاح.':'تم نشر الإعلان بنجاح. يبدأ الإعلان العادي بفترة مجانية مدتها 30 يوماً.';
   clearEditor();await loadPublicListings();await loadMyListings();showOwnerMessage(successMessage);showOwnerPanel('home');
  }catch(err){status($('listingStatus'),'لم تكتمل العملية: '+(err.message||'خطأ غير معروف'),true)}
  finally{btn.disabled=false;btn.textContent=editingId?'حفظ التعديلات':'نشر الإعلان'}
@@ -441,7 +441,7 @@ function showOwnerMessage(message,error=false){const el=$('ownerStatus');el.text
 async function loadMyListings(){
  if(!user)return;
  const [{data,error},{data:requests,error:reqError}]=await Promise.all([
-  supabase.from('listings').select('id,name,category,governorate,status,created_at,is_featured').eq('owner_id',user.id).order('created_at',{ascending:false}),
+  supabase.from('listings').select('id,name,category,governorate,status,created_at,is_featured,free_until,paid_until,billing_status').eq('owner_id',user.id).order('created_at',{ascending:false}),
   supabase.from('promotion_requests').select('id,listing_id,duration_days,status,created_at,starts_at,expires_at').eq('owner_id',user.id).order('created_at',{ascending:false})
  ]);
  const host=$('myListingsList');host.replaceChildren();
@@ -454,6 +454,7 @@ async function loadMyListings(){
  if(!data?.length){host.append(textEl('p','ما عندك إعلانات بعد. اضغط «إضافة إعلان» للبدء.'));return}
  data.forEach(item=>{
   const row=document.createElement('div');row.className='dashboard-item';const info=document.createElement('div');info.append(textEl('b',item.name),textEl('p',`${item.category} — ${item.governorate} — الحالة: ${item.status}${item.is_featured?' — ★ مميز':''}`));
+  if(!item.is_featured&&item.free_until){const expiry=new Date(item.free_until);const daysLeft=Math.max(0,Math.ceil((expiry.getTime()-Date.now())/86400000));const label=item.billing_status==='expired'?'انتهت الفترة المجانية — الإعلان مخفي حالياً':`الفترة المجانية: حتى ${expiry.toLocaleDateString('ar-SY')} (متبقي ${daysLeft} يوم)`;info.append(textEl('div',label,'promotion-status'));}else if(item.paid_until){info.append(textEl('div','اشتراك مدفوع حتى '+new Date(item.paid_until).toLocaleDateString('ar-SY'),'promotion-status'));}
   const related=requestRows.filter(r=>r.listing_id===item.id);const latest=related[0];
   if(latest){let label='';if(latest.status==='pending')label=`طلب التمييز قيد المراجعة — ${latest.duration_days} يوم`;else if(latest.status==='approved')label=`تمت الموافقة على التمييز — ${latest.duration_days} يوم${latest.expires_at?' — ينتهي '+new Date(latest.expires_at).toLocaleDateString('ar-SY'):''}`;else if(latest.status==='rejected')label='تم رفض طلب التمييز، يمكنك تقديم طلب جديد';else label='آخر طلب تمييز: '+latest.status;info.append(textEl('div',label,'promotion-status'));}
   const actions=document.createElement('div');actions.className='actions';
