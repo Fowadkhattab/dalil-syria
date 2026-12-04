@@ -107,8 +107,10 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 #businessName{grid-column:1/-1}
 
 
-/* تثبيت زر القائمة ليبقى متاحاً أثناء التنقل والتمرير في الموقع */
+/* تثبيت زر القائمة أسفل شريط تثبيت التطبيق عند ظهوره */
 .hero-header{position:fixed!important;top:0;left:0;right:0;width:100%;z-index:70!important}
+body:has(#appInstallStrip:not([hidden])) .hero-header{top:58px!important}
+@media(min-width:721px){body:has(#appInstallStrip:not([hidden])) .hero-header{top:62px!important}}
 .hero-header .nav{pointer-events:auto}
 .hero-header .side-open{position:relative;z-index:71;pointer-events:auto}
 
