@@ -323,6 +323,7 @@ async function runInstallPrompt(){
   await promptEvent.prompt();
   const choice=await promptEvent.userChoice;
   if(choice?.outcome==='accepted')hideInstallStrip();
+  else hideInstallForSevenDays();
   return;
  }
  if(/iphone|ipad|ipod/i.test(navigator.userAgent) && !isInstalledMode())showIOSInstallHelp();
