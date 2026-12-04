@@ -123,10 +123,29 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 .modal-card #resetPasswordPanel{margin-top:12px}
 .modal-card #account.hidden{display:block!important}
 @media(max-width:520px){.modal-card{padding:16px;border-radius:15px}.modal-card #account{padding-top:10px!important}}
+
+/* شريط تثبيت التطبيق: صغير ولا يحجب محتوى الموقع */
+.app-install-strip{min-height:58px;padding:7px max(12px,calc((100% - 1120px)/2));display:flex;align-items:center;gap:10px;background:#f0f8f2;border-bottom:1px solid #d5e6d9;color:var(--deep);direction:rtl}
+.app-install-strip[hidden]{display:none!important}
+.app-install-mark{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:10px;background:var(--green);color:#fff;font-weight:900;font-size:23px}
+.app-install-copy{display:flex;flex:1;min-width:0;flex-direction:column;line-height:1.35}
+.app-install-copy strong{font-size:13px;font-weight:800;white-space:nowrap}
+.app-install-copy small{font-size:11px;color:#627368;white-space:nowrap}
+.app-install-action{border:0;border-radius:9px;background:var(--green);color:#fff;padding:8px 14px;font:inherit;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
+.app-install-dismiss{border:0;background:transparent;color:#718078;font-size:25px;line-height:1;padding:3px 5px;cursor:pointer}
+@media(min-width:721px){.app-install-strip{min-height:62px;padding-right:max(20px,calc((100% - 1120px)/2));padding-left:max(20px,calc((100% - 1120px)/2))}}
+@media(max-width:380px){.app-install-strip{gap:7px;padding-right:9px;padding-left:9px}.app-install-mark{width:34px;height:34px;flex-basis:34px}.app-install-copy strong{font-size:11px}.app-install-copy small{font-size:10px}.app-install-action{padding:7px 10px}}
+
 </style>
 <meta name="google-site-verification" content="TSx_NYMeLzS-kAXjam8_Tfv1mmfBMz01LbHlgKnRaks" />
 </head>
 <body>
+<div class="app-install-strip" id="appInstallStrip" hidden dir="rtl" role="region" aria-label="تثبيت تطبيق دليل سوريا">
+  <span class="app-install-mark" aria-hidden="true">د</span>
+  <div class="app-install-copy"><strong>حمّل تطبيق دليل سوريا مجاناً</strong><small>خدمات ومحلات سوريا بجنبك</small></div>
+  <button class="app-install-action" id="appInstallAction" type="button">تثبيت</button>
+  <button class="app-install-dismiss" id="appInstallDismiss" type="button" aria-label="إغلاق التذكير">×</button>
+</div>
 <section class="hero"><div class="hero-shade"></div><header class="hero-header"><nav class="nav">
 <a class="brand" href="#"><span class="flag"><i></i><i></i><i></i></span> دليل سوريا</a>
 <button class="secondary small side-open" id="openSidebar" type="button">☰ القائمة</button><button class="secondary small side-open" id="openAccountSidebar" type="button" hidden>👤 حسابي</button></nav></header></section>
@@ -263,9 +282,60 @@ function openDirectoryMenu(){drawer.classList.remove('account-mode');$('drawerAc
 
 
 let deferredInstallPrompt=null;
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;$('installAppBtn').hidden=false});
-$('installAppBtn').addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installAppBtn').hidden=true});
-window.addEventListener('appinstalled',()=>$('installAppBtn').hidden=true);
+const installStrip=$('appInstallStrip');
+const installAction=$('appInstallAction');
+const installDismiss=$('appInstallDismiss');
+const installDismissKey='dalilInstallDismissedUntil';
+function isInstalledMode(){
+ return window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        navigator.standalone===true;
+}
+function installWasDismissed(){
+ try{return Number(localStorage.getItem(installDismissKey)||0)>Date.now()}catch{return false}
+}
+function hideInstallStrip(){
+ installStrip.hidden=true;
+ $('installAppBtn').hidden=true;
+}
+function showInstallStrip(){
+ if(isInstalledMode()||installWasDismissed())return;
+ installStrip.hidden=false;
+}
+function hideInstallForSevenDays(){
+ try{localStorage.setItem(installDismissKey,String(Date.now()+7*24*60*60*1000))}catch{}
+ hideInstallStrip();
+}
+function showIOSInstallHelp(){
+ alert('لتثبيت دليل سوريا على الآيفون:\n1. افتح الموقع من متصفح Safari.\n2. اضغط زر المشاركة أسفل الشاشة.\n3. اختر «إضافة إلى الشاشة الرئيسية».\n4. اضغط «إضافة».');
+}
+window.addEventListener('beforeinstallprompt',event=>{
+ if(isInstalledMode()||installWasDismissed())return;
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ $('installAppBtn').hidden=false;
+ showInstallStrip();
+});
+async function runInstallPrompt(){
+ if(deferredInstallPrompt){
+  const promptEvent=deferredInstallPrompt;
+  deferredInstallPrompt=null;
+  await promptEvent.prompt();
+  const choice=await promptEvent.userChoice;
+  if(choice?.outcome==='accepted')hideInstallStrip();
+  return;
+ }
+ if(/iphone|ipad|ipod/i.test(navigator.userAgent) && !isInstalledMode())showIOSInstallHelp();
+}
+installAction.addEventListener('click',runInstallPrompt);
+$('installAppBtn').addEventListener('click',runInstallPrompt);
+installDismiss.addEventListener('click',hideInstallForSevenDays);
+window.addEventListener('appinstalled',()=>{
+ deferredInstallPrompt=null;
+ hideInstallStrip();
+});
+if(!isInstalledMode() && /iphone|ipad|ipod/i.test(navigator.userAgent) && !installWasDismissed())showInstallStrip();
+if(isInstalledMode())hideInstallStrip();
 
 
 function status(el,msg,error=false){el.textContent=msg;el.classList.toggle('error',error);el.style.display='block'}
