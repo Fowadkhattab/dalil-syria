@@ -170,7 +170,7 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 <input id="fWebsite" type="url" placeholder="رابط موقعك الإلكتروني (اختياري)">
 <textarea id="fDescription" maxlength="1200" placeholder="وصف مختصر عن المحل أو الخدمات"></textarea>
 <label>صور الإعلان (حتى 4 صور)<input id="fImages" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
-</div><p class="hint">الصور بصيغ JPG أو PNG أو WEBP، وبحد أقصى 4 صور، 3 ميغابايت للصورة.</p>
+</div><p class="hint">ارفع JPG أو PNG أو WEBP؛ سيتم تحويل الصور تلقائياً إلى JPG لتناسب النشر على إنستغرام. حتى 4 صور، 3 ميغابايت للصورة.</p>
 <div class="actions"><button class="primary" id="saveListingBtn" type="submit">نشر الإعلان</button><button class="secondary hidden" id="cancelEditBtn" type="button">إلغاء التعديل</button></div></form>
 <div class="status" id="listingStatus" role="status"></div>
 </section>
@@ -369,9 +369,20 @@ async function uploadImages(files){
  for(const file of files){
   if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('صيغة صورة غير مدعومة.');
   if(file.size>3*1024*1024)throw new Error('حجم كل صورة يجب ألا يتجاوز 3 ميغابايت.');
-  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
-  const path=`${user.id}/${crypto.randomUUID()}.${ext}`;
-  const {error}=await supabase.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+  const bitmap=await createImageBitmap(file);
+  const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+  canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const ctx=canvas.getContext('2d');
+  if(!ctx)throw new Error('تعذر تجهيز الصورة على هذا الجهاز.');
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  bitmap.close?.();
+  const jpeg=await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('تعذر تحويل الصورة إلى JPG.')),'image/jpeg',0.88));
+  if(jpeg.size>3*1024*1024)throw new Error('الصورة كبيرة بعد الضغط. اختر صورة أصغر.');
+  const path=`${user.id}/${crypto.randomUUID()}.jpg`;
+  const {error}=await supabase.storage.from(bucket).upload(path,jpeg,{cacheControl:'3600',upsert:false,contentType:'image/jpeg'});
   if(error)throw error;
   const {data}=supabase.storage.from(bucket).getPublicUrl(path);urls.push(data.publicUrl);
  }
