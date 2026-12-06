@@ -69,6 +69,11 @@ jobs:
           echo "apply from: 'signing.gradle'" >> android/app/build.gradle
 
       - name: Build signed APK and AAB
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/dalil-syria-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
