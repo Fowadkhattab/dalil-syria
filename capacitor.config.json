@@ -1,0 +1,9 @@
+{
+  "appId": "com.dalilsyria.app",
+  "appName": "دليل سوريا",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
