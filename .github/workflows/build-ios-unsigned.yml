@@ -1,0 +1,16 @@
+name: iOS build (requires Apple signing)
+on:
+  workflow_dispatch:
+jobs:
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm run build:web
+      - run: npx cap add ios
+      - run: npx cap sync ios
+      - name: Build unsigned iOS archive
+        run: xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -archivePath build/DalilSyria.xcarchive archive CODE_SIGNING_ALLOWED=NO
