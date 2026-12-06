@@ -16,5 +16,34 @@
     "@capacitor/cli": "^7.4.3",
     "electron": "^35.7.5",
     "electron-builder": "^26.0.12"
+  },
+  "main": "electron/main.js",
+  "build": {
+    "appId": "com.dalilsyria.desktop",
+    "productName": "Dalil Syria",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "artifactName": "Dalil-Syria-Windows-Setup.${ext}"
   }
 }
