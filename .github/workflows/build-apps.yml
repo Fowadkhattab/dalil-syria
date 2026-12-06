@@ -1,0 +1,59 @@
+name: Build Android and Windows apps
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm install
+      - run: npm run build:web
+      - run: npx cap add android
+      - run: npx cap sync android
+      - name: Build APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Dalil-Syria-Android
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Prepare APK for release
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Dalil-Syria-Android.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: Dalil-Syria-Android-download, path: Dalil-Syria-Android.apk }
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm install
+      - run: npx electron-builder --win nsis --x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Dalil-Syria-Windows
+          path: dist/*.exe
+  publish:
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: Dalil-Syria-Android-download, path: release }
+      - uses: actions/download-artifact@v4
+        with: { name: Dalil-Syria-Windows, path: release }
+      - name: Publish latest installers
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: Latest app installers
+          body: Automated Android APK and Windows installer for Dalil Syria.
+          files: |
+            release/Dalil-Syria-Android.apk
+            release/*.exe
+          make_latest: true
+          overwrite_files: true
