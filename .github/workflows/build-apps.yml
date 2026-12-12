@@ -28,9 +28,16 @@ jobs:
       - name: Prepare web app
         run: npm run build:web
 
-      - name: Generate Android project
+      - name: Generate Android project and branded launcher icons
         run: |
           npx cap add android
+          python -m pip install --quiet cairosvg
+          mkdir -p resources
+          python - <<'PY'
+          import cairosvg
+          cairosvg.svg2png(url='icon-512.svg', write_to='resources/icon.png', output_width=1024, output_height=1024)
+          PY
+          npx --yes @capacitor/assets@latest generate --android
           npx cap sync android
 
       - name: Configure release signing
