@@ -161,6 +161,27 @@ body:has(#appInstallStrip:not([hidden])) .hero-header{top:auto!important}
   .app-install-action{font-size:11px!important;padding:7px 9px!important}
 }
 
+
+/* الإصلاح النهائي: وضع رأس الموقع بعد شريط التثبيت ضمن تدفق الصفحة */
+@media(max-width:720px){
+  section.hero > header.hero-header{
+    position:static!important;top:auto!important;left:auto!important;right:auto!important;
+    width:100%!important;transform:none!important;z-index:3!important;
+    display:block!important;
+  }
+  section.hero{height:auto!important;min-height:78px!important;padding:0 8px 0!important;overflow:hidden!important}
+  section.hero > header.hero-header > nav.nav{
+    position:static!important;height:auto!important;min-height:78px!important;
+    display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+    justify-content:space-between!important;padding:8px 2px!important;gap:6px!important;
+  }
+  .hero-header .brand{order:1!important;margin:0!important;font-size:13px!important;white-space:nowrap!important}
+  .hero-header .side-open{order:2!important;margin:0!important;font-size:11px!important;padding:6px 7px!important;white-space:nowrap!important}
+  .hero-header .download-app-link{display:none!important}
+  .hero-header .profile-menu{margin:0!important}
+  .app-install-strip{position:relative!important;z-index:4!important;width:100%!important;min-height:66px!important}
+}
+
 </style>
 <meta name="google-site-verification" content="TSx_NYMeLzS-kAXjam8_Tfv1mmfBMz01LbHlgKnRaks" />
   <meta name="google-adsense-account" content="ca-pub-6920099493669125">
