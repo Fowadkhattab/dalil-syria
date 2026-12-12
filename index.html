@@ -446,7 +446,7 @@ async function refreshSession(){
   $('menuMyListings').classList.toggle('hidden',isAdmin);
   $('menuAddListing').classList.toggle('hidden',isAdmin);
   $('menuAdmin').classList.toggle('hidden',!isAdmin);
-  if(!isAdmin){await loadBusinessProfile();$('profileBusinessName').value=businessProfiles[user.id]?.business_name||user.user_metadata?.business_name||'';await loadMyListings()}
+  if(!isAdmin){await loadBusinessProfile();const ownerName=businessProfiles[user.id]?.business_name||user.user_metadata?.business_name||'';$('profileBusinessName').value=ownerName;$('ownerWelcomeEmail').textContent=ownerName?'، '+ownerName:'';await loadMyListings()}
   else $('profileBusinessName').value='';
   showOwnerPanel('home');
  }else{
