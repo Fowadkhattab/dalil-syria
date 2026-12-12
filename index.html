@@ -696,7 +696,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
   if(panel){['editor','myListings','adminPanel'].forEach(id=>$(id)?.classList.add('hidden'));window.scrollTo({top:0,behavior:'smooth'});return}
   if(!$('shopViewBar')?.classList.contains('hidden')){$('allShopsBtn')?.click();return}
   window.scrollTo({top:0,behavior:'smooth'});
-  const now=Date.now();if(now-lastHomeBack<1800){lastHomeBack=0;return;}lastHomeBack=now;showBackHint();history.pushState({dalilHomeGuard:true},'',location.href);
+  const now=Date.now();if(now-lastHomeBack<1800){lastHomeBack=0;history.back();return;}lastHomeBack=now;showBackHint();history.pushState({dalilHomeGuard:true},'',location.href);
  });
  document.querySelector('.hero-header .brand')?.addEventListener('click',e=>{e.preventDefault();history.pushState({dalilView:'home'},'',location.pathname);closeAccount();closeDirectory();['editor','myListings','adminPanel'].forEach(id=>$(id)?.classList.add('hidden'));window.scrollTo({top:0,behavior:'smooth'})});
 })();
