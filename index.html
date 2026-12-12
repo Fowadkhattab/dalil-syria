@@ -411,7 +411,7 @@ function clearEditor(){editingId=null;editingImageUrls=[];$('listingForm').reset
 $('cancelEditBtn').addEventListener('click',()=>{clearEditor();showOwnerPanel('home')});
 function showOwnerPanel(which='home'){if(!user)return;if(which==='home'){leaveWorkspace();return}const target=which==='listings'?'myListings':which==='admin'?'adminPanel':which;openWorkspacePanel(target);}
 /* عناصر الحساب موجودة ضمن القائمة الجانبية الموحدة */
-$('menuBusinessProfile').addEventListener('click',()=>{closeSidebar();$('accountModal').classList.add('open');$('accountModal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'});
+$('menuBusinessProfile').addEventListener('click',()=>{closeSidebar();$('account').classList.remove('hidden');$('accountModal').classList.add('open');$('accountModal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'});
 $('menuAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});$('menuMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('menuAdmin').addEventListener('click',()=>{closeSidebar();showOwnerPanel('admin')});
 $('welcomeMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('welcomeAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});
 async function loadBusinessProfile(){
