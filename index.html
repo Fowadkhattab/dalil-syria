@@ -141,7 +141,27 @@ body:has(#appInstallStrip:not([hidden])) .hero-header{top:58px!important}
 @media(min-width:721px){.app-install-strip{min-height:62px;padding-right:max(20px,calc((100% - 1120px)/2));padding-left:max(20px,calc((100% - 1120px)/2))}}
 @media(max-width:380px){.app-install-strip{gap:7px;padding-right:9px;padding-left:9px}.app-install-mark{width:34px;height:34px;flex-basis:34px}.app-install-copy strong{font-size:11px}.app-install-copy small{font-size:10px}.app-install-action{padding:7px 10px}}
 
- .download-app-link{display:inline-block;background:#ffffffeb;color:#0c3928;border:1px solid #fff;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:bold;white-space:nowrap}@media(max-width:720px){.download-app-link{font-size:11px;padding:6px 8px}}\n</style>
+ .download-app-link{display:inline-block;background:#ffffffeb;color:#0c3928;border:1px solid #fff;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:bold;white-space:nowrap}@media(max-width:720px){.download-app-link{font-size:11px;padding:6px 8px}}\n
+
+/* إصلاح تداخل شريط تثبيت التطبيق مع أزرار الرأس على الهواتف */
+.hero-header{position:relative!important;top:auto!important;left:auto!important;right:auto!important;width:100%!important;z-index:3!important}
+body:has(#appInstallStrip:not([hidden])) .hero-header{top:auto!important}
+.hero-header .nav{height:auto!important;min-height:78px;flex-wrap:nowrap;gap:8px}
+@media(max-width:720px){
+  .hero{height:auto!important;min-height:78px!important;padding:0 8px 0!important;overflow:hidden}
+  .hero-header .nav{height:auto!important;min-height:78px;padding:8px 2px!important;flex-wrap:nowrap!important;gap:7px!important}
+  .hero-header .brand{font-size:14px!important;gap:5px!important;white-space:nowrap}
+  .hero-header .brand .flag{width:32px!important;height:23px!important;flex:0 0 32px}
+  .hero-header .side-open{font-size:11px!important;padding:6px 7px!important;white-space:nowrap}
+  .hero-header .download-app-link{display:none!important}
+  .app-install-strip{min-height:66px;gap:7px;padding:7px 9px!important}
+  .app-install-copy{min-width:0}
+  .app-install-copy strong{font-size:12px!important;white-space:normal!important}
+  .app-install-copy small{font-size:10px!important;white-space:normal!important}
+  .app-install-action{font-size:11px!important;padding:7px 9px!important}
+}
+
+</style>
 <meta name="google-site-verification" content="TSx_NYMeLzS-kAXjam8_Tfv1mmfBMz01LbHlgKnRaks" />
   <meta name="google-adsense-account" content="ca-pub-6920099493669125">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6920099493669125" crossorigin="anonymous"></script>
