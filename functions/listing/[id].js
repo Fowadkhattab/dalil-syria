@@ -55,7 +55,7 @@ export async function onRequestGet({ params }) {
       ...(item.phone ? { telephone: item.phone } : {}),
       ...(item.website_url ? { sameAs: [item.website_url] } : {}),
       ...(place ? { address: { '@type': 'PostalAddress', streetAddress: [item.area, item.address].filter(Boolean).join('، '), addressLocality: item.governorate || '', addressCountry: 'SY' } } : {}),
-      additionalType: item.category || 'Business'
+      // Category is rendered in page text; LocalBusiness keeps schema.org's expected type fields.
     };
     const body = `<article>
 <h1>${esc(item.name)}</h1>
