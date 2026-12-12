@@ -132,7 +132,7 @@ body:has(#appInstallStrip:not([hidden])) .hero-header{top:58px!important}
 /* شريط تثبيت التطبيق: صغير ولا يحجب محتوى الموقع */
 .app-install-strip{min-height:58px;padding:7px max(12px,calc((100% - 1120px)/2));display:flex;align-items:center;gap:10px;background:#f0f8f2;border-bottom:1px solid #d5e6d9;color:var(--deep);direction:rtl}
 .app-install-strip[hidden]{display:none!important}
-.app-install-mark{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:10px;background:var(--green);color:#fff;font-weight:900;font-size:23px}
+.app-install-mark{width:38px;height:38px;flex:0 0 38px;display:block;object-fit:cover;border-radius:10px;background:var(--green)}
 .app-install-copy{display:flex;flex:1;min-width:0;flex-direction:column;line-height:1.35}
 .app-install-copy strong{font-size:13px;font-weight:800;white-space:nowrap}
 .app-install-copy small{font-size:11px;color:#627368;white-space:nowrap}
@@ -201,7 +201,7 @@ body:has(#appInstallStrip:not([hidden])) .hero-header{top:auto!important}
 </head>
 <body>
 <div class="app-install-strip" id="appInstallStrip" hidden dir="rtl" role="region" aria-label="تثبيت تطبيق دليل سوريا">
-  <span class="app-install-mark" aria-hidden="true">د</span>
+  <img class="app-install-mark" src="./hero-syria.jpg" alt="" aria-hidden="true">
   <div class="app-install-copy"><strong>حمّل تطبيق دليل سوريا مجاناً</strong><small>خدمات ومحلات سوريا بجنبك</small></div>
   <button class="app-install-action" id="appInstallAction" type="button">تثبيت</button>
   <button class="app-install-dismiss" id="appInstallDismiss" type="button" aria-label="إغلاق التذكير">×</button>
