@@ -501,7 +501,7 @@ function renderCard(item){
  if(item.whatsapp){const wa=textEl('a','واتساب');wa.href='https://wa.me/'+item.whatsapp.replace(/\D/g,'');wa.target='_blank';wa.rel='noopener noreferrer';actions.append(wa)}
  if(item.website_url){const a=textEl('a','الموقع الإلكتروني','website');a.href=item.website_url;a.target='_blank';a.rel='noopener noreferrer';actions.append(a)}
  if(item.image_urls?.length>1){const a=textEl('a',`عرض الصور (${item.image_urls.length})`);a.href=item.image_urls[0];a.target='_blank';actions.append(a)}
- const report=textEl('button','إبلاغ','secondary small');report.type='button';report.addEventListener('click',()=>reportListing(item.id));actions.append(report);
+ const detail=textEl('a','صفحة الإعلان الكاملة','website');detail.href='/listing/'+encodeURIComponent(item.id);detail.setAttribute('aria-label','عرض صفحة '+item.name+' كاملة');actions.append(detail);\n const report=textEl('button','إبلاغ','secondary small');report.type='button';report.addEventListener('click',()=>reportListing(item.id));actions.append(report);
  card.append(actions);return card;
 }
 async function loadPublicListings(){
