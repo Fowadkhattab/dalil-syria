@@ -315,6 +315,7 @@ function leaveWorkspace(){
 window.addEventListener('popstate',event=>{if(event.state?.dalilWorkspace){renderWorkspace(event.state.dalilWorkspace);return}closeWorkspaceVisual()});
 $('workspaceBack').addEventListener('click',leaveWorkspace);
 $('workspaceClose').addEventListener('click',leaveWorkspace);
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&workspaceModal.classList.contains('open'))leaveWorkspace()});
 workspaceModal.addEventListener('click',event=>{if(event.target===workspaceModal)leaveWorkspace()});
 
 function closeSidebar(){drawer.classList.remove('open','account-mode');backdrop.classList.remove('open');$('drawerAccountView').classList.add('hidden');document.body.style.overflow=''}
