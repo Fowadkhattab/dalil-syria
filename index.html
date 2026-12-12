@@ -442,6 +442,7 @@ async function refreshSession(){
   await checkAdmin();
   $('signedInBox').classList.toggle('hidden',isAdmin);
   $('ownerWelcome').classList.toggle('show',!isAdmin);
+  $('menuBusinessProfile').classList.toggle('hidden',isAdmin);
   $('menuMyListings').classList.toggle('hidden',isAdmin);
   $('menuAddListing').classList.toggle('hidden',isAdmin);
   $('menuAdmin').classList.toggle('hidden',!isAdmin);
@@ -450,7 +451,7 @@ async function refreshSession(){
   showOwnerPanel('home');
  }else{
   isAdmin=false;$('signedInBox').classList.add('hidden');$('ownerWelcome').classList.remove('show');
-  $('menuMyListings').classList.add('hidden');$('menuAddListing').classList.add('hidden');$('menuAdmin').classList.add('hidden');
+  $('menuBusinessProfile').classList.add('hidden');$('menuMyListings').classList.add('hidden');$('menuAddListing').classList.add('hidden');$('menuAdmin').classList.add('hidden');
   closeWorkspaceVisual();
  }
 }
