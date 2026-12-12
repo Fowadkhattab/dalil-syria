@@ -259,6 +259,7 @@ body:has(#appInstallStrip:not([hidden])) .hero-header{top:58px!important}
  backdrop.addEventListener('click',closeMenu);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
  const openAccountModal=()=>{
+  el('account')?.classList.remove('hidden');
   const modal=el('accountModal');
   modal?.classList.add('open');
   modal?.setAttribute('aria-hidden','false');
