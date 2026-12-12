@@ -141,7 +141,11 @@ body:has(#appInstallStrip:not([hidden])) .hero-header{top:58px!important}
 @media(min-width:721px){.app-install-strip{min-height:62px;padding-right:max(20px,calc((100% - 1120px)/2));padding-left:max(20px,calc((100% - 1120px)/2))}}
 @media(max-width:380px){.app-install-strip{gap:7px;padding-right:9px;padding-left:9px}.app-install-mark{width:34px;height:34px;flex-basis:34px}.app-install-copy strong{font-size:11px}.app-install-copy small{font-size:10px}.app-install-action{padding:7px 10px}}
 
- .download-app-link{display:inline-block;background:#ffffffeb;color:#0c3928;border:1px solid #fff;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:bold;white-space:nowrap}@media(max-width:720px){.download-app-link{font-size:11px;padding:6px 8px}}\n</style>
+ .download-app-link{display:inline-block;background:#ffffffeb;color:#0c3928;border:1px solid #fff;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:bold;white-space:nowrap}@media(max-width:720px){.download-app-link{font-size:11px;padding:6px 8px}}\n
+/* نوافذ مستقلة لأقسام البائع والمدير مع دعم زر الرجوع */
+.workspace-overlay{position:fixed;inset:0;z-index:115;display:none;align-items:center;justify-content:center;padding:12px;background:#061b12b8;backdrop-filter:blur(3px)}.workspace-overlay.open{display:flex}.workspace-dialog{width:min(980px,100%);max-height:min(92dvh,900px);overflow:auto;background:var(--cream);border:1px solid #cfe0d3;border-radius:18px;box-shadow:0 18px 55px #0004;padding:14px}.workspace-head{position:sticky;top:-14px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 12px;background:var(--cream);border-bottom:1px solid var(--line);margin-bottom:10px}.workspace-head strong{color:var(--deep);font-size:17px}.workspace-head-actions{display:flex;gap:7px}.workspace-head button{border:1px solid var(--green);border-radius:9px;background:#edf5ef;color:var(--green);padding:7px 12px;font:inherit;font-size:13px;font-weight:bold}#workspaceContent>.panel{margin:0;padding:18px;border-width:1px}#workspaceContent>.panel.hidden{display:none!important}@media(max-width:600px){.workspace-overlay{padding:0;align-items:stretch}.workspace-dialog{width:100%;max-height:100dvh;height:100dvh;border:0;border-radius:0;padding:12px}.workspace-head{top:-12px}}
+
+</style>
 <meta name="google-site-verification" content="TSx_NYMeLzS-kAXjam8_Tfv1mmfBMz01LbHlgKnRaks" />
   <meta name="google-adsense-account" content="ca-pub-6920099493669125">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6920099493669125" crossorigin="anonymous"></script>
@@ -172,7 +176,7 @@ body:has(#appInstallStrip:not([hidden])) .hero-header{top:58px!important}
 <details class="group"><summary><span class="group-icon">🏠</span> العقارات والنقل والسيارات</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="عقارات">عقارات ومكاتب</button><button class="subcat" data-cat="سيارات">سيارات ومعارض</button><button class="subcat" data-cat="نقل">نقل ومواصلات</button><button class="subcat" data-cat="شحن">شحن وتوصيل</button><button class="subcat" data-cat="سياحة">فنادق وسياحة</button></div></details>
 <details class="group"><summary><span class="group-icon">🧰</span> الخدمات والأعمال</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="صيانة">حرفيون وصيانة</button><button class="subcat" data-cat="بنوك">بنوك وحوالات</button><button class="subcat" data-cat="محامون">محامون ومحاسبون</button><button class="subcat" data-cat="عمل">فرص عمل</button><button class="subcat" data-cat="خدمات منزلية">خدمات منزلية</button><button class="subcat" data-cat="عامة">مؤسسات وخدمات عامة</button></div></details>
 <details class="group"><summary><span class="group-icon">✨</span> خدمات ومعلومات إضافية</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="ذهب">الذهب والعملات</button><button class="subcat" data-cat="حاسبة">حاسبة</button><button class="subcat" data-cat="طقس">الطقس</button><button class="subcat" data-cat="أخبار">أخبار ومعلومات</button></div></details>
-</div></section><div class="drawer-account-view hidden" id="drawerAccountView"><div class="owner-welcome" id="ownerWelcome"><p>مرحباً بك <strong id="ownerWelcomeEmail"></strong></p><div class="owner-welcome-actions"><button class="secondary small" type="button" id="welcomeMyListings">إعلاناتي</button><button class="primary green small" type="button" id="welcomeAddListing">＋ إضافة إعلان</button></div></div><div class="drawer-section drawer-account"><h3>إعدادات الحساب</h3><div id="memberLinks" class="hidden"><button type="button" id="menuMyListings">🏪 إعلاناتي وإدارتها</button><button type="button" id="menuAddListing">➕ إضافة إعلان</button><button type="button" id="menuAdmin" class="hidden">⚙️ إدارة الدليل</button><button type="button" id="menuLogout">🚪 تسجيل الخروج</button></div></div><section id="account" class="panel hidden">
+</div></section><div class="drawer-account-view hidden" id="drawerAccountView"><div class="owner-welcome" id="ownerWelcome"><p>مرحباً بك <strong id="ownerWelcomeEmail"></strong></p><div class="owner-welcome-actions"><button class="secondary small" type="button" id="welcomeMyListings">إعلاناتي</button><button class="primary green small" type="button" id="welcomeAddListing">＋ إضافة إعلان</button></div></div><div class="drawer-section drawer-account"><h3>إعدادات الحساب</h3><div id="memberLinks" class="hidden"><button type="button" id="menuBusinessProfile">🏬 بيانات المحل</button><button type="button" id="menuMyListings">🏪 إعلاناتي وإدارتها</button><button type="button" id="menuAddListing">➕ إضافة إعلان</button><button type="button" id="menuAdmin" class="hidden">⚙️ إدارة الدليل</button><button type="button" id="menuLogout">🚪 تسجيل الخروج</button></div></div><section id="account" class="panel hidden">
 <h2 id="accountModalTitle">حساب صاحب المحل</h2><p class="sub">أنشئ حساباً وأضف إعلانك العادي مجاناً لأول 30 يوماً. بعد انتهاء المدة يمكنك تجديده برسوم أو اختيار إعلان مميز مدفوع.</p>
 <div id="loginArea"><div class="authfields"><input id="businessName" type="text" autocomplete="organization" maxlength="120" placeholder="اسم المحل أو النشاط التجاري (يظهر للزوار)"><input id="email" type="email" autocomplete="email" placeholder="البريد الإلكتروني"><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور (8 أحرف على الأقل)"></div>
 <div class="actions"><button class="primary" id="signupBtn">إنشاء حساب</button><button class="secondary" id="loginBtn">تسجيل الدخول</button><button class="secondary" id="forgotPasswordBtn" type="button">نسيت كلمة المرور؟</button></div></div>
@@ -215,6 +219,7 @@ body:has(#appInstallStrip:not([hidden])) .hero-header{top:58px!important}
 </main>
 <footer><p><b>دليل سوريا</b> — معاً.. نبني سوريا أجمل</p><p>دليل مستقل — تحقق من بيانات مقدمي الخدمات قبل التعامل معهم.</p></footer>
 
+<div class="workspace-overlay" id="workspaceModal" aria-hidden="true"><section class="workspace-dialog" role="dialog" aria-modal="true" aria-labelledby="workspaceTitle"><div class="workspace-head"><strong id="workspaceTitle">إدارة الحساب</strong><div class="workspace-head-actions"><button id="workspaceBack" type="button">↩ رجوع</button><button id="workspaceClose" type="button" aria-label="إغلاق">✕</button></div></div><div id="workspaceContent"></div></section></div>
 <div class="modal-overlay" id="accountModal" aria-hidden="true">
  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
   <button class="modal-close" id="closeAccountModal" type="button" aria-label="إغلاق">×</button>
@@ -254,6 +259,7 @@ body:has(#appInstallStrip:not([hidden])) .hero-header{top:58px!important}
  backdrop.addEventListener('click',closeMenu);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
  const openAccountModal=()=>{
+  el('account')?.classList.remove('hidden');
   const modal=el('accountModal');
   modal?.classList.add('open');
   modal?.setAttribute('aria-hidden','false');
@@ -283,6 +289,36 @@ let user=null, editingId=null, editingImageUrls=[], isAdmin=false, allListings=[
 let activeCategory='', activeOwnerId='', businessProfiles={};
 const bucket='listing-images';
 const drawer=$('sideDrawer'),backdrop=$('drawerBackdrop');
+const workspaceModal=$('workspaceModal'),workspaceContent=$('workspaceContent');
+const workspacePanels=['editor','myListings','adminPanel'];
+workspacePanels.forEach(id=>workspaceContent.appendChild($(id)));
+const workspaceTitles={editor:'إضافة أو تعديل إعلان',myListings:'إعلاناتي وإدارتها',adminPanel:'إدارة دليل سوريا'};
+function renderWorkspace(which){
+ if(!workspaceTitles[which]||!user||(which==='adminPanel'&&!isAdmin)){closeWorkspaceVisual();return}
+ workspacePanels.forEach(id=>$(id).classList.toggle('hidden',id!==which));
+ $('workspaceTitle').textContent=workspaceTitles[which];
+ workspaceModal.classList.add('open');workspaceModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function closeWorkspaceVisual(){
+ workspaceModal.classList.remove('open');workspaceModal.setAttribute('aria-hidden','true');
+ workspacePanels.forEach(id=>$(id).classList.add('hidden'));document.body.style.overflow='';
+}
+function openWorkspacePanel(which){
+ if(!user||(which==='adminPanel'&&!isAdmin))return;
+ history.pushState({...history.state,dalilWorkspace:which},'',location.pathname+location.search+'#workspace-'+which);
+ renderWorkspace(which);
+}
+function leaveWorkspace(){
+ if(!workspaceModal.classList.contains('open'))return;
+ if(history.state?.dalilWorkspace){history.back();return}
+ closeWorkspaceVisual();
+}
+window.addEventListener('popstate',event=>{if(event.state?.dalilWorkspace){renderWorkspace(event.state.dalilWorkspace);return}closeWorkspaceVisual()});
+$('workspaceBack').addEventListener('click',leaveWorkspace);
+$('workspaceClose').addEventListener('click',leaveWorkspace);
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&workspaceModal.classList.contains('open'))leaveWorkspace()});
+workspaceModal.addEventListener('click',event=>{if(event.target===workspaceModal)leaveWorkspace()});
+
 function closeSidebar(){drawer.classList.remove('open','account-mode');backdrop.classList.remove('open');$('drawerAccountView').classList.add('hidden');document.body.style.overflow=''}
 function openAccountView(){drawer.classList.add('open','account-mode');backdrop.classList.add('open');$('drawerAccountView').classList.remove('hidden');document.body.style.overflow='hidden'}
 function openDirectoryMenu(){drawer.classList.remove('account-mode');$('drawerAccountView').classList.add('hidden');drawer.classList.add('open');backdrop.classList.add('open');document.body.style.overflow='hidden'}
@@ -374,8 +410,9 @@ document.querySelectorAll('.group').forEach(g=>g.addEventListener('toggle',()=>{
 
 function clearEditor(){editingId=null;editingImageUrls=[];$('listingForm').reset();$('editorTitle').textContent='إضافة إعلان جديد';$('saveListingBtn').textContent='نشر الإعلان';$('cancelEditBtn').classList.add('hidden');$('listingStatus').style.display='none'}
 $('cancelEditBtn').addEventListener('click',()=>{clearEditor();showOwnerPanel('home')});
-function showOwnerPanel(which='home'){if(!user)return;['account','editor','myListings','adminPanel'].forEach(id=>$(id).classList.add('hidden'));if(which==='account')$('account').classList.remove('hidden');if(which==='editor')$('editor').classList.remove('hidden');if(which==='listings')$('myListings').classList.remove('hidden');if(which==='admin'&&isAdmin)$('adminPanel').classList.remove('hidden');if(which!=='home')$(which==='listings'?'myListings':which==='admin'?'adminPanel':which).scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});}
+function showOwnerPanel(which='home'){if(!user)return;if(which==='home'){leaveWorkspace();return}const target=which==='listings'?'myListings':which==='admin'?'adminPanel':which;openWorkspacePanel(target);}
 /* عناصر الحساب موجودة ضمن القائمة الجانبية الموحدة */
+$('menuBusinessProfile').addEventListener('click',()=>{closeSidebar();$('account').classList.remove('hidden');$('accountModal').classList.add('open');$('accountModal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'});
 $('menuAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});$('menuMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('menuAdmin').addEventListener('click',()=>{closeSidebar();showOwnerPanel('admin')});
 $('welcomeMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('welcomeAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});
 async function loadBusinessProfile(){
@@ -399,10 +436,24 @@ async function refreshSession(){
  $('openAccountSidebar').hidden=!user;
  $('visitorReminderBar').classList.toggle('hidden',!!user);
  $('signupBtn').classList.toggle('hidden',!!user);$('loginBtn').classList.toggle('hidden',!!user);$('forgotPasswordBtn').classList.toggle('hidden',!!user);
- $('loginArea').classList.toggle('hidden',!!user);$('signedInBox').classList.toggle('hidden',!user);$('memberLinks').classList.toggle('hidden',!user);
+ $('loginArea').classList.toggle('hidden',!!user);$('memberLinks').classList.toggle('hidden',!user);
  $('cta').classList.add('hidden');$('account').classList.add('hidden');$('ownerWelcome').classList.toggle('show',!!user);$('ownerWelcomeEmail').textContent='';
- if(user){await loadBusinessProfile();$('profileBusinessName').value=businessProfiles[user.id]?.business_name||user.user_metadata?.business_name||'';await checkAdmin();$('menuAdmin').classList.toggle('hidden',!isAdmin);await loadMyListings();showOwnerPanel('home')}
- else{isAdmin=false;$('adminPanel').classList.add('hidden');$('myListings').classList.add('hidden');$('editor').classList.add('hidden');$('account').classList.add('hidden');}
+ if(user){
+  await checkAdmin();
+  $('signedInBox').classList.toggle('hidden',isAdmin);
+  $('ownerWelcome').classList.toggle('show',!isAdmin);
+  $('menuBusinessProfile').classList.toggle('hidden',isAdmin);
+  $('menuMyListings').classList.toggle('hidden',isAdmin);
+  $('menuAddListing').classList.toggle('hidden',isAdmin);
+  $('menuAdmin').classList.toggle('hidden',!isAdmin);
+  if(!isAdmin){await loadBusinessProfile();const ownerName=businessProfiles[user.id]?.business_name||user.user_metadata?.business_name||'';$('profileBusinessName').value=ownerName;$('ownerWelcomeEmail').textContent=ownerName?'، '+ownerName:'';await loadMyListings()}
+  else $('profileBusinessName').value='';
+  showOwnerPanel('home');
+ }else{
+  isAdmin=false;$('signedInBox').classList.add('hidden');$('ownerWelcome').classList.remove('show');
+  $('menuBusinessProfile').classList.add('hidden');$('menuMyListings').classList.add('hidden');$('menuAddListing').classList.add('hidden');$('menuAdmin').classList.add('hidden');
+  closeWorkspaceVisual();
+ }
 }
 async function checkAdmin(){
  const {data,error}=await supabase.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
