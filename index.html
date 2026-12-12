@@ -337,7 +337,7 @@ let activeCategory='', activeOwnerId='', businessProfiles={};
 const bucket='listing-images';
 const drawer=$('sideDrawer'),backdrop=$('drawerBackdrop');
 function closeSidebar(){drawer.classList.remove('open','account-mode');backdrop.classList.remove('open');$('drawerAccountView').classList.add('hidden');document.body.style.overflow=''}
-function openAccountView(){closeSidebar();const modal=$('accountModal');modal?.classList.add('open');modal?.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';window.setTimeout(()=>{const target=user?$('menuMyListings'):$('businessName');target?.focus({preventScroll:true})},100)}
+function openAccountView(){closeSidebar();$('drawerAccountView')?.classList.remove('hidden');if(!user)$('account')?.classList.remove('hidden');const modal=$('accountModal');modal?.classList.add('open');modal?.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';window.setTimeout(()=>{const target=user?$('menuMyListings'):$('businessName');target?.focus({preventScroll:true})},100)}
 function openDirectoryMenu(){drawer.classList.remove('account-mode');$('drawerAccountView').classList.add('hidden');drawer.classList.add('open');backdrop.classList.add('open');document.body.style.overflow='hidden'}
 
 
@@ -678,14 +678,17 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 (function(){
  const $=id=>document.getElementById(id);
  const pushView=key=>history.pushState({dalilView:key},'',location.href);
- const closeAccount=()=>{const m=$('accountModal');if(m?.classList.contains('open')){m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow='';return true}return false};
- const closeDirectory=()=>{const d=$('sideDrawer'),b=$('drawerBackdrop');if(d?.classList.contains('open')){d.classList.remove('open','account-mode');b?.classList.remove('open');document.body.style.overflow='';return true}return false};
+ const closeAccount=()=>{const m=$('accountModal');if(m?.classList.contains('open')){m.classList.remove('open');m.setAttribute('aria-hidden','true');$('drawerAccountView')?.classList.add('hidden');document.body.style.overflow='';return true}return false};
+ const closeDirectory=()=>{const d=$('sideDrawer'),b=$('drawerBackdrop');if(d?.classList.contains('open')){d.classList.remove('open','account-mode');b?.classList.remove('open');$('drawerAccountView')?.classList.add('hidden');document.body.style.overflow='';return true}return false};
  document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;
   const id=b.id;
   if(['openSidebar','openAccountSidebar','visitorAccountLink'].includes(id))pushView(id);
-  else if(['menuAddListing','menuMyListings','menuAdmin','welcomeAddListing','welcomeMyListings','allShopsBtn'].includes(id))pushView(id);
+  else if(['menuAddListing','menuMyListings','menuAdmin','welcomeAddListing','welcomeMyListings','allShopsBtn','searchBtn'].includes(id)||b.matches('[data-cat]'))pushView(id||b.dataset.cat||'category');
  },true);
+ let lastHomeBack=0;
+ const showBackHint=()=>{let n=$('backExitHint');if(!n){n=document.createElement('div');n.id='backExitHint';n.textContent='اضغط رجوع مرة ثانية للخروج';n.style.cssText='position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:99999;background:#173d2b;color:#fff;padding:10px 18px;border-radius:24px;box-shadow:0 4px 18px #0003;font:14px Tahoma,Arial';document.body.append(n)}n.hidden=false;};
+ history.replaceState({dalilHomeGuard:true},'',location.href);history.pushState({dalilHomeGuard:true},'',location.href);
  window.addEventListener('popstate',()=>{
   if(closeAccount())return;
   if(closeDirectory())return;
@@ -693,6 +696,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
   if(panel){['editor','myListings','adminPanel'].forEach(id=>$(id)?.classList.add('hidden'));window.scrollTo({top:0,behavior:'smooth'});return}
   if(!$('shopViewBar')?.classList.contains('hidden')){$('allShopsBtn')?.click();return}
   window.scrollTo({top:0,behavior:'smooth'});
+  const now=Date.now();if(now-lastHomeBack<1800){lastHomeBack=0;return;}lastHomeBack=now;showBackHint();history.pushState({dalilHomeGuard:true},'',location.href);
  });
  document.querySelector('.hero-header .brand')?.addEventListener('click',e=>{e.preventDefault();history.pushState({dalilView:'home'},'',location.pathname);closeAccount();closeDirectory();['editor','myListings','adminPanel'].forEach(id=>$(id)?.classList.add('hidden'));window.scrollTo({top:0,behavior:'smooth'})});
 })();
