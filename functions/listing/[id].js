@@ -10,35 +10,6 @@ function esc(value = '') {
 function plain(value = '') {
   return String(value).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 170);
 }
-function page(title, description, body, status = 200, robots = 'index,follow') {
-  return new Response(`<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="${robots}">
-<meta name="description" content="${esc(description)}">
-<title>${esc(title)}</title>
-<link rel="canonical" href="${SITE}/listing/${esc(globalThis.__listingId || '')}">
-<meta property="og:type" content="article">
-<meta property="og:locale" content="ar_SY">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${SITE}/listing/${esc(globalThis.__listingId || '')}">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(description)}">
-</head>
-<body style="font-family:Tahoma,Arial,sans-serif;max-width:760px;margin:35px auto;padding:0 18px;line-height:1.9;color:#17231d">
-<header><a href="${SITE}/" style="color:#146b43;font-weight:bold;text-decoration:none">دليل سوريا</a></header>
-<main>${body}</main>
-<footer style="margin-top:35px;border-top:1px solid #dce9df;padding-top:15px"><a href="${SITE}/" style="color:#146b43">العودة إلى دليل سوريا</a></footer>
-</body></html>`, {
-    status,
-    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300, s-maxage=900' }
-  });
-}
-
 export async function onRequestGet({ params }) {
   const id = String(params.id || '');
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
@@ -97,8 +68,7 @@ ${item.website_url ? `<p><a href="${esc(item.website_url)}" rel="nofollow noopen
 <p><a href="${SITE}/" style="display:inline-block;background:#146b43;color:white;padding:10px 16px;border-radius:9px;text-decoration:none">تصفّح دليل سوريا والمزيد من المحلات</a></p>
 </article>
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
-    const responsePage = new Response(body, { headers: { 'content-type': 'text/html; charset=utf-8' } });
-    // Construct the SEO document after the listing ID is known.
+    // Build a crawlable HTML document with metadata and structured business data.
     const html = `<!doctype html><html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow"><meta name="description" content="${esc(description)}">
