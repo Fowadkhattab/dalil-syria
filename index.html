@@ -450,9 +450,10 @@ function clearEditor(){editingId=null;editingImageUrls=[];$('listingForm').reset
 $('cancelEditBtn').addEventListener('click',()=>{clearEditor();showOwnerPanel('home')});
 function showOwnerPanel(which='home'){if(!user)return;['account','editor','myListings','adminPanel','claimPanel'].forEach(id=>$(id).classList.add('hidden'));if(which==='account')$('account').classList.remove('hidden');if(which==='editor')$('editor').classList.remove('hidden');if(which==='listings')$('myListings').classList.remove('hidden');if(which==='claim')$('claimPanel').classList.remove('hidden');if(which==='admin'&&isAdmin)$('adminPanel').classList.remove('hidden');if(which!=='home')$(which==='listings'?'myListings':which==='admin'?'adminPanel':which==='claim'?'claimPanel':which).scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});}
 /* عناصر الحساب موجودة ضمن القائمة الجانبية الموحدة */
-$('menuAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});$('menuMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('menuClaimBusiness').addEventListener('click',async()=>{closeSidebar();showOwnerPanel('claim');await loadMyClaimRequests()});$('menuAdmin').addEventListener('click',()=>{closeSidebar();showOwnerPanel('admin')});
+$('menuAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});$('menuMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('menuClaimBusiness').addEventListener('click',async()=>{closeSidebar();$('drawerAccountView').classList.remove('hidden');showOwnerPanel('claim');await loadMyClaimRequests()});$('menuAdmin').addEventListener('click',()=>{closeSidebar();showOwnerPanel('admin')});
 $('welcomeMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('welcomeAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});
 
+function showClaimStatus(message,error=false){const el=$('claimStatus');el.classList.remove('hidden');status(el,message,error)}
 async function loadMyClaimRequests(){
  if(!user)return;
  const host=$('myClaimRequests');host.replaceChildren();
@@ -464,13 +465,13 @@ async function loadMyClaimRequests(){
 }
 $('businessClaimForm').addEventListener('submit',async e=>{
  e.preventDefault();
- if(!user){status($('claimStatus'),'سجّل الدخول أولاً لإرسال طلب الملكية.',true);return}
+ if(!user){showClaimStatus('سجّل الدخول أولاً لإرسال طلب الملكية.',true);return}
  const btn=$('submitBusinessClaim');btn.disabled=true;btn.textContent='جارٍ إرسال الطلب...';
  const row={requester_id:user.id,business_name:$('claimBusinessName').value.trim(),governorate:$('claimGovernorate').value,area:$('claimArea').value.trim()||null,business_phone:$('claimPhone').value.trim()||null,evidence_url:$('claimEvidenceUrl').value.trim()||null,proof_details:$('claimProofDetails').value.trim()};
  const {error}=await supabase.from('business_claim_requests').insert(row);
  btn.disabled=false;btn.textContent='إرسال طلب المراجعة';
- if(error){status($('claimStatus'),'تعذر إرسال الطلب: '+error.message,true);return}
- $('businessClaimForm').reset();status($('claimStatus'),'وصل طلبك. سيبقى خاصاً حتى يراجعه فريق دليل سوريا، ولن تُنشر المنشأة تلقائياً.');await loadMyClaimRequests();
+ if(error){showClaimStatus('تعذر إرسال الطلب: '+error.message,true);return}
+ $('businessClaimForm').reset();showClaimStatus('وصل طلبك. سيبقى خاصاً حتى يراجعه فريق دليل سوريا، ولن تُنشر المنشأة تلقائياً.');await loadMyClaimRequests();
 });
 
 async function loadBusinessProfile(){
