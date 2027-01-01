@@ -43,6 +43,8 @@ main{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex
 .owner-welcome{display:none;max-width:1120px;margin:12px auto 0;padding:12px 16px;background:#eaf4ed;border:1px solid var(--green);border-radius:12px;align-items:center;justify-content:space-between;gap:12px;color:var(--deep)}.owner-welcome.show{display:flex}.owner-welcome p{margin:0;font-size:14px}.owner-welcome strong{color:var(--green)}.owner-welcome-actions{display:flex;gap:7px;flex-wrap:wrap}.owner-welcome-actions button{font-size:12px}@media(max-width:720px){.owner-welcome{margin:10px 12px;align-items:flex-start;flex-direction:column}.nav{flex-wrap:wrap}.navlinks{display:flex;order:3;width:100%;justify-content:center;gap:12px;font-size:12px}.profile-menu{margin-right:auto}}
 @media(max-width:720px){.groups{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.cta{display:block}.cta .primary{margin-top:14px}.search{flex-wrap:wrap}.search input{flex-basis:100%}.search select{flex:1}.fields,.authfields{grid-template-columns:1fr}.dashboard-item{align-items:flex-start;flex-direction:column}}
 
+.verified-tag{background:#e8f4ff;color:#18527a;border:1px solid #c5dced}
+
 /* تصميم الواجهة بالصورة والقائمة الجانبية */
 .hero{position:relative;display:block;min-height:390px;padding:0 20px 55px;background-position:center;background-size:cover}.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,#082d20c9 0%,#0c39287a 48%,#0c3928b8 100%);pointer-events:none}.hero-header{position:relative;z-index:3;background:transparent;border:0}.hero-header .nav{max-width:1180px;padding:17px 20px;color:#fff}.hero-header .brand{color:#fff}.hero-header .flag{width:42px;height:30px}.hero-header .profile-menu summary,.hero-header .side-open,.hero-header .install-app{background:#ffffffeb;color:var(--deep);border:1px solid #fff}.hero-header .profile-dropdown{color:var(--deep)}.hero-header .side-open{margin-right:auto;transform:translateY(8px)}.hero-header .nav{justify-content:flex-start}.hero-header .profile-menu{margin-right:auto}.hero-header .install-app{border-radius:10px;padding:8px 12px;font:inherit;font-weight:bold;cursor:pointer}.hero-inner{position:relative;z-index:1;padding-top:35px}.top-listings{max-width:1120px;margin:22px auto 10px;padding:0 20px}.top-listings .section-head{margin-bottom:12px}.drawer-backdrop{position:fixed;inset:0;background:#071b12a6;z-index:80;opacity:0;visibility:hidden;transition:.2s}.side-drawer{position:fixed;z-index:81;top:0;right:0;width:min(390px,88vw);height:100dvh;overflow-y:auto;background:#f8fbf8;padding:16px;box-shadow:-8px 0 30px #0002;transform:translateX(105%);transition:transform .25s}.side-drawer.open{transform:translateX(0)}.drawer-backdrop.open{opacity:1;visibility:visible}.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:var(--deep);font-size:18px}.drawer-close{border:0;background:#eaf4ed;color:var(--green);border-radius:9px;padding:7px 12px;font-size:18px}.side-drawer #categories{display:block;margin:12px 0}.side-drawer #categories .section-head{margin:8px 0 12px}.side-drawer .groups{grid-template-columns:1fr;gap:9px}.side-drawer .group summary{padding:12px;font-size:14px}.side-drawer .subcats{padding:10px}.side-drawer .owner-welcome{margin:0 0 12px;padding:12px;display:none;flex-direction:column;align-items:stretch}.side-drawer .owner-welcome.show{display:flex}.side-drawer .owner-welcome p{font-size:13px}.side-drawer .owner-welcome-actions{display:grid;grid-template-columns:1fr 1fr}.side-drawer #categories h2{font-size:19px}.top-listings .cards{margin-bottom:20px}
 @media(max-width:720px){.hero{min-height:390px;padding:0 12px 40px}.hero-header .nav{padding:12px 5px;gap:8px;flex-wrap:wrap}.hero-header .brand{font-size:17px}.hero-header .side-open{font-size:12px;padding:7px 9px}.hero-header .profile-menu summary{font-size:12px;padding:7px 9px}.hero-header .install-app{font-size:11px;padding:7px 8px}.hero-inner{padding-top:45px}.top-listings{margin-top:18px;padding:0 13px}.side-drawer{padding:13px}}
@@ -225,14 +227,32 @@ body:has(#appInstallStrip:not([hidden])) .hero-header{top:auto!important}
 <details class="group"><summary><span class="group-icon">🏠</span> العقارات والنقل والسيارات</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="عقارات">عقارات ومكاتب</button><button class="subcat" data-cat="سيارات">سيارات ومعارض</button><button class="subcat" data-cat="نقل">نقل ومواصلات</button><button class="subcat" data-cat="شحن">شحن وتوصيل</button><button class="subcat" data-cat="سياحة">فنادق وسياحة</button></div></details>
 <details class="group"><summary><span class="group-icon">🧰</span> الخدمات والأعمال</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="صيانة">حرفيون وصيانة</button><button class="subcat" data-cat="بنوك">بنوك وحوالات</button><button class="subcat" data-cat="محامون">محامون ومحاسبون</button><button class="subcat" data-cat="عمل">فرص عمل</button><button class="subcat" data-cat="خدمات منزلية">خدمات منزلية</button><button class="subcat" data-cat="عامة">مؤسسات وخدمات عامة</button></div></details>
 <details class="group"><summary><span class="group-icon">✨</span> خدمات ومعلومات إضافية</summary><div class="subcats"><button class="allcat" data-cat="">عرض الكل</button><button class="subcat" data-cat="ذهب">الذهب والعملات</button><button class="subcat" data-cat="حاسبة">حاسبة</button><button class="subcat" data-cat="طقس">الطقس</button><button class="subcat" data-cat="أخبار">أخبار ومعلومات</button></div></details>
-</div></section><div class="drawer-account-view hidden" id="drawerAccountView"><div class="owner-welcome" id="ownerWelcome"><p>مرحباً بك <strong id="ownerWelcomeEmail"></strong></p><div class="owner-welcome-actions"><button class="secondary small" type="button" id="welcomeMyListings">إعلاناتي</button><button class="primary green small" type="button" id="welcomeAddListing">＋ إضافة إعلان</button></div></div><div class="drawer-section drawer-account"><h3>إعدادات الحساب</h3><div id="memberLinks" class="hidden"><button type="button" id="menuMyListings">🏪 إعلاناتي وإدارتها</button><button type="button" id="menuAddListing">➕ إضافة إعلان</button><button type="button" id="menuAdmin" class="hidden">⚙️ إدارة الدليل</button><button type="button" id="menuLogout">🚪 تسجيل الخروج</button></div></div><section id="account" class="panel hidden">
+</div></section><div class="drawer-account-view hidden" id="drawerAccountView"><div class="owner-welcome" id="ownerWelcome"><p>مرحباً بك <strong id="ownerWelcomeEmail"></strong></p><div class="owner-welcome-actions"><button class="secondary small" type="button" id="welcomeMyListings">إعلاناتي</button><button class="primary green small" type="button" id="welcomeAddListing">＋ إضافة إعلان</button></div></div><div class="drawer-section drawer-account"><h3>إعدادات الحساب</h3><div id="memberLinks" class="hidden"><button type="button" id="menuMyListings">🏪 إعلاناتي وإدارتها</button><button type="button" id="menuAddListing">➕ إضافة إعلان</button><button type="button" id="menuClaimBusiness">✓ إثبات ملكية منشأتي</button><button type="button" id="menuAdmin" class="hidden">⚙️ إدارة الدليل</button><button type="button" id="menuLogout">🚪 تسجيل الخروج</button></div></div><section id="account" class="panel hidden">
 <h2 id="accountModalTitle">حساب صاحب المحل</h2><p class="sub">أنشئ حساباً وأضف إعلانك العادي مجاناً لأول 30 يوماً. بعد انتهاء المدة يمكنك تجديده برسوم أو اختيار إعلان مميز مدفوع.</p>
 <div id="loginArea"><div class="authfields"><input id="businessName" type="text" autocomplete="organization" maxlength="120" placeholder="اسم المحل أو النشاط التجاري (يظهر للزوار)"><input id="email" type="email" autocomplete="email" placeholder="البريد الإلكتروني"><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور (8 أحرف على الأقل)"></div>
 <div class="actions"><button class="primary" id="signupBtn">إنشاء حساب</button><button class="secondary" id="loginBtn">تسجيل الدخول</button><button class="secondary" id="forgotPasswordBtn" type="button">نسيت كلمة المرور؟</button></div></div>
 <div id="signedInBox" class="hidden"><p>اسم المحل الظاهر للزوار</p><div class="authfields"><input id="profileBusinessName" type="text" maxlength="120" placeholder="اسم المحل أو النشاط التجاري"></div><div class="actions"><button class="primary" id="saveBusinessName" type="button">حفظ اسم المحل</button></div><p class="sub">هذا الاسم سيظهر على إعلاناتك، ويمكن للزوار فتح صفحة المحل لمشاهدة جميع إعلاناتك.</p></div>
 <div id="resetPasswordPanel" class="hidden"><h3>تعيين كلمة مرور جديدة</h3><p class="sub">اكتب كلمة مرور جديدة لحسابك مرتين.</p><div class="authfields"><input id="newPassword" type="password" autocomplete="new-password" placeholder="كلمة المرور الجديدة (8 أحرف على الأقل)"><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="تأكيد كلمة المرور الجديدة"></div><div class="actions"><button class="primary" id="saveNewPasswordBtn" type="button">حفظ كلمة المرور الجديدة</button></div></div>
 <div class="status" id="authStatus" role="status"></div>
-</section></div></aside>
+</section>
+<section id="claimPanel" class="panel hidden">
+<h2>إثبات ملكية منشأتك</h2>
+<p class="sub">قدّم طلباً لمراجعة ملكيتك أو تفويضك بإدارة المنشأة. لن تظهر بيانات الطلب للعامة، ولن تُنشر المنشأة تلقائياً. لا ترسل صورة هوية أو كلمة مرور أو بيانات مصرفية.</p>
+<form id="businessClaimForm">
+<div class="fields">
+<input id="claimBusinessName" required maxlength="160" placeholder="اسم المحل أو المنشأة">
+<select id="claimGovernorate" required><option value="">اختر المحافظة</option><option>دمشق</option><option>ريف دمشق</option><option>حمص</option><option>حلب</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option></select>
+<input id="claimArea" maxlength="120" placeholder="المدينة أو الحي (اختياري)">
+<input id="claimPhone" maxlength="40" type="tel" placeholder="رقم هاتف العمل (اختياري)">
+<input id="claimEvidenceUrl" maxlength="500" type="url" placeholder="رابط موقع أو صفحة رسمية (اختياري)">
+<textarea id="claimProofDetails" required minlength="20" maxlength="2000" placeholder="اشرح باختصار علاقتك بالمنشأة وما الذي يمكننا التحقق منه (20 حرفاً على الأقل)"></textarea>
+</div>
+<div class="actions"><button class="primary" id="submitBusinessClaim" type="submit">إرسال طلب المراجعة</button></div>
+</form>
+<div class="status hidden" id="claimStatus" role="status"></div>
+<h3 style="margin-top:20px">طلباتي السابقة</h3><div id="myClaimRequests" class="dashboard-list"></div>
+</section>
+</div></aside>
 <main>
 
 
@@ -259,6 +279,7 @@ body:has(#appInstallStrip:not([hidden])) .hero-header{top:auto!important}
 <section id="adminPanel" class="panel hidden"><h2>لوحة إدارة الدليل</h2><p class="sub">إدارة البلاغات والإعلانات. لا تظهر هذه اللوحة إلا للحساب الذي تضيفه كمدير في قاعدة البيانات.</p>
 <h3 style="margin-top:18px">الإعلانات</h3><div id="adminListings" class="dashboard-list"></div>
 <h3 style="margin-top:22px">طلبات تمييز الإعلانات</h3><p class="hint">تحقّق من استلام المبلغ خارج الموقع قبل الضغط على موافقة. الموافقة تفعّل التمييز تلقائياً للمدة المحددة.</p><div id="promotionRequests" class="dashboard-list"></div>
+<h3 style="margin-top:22px">طلبات إثبات ملكية المنشآت</h3><p class="hint">راجع معلومات المنشأة وروابطها قبل الموافقة. الموافقة تمنح شارة تحقق للملف التجاري ولا تنشر إعلاناً تلقائياً.</p><div id="businessClaimRequests" class="dashboard-list"></div>
 <h3 style="margin-top:22px">البلاغات</h3><div id="reportsList" class="dashboard-list"></div>
 <div class="status" id="adminStatus"></div>
 </section>
@@ -333,7 +354,7 @@ const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSI
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let user=null, editingId=null, editingImageUrls=[], isAdmin=false, allListings=[];
-let activeCategory='', activeOwnerId='', businessProfiles={};
+let activeCategory='', activeOwnerId='', businessProfiles={}, verifiedBusinessProfiles={};
 const bucket='listing-images';
 const drawer=$('sideDrawer'),backdrop=$('drawerBackdrop');
 function closeSidebar(){drawer.classList.remove('open','account-mode');backdrop.classList.remove('open');$('drawerAccountView').classList.add('hidden');document.body.style.overflow=''}
@@ -417,7 +438,7 @@ function runComprehensiveSearch(){activeCategory='';activeOwnerId='';$('shopView
 $('searchBtn').addEventListener('click',runComprehensiveSearch);$('q').addEventListener('keydown',e=>{if(e.key==='Enter')runComprehensiveSearch()});$('city').addEventListener('change',applyFilter);
 document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeCategory=b.dataset.cat;applyFilter();closeSidebar();$('listings').scrollIntoView({behavior:'smooth',block:'start'})}));
 function openDirectory(){activeCategory='';activeOwnerId='';$('shopViewBar').classList.add('hidden');$('shopViewTitle').textContent='';document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('active'));$('q').value='';$('city').value='';applyFilter();closeSidebar();$('listings').scrollIntoView({behavior:'smooth',block:'start'})}
-function openShop(ownerId){if(!ownerId)return;activeOwnerId=ownerId;const shopName=businessProfiles[ownerId]?.business_name||allListings.find(x=>x.owner_id===ownerId)?.name||'المحل';$('shopViewTitle').textContent='إعلانات: '+shopName;$('shopViewBar').classList.remove('hidden');$('q').value='';$('city').value='';activeCategory='';document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('active'));applyFilter();$('listings').scrollIntoView({behavior:'smooth',block:'start'})}
+function openShop(ownerId){if(!ownerId)return;activeOwnerId=ownerId;const shopName=verifiedBusinessProfiles[ownerId]?.business_name||businessProfiles[ownerId]?.business_name||allListings.find(x=>x.owner_id===ownerId)?.name||'المحل';$('shopViewTitle').textContent='إعلانات: '+shopName;$('shopViewBar').classList.remove('hidden');$('q').value='';$('city').value='';activeCategory='';document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('active'));applyFilter();$('listings').scrollIntoView({behavior:'smooth',block:'start'})}
 $('allShopsBtn').addEventListener('click',openDirectory);
 
 $('openAccountSidebar').addEventListener('click',openAccountView);
@@ -427,10 +448,32 @@ document.querySelectorAll('.group').forEach(g=>g.addEventListener('toggle',()=>{
 
 function clearEditor(){editingId=null;editingImageUrls=[];$('listingForm').reset();$('editorTitle').textContent='إضافة إعلان جديد';$('saveListingBtn').textContent='نشر الإعلان';$('cancelEditBtn').classList.add('hidden');$('listingStatus').style.display='none'}
 $('cancelEditBtn').addEventListener('click',()=>{clearEditor();showOwnerPanel('home')});
-function showOwnerPanel(which='home'){if(!user)return;['account','editor','myListings','adminPanel'].forEach(id=>$(id).classList.add('hidden'));if(which==='account')$('account').classList.remove('hidden');if(which==='editor')$('editor').classList.remove('hidden');if(which==='listings')$('myListings').classList.remove('hidden');if(which==='admin'&&isAdmin)$('adminPanel').classList.remove('hidden');if(which!=='home')$(which==='listings'?'myListings':which==='admin'?'adminPanel':which).scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});}
+function showOwnerPanel(which='home'){if(!user)return;['account','editor','myListings','adminPanel','claimPanel'].forEach(id=>$(id).classList.add('hidden'));if(which==='account')$('account').classList.remove('hidden');if(which==='editor')$('editor').classList.remove('hidden');if(which==='listings')$('myListings').classList.remove('hidden');if(which==='claim')$('claimPanel').classList.remove('hidden');if(which==='admin'&&isAdmin)$('adminPanel').classList.remove('hidden');if(which!=='home')$(which==='listings'?'myListings':which==='admin'?'adminPanel':which==='claim'?'claimPanel':which).scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});}
 /* عناصر الحساب موجودة ضمن القائمة الجانبية الموحدة */
-$('menuAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});$('menuMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('menuAdmin').addEventListener('click',()=>{closeSidebar();showOwnerPanel('admin')});
+$('menuAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});$('menuMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('menuClaimBusiness').addEventListener('click',async()=>{closeSidebar();$('drawerAccountView').classList.remove('hidden');showOwnerPanel('claim');await loadMyClaimRequests()});$('menuAdmin').addEventListener('click',()=>{closeSidebar();showOwnerPanel('admin')});
 $('welcomeMyListings').addEventListener('click',()=>{closeSidebar();showOwnerPanel('listings')});$('welcomeAddListing').addEventListener('click',()=>{closeSidebar();clearEditor();showOwnerPanel('editor')});
+
+function showClaimStatus(message,error=false){const el=$('claimStatus');el.classList.remove('hidden');status(el,message,error)}
+async function loadMyClaimRequests(){
+ if(!user)return;
+ const host=$('myClaimRequests');host.replaceChildren();
+ const {data,error}=await supabase.from('business_claim_requests').select('id,business_name,governorate,area,status,created_at,admin_notes').eq('requester_id',user.id).order('created_at',{ascending:false}).limit(50);
+ if(error){host.append(textEl('p','تعذر تحميل طلباتك: '+error.message));return}
+ if(!data?.length){host.append(textEl('p','لم ترسل أي طلب ملكية بعد.'));return}
+ const labels={pending:'قيد المراجعة',needs_info:'نحتاج معلومات إضافية',approved:'تم التحقق من الملكية',rejected:'مرفوض'};
+ data.forEach(req=>{const row=document.createElement('div');row.className='dashboard-item';const info=document.createElement('div');info.append(textEl('b',req.business_name),textEl('p',[req.governorate,req.area].filter(Boolean).join(' — ')),textEl('p','الحالة: '+(labels[req.status]||req.status)));if(req.admin_notes)info.append(textEl('p','ملاحظة الإدارة: '+req.admin_notes));row.append(info);host.append(row)});
+}
+$('businessClaimForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!user){showClaimStatus('سجّل الدخول أولاً لإرسال طلب الملكية.',true);return}
+ const btn=$('submitBusinessClaim');btn.disabled=true;btn.textContent='جارٍ إرسال الطلب...';
+ const row={requester_id:user.id,business_name:$('claimBusinessName').value.trim(),governorate:$('claimGovernorate').value,area:$('claimArea').value.trim()||null,business_phone:$('claimPhone').value.trim()||null,evidence_url:$('claimEvidenceUrl').value.trim()||null,proof_details:$('claimProofDetails').value.trim()};
+ const {error}=await supabase.from('business_claim_requests').insert(row);
+ btn.disabled=false;btn.textContent='إرسال طلب المراجعة';
+ if(error){showClaimStatus('تعذر إرسال الطلب: '+error.message,true);return}
+ $('businessClaimForm').reset();showClaimStatus('وصل طلبك. سيبقى خاصاً حتى يراجعه فريق دليل سوريا، ولن تُنشر المنشأة تلقائياً.');await loadMyClaimRequests();
+});
+
 async function loadBusinessProfile(){
  if(!user)return;
  const {data,error}=await supabase.from('business_profiles').select('user_id,business_name').eq('user_id',user.id).maybeSingle();
@@ -541,11 +584,12 @@ $('listingForm').addEventListener('submit',async e=>{
 function renderCard(item){
  const card=document.createElement('article');card.className='listing'+(item.is_featured?' featured':'');card.dataset.cat=item.category||'';card.dataset.city=item.governorate||'';card.dataset.owner=item.owner_id||'';
  // فهرس البحث الشامل: اسم المحل والإعلان والقسم والموقع والتواصل والوصف
- const shopSearchName=businessProfiles[item.owner_id]?.business_name||'';card.dataset.search=[item.name,shopSearchName,item.category,item.governorate,item.area,item.address,item.description,item.website_url,item.phone,item.whatsapp].filter(Boolean).join(' ').toLocaleLowerCase('ar');
+ const shopSearchName=verifiedBusinessProfiles[item.owner_id]?.business_name||businessProfiles[item.owner_id]?.business_name||'';card.dataset.search=[item.name,shopSearchName,item.category,item.governorate,item.area,item.address,item.description,item.website_url,item.phone,item.whatsapp].filter(Boolean).join(' ').toLocaleLowerCase('ar');
  if(item.image_urls?.length){const img=document.createElement('img');img.className='listing-img';img.src=item.image_urls[0];img.alt=item.name;img.loading='lazy';card.append(img)}
  const tag=textEl('span',item.is_featured?'★ إعلان مميز':item.category||'خدمات','tag');card.append(tag);
- const shopName=businessProfiles[item.owner_id]?.business_name||item.name;
+ const shopName=verifiedBusinessProfiles[item.owner_id]?.business_name||businessProfiles[item.owner_id]?.business_name||item.name;
  const shopLink=textEl('button','🏪 '+shopName+' — عرض إعلانات المحل','shop-link');shopLink.type='button';shopLink.addEventListener('click',()=>openShop(item.owner_id));card.append(shopLink);
+ if(verifiedBusinessProfiles[item.owner_id])card.append(textEl('span','✓ منشأة تم التحقق من ملكيتها','tag verified-tag'));
  card.append(textEl('h3',item.name));
  card.append(textEl('p',item.description||'لا يوجد وصف مضاف.'));
  card.append(textEl('div','📍 '+[item.governorate,item.area,item.address].filter(Boolean).join(' — '),'location'));
@@ -560,9 +604,9 @@ function renderCard(item){
 async function loadPublicListings(){
  const {data,error}=await supabase.from('listings').select('id,name,category,governorate,area,address,phone,whatsapp,website_url,description,image_urls,is_featured,created_at,owner_id').eq('status','active').order('is_featured',{ascending:false}).order('created_at',{ascending:false}).limit(1000);
  if(error){const message=textEl('div','تعذر تحميل الإعلانات حالياً. يرجى المحاولة لاحقاً.','empty');message.style.display='block';$('cards').replaceChildren(message);return}
- allListings=data||[];businessProfiles={};
+ allListings=data||[];businessProfiles={};verifiedBusinessProfiles={};
  const ownerIds=[...new Set(allListings.map(x=>x.owner_id).filter(Boolean))];
- if(ownerIds.length){const profiles=await supabase.from('business_profiles').select('user_id,business_name').in('user_id',ownerIds);if(!profiles.error)(profiles.data||[]).forEach(p=>businessProfiles[p.user_id]=p);}
+ if(ownerIds.length){const [profiles,verified]=await Promise.all([supabase.from('business_profiles').select('user_id,business_name').in('user_id',ownerIds),supabase.from('verified_business_profiles').select('user_id,business_name,governorate,area,verified_at').in('user_id',ownerIds)]);if(!profiles.error)(profiles.data||[]).forEach(p=>businessProfiles[p.user_id]=p);if(!verified.error)(verified.data||[]).forEach(p=>verifiedBusinessProfiles[p.user_id]=p);}
  $('cards').replaceChildren();
  const emptyState=document.createElement('div');emptyState.id='empty';emptyState.className='empty';emptyState.textContent='ما لقينا نتائج مطابقة. جرّب كلمة أو محافظة ثانية.';$('cards').append(emptyState);
  allListings.forEach(x=>$('cards').append(renderCard(x)));
@@ -617,9 +661,10 @@ async function reportListing(id){
  if(error){alert('تعذر إرسال البلاغ: '+error.message);return}alert('تم إرسال البلاغ، شكراً لمساعدتك.');
 }
 async function loadAdmin(){
- const [{data:listings,error:e1},{data:reports,error:e2}] = await Promise.all([
+ const [{data:listings,error:e1},{data:reports,error:e2},{data:claims,error:e3}] = await Promise.all([
   supabase.from('listings').select('id,name,category,governorate,status,is_featured').order('created_at',{ascending:false}).limit(100),
-  supabase.from('listing_reports').select('id,listing_id,reason,created_at').eq('resolved',false).order('created_at',{ascending:false}).limit(100)
+  supabase.from('listing_reports').select('id,listing_id,reason,created_at').eq('resolved',false).order('created_at',{ascending:false}).limit(100),
+  supabase.from('business_claim_requests').select('id,requester_id,business_name,governorate,area,business_phone,evidence_url,proof_details,created_at,status').in('status',['pending','needs_info']).order('created_at',{ascending:true}).limit(100)
  ]);
  const lh=$('adminListings');lh.replaceChildren();
  if(e1)lh.append(textEl('p','خطأ: '+e1.message));else (listings||[]).forEach(item=>{
@@ -639,6 +684,30 @@ async function loadAdmin(){
   const actions=document.createElement('div');actions.className='actions';const approve=textEl('button','موافقة بعد التحقق من الدفع','primary small');approve.addEventListener('click',async()=>{if(!confirm('تأكدت من استلام المبلغ خارج الموقع؟ عند الموافقة سيبدأ التمييز.'))return;approve.disabled=true;const {error}=await supabase.rpc('approve_promotion_request',{p_request_id:req.id});approve.disabled=false;if(error){status($('adminStatus'),'تعذرت الموافقة: '+error.message,true);return}await loadAdmin();await loadMyListings();await loadPublicListings()});
   const reject=textEl('button','رفض الطلب','danger small');reject.addEventListener('click',async()=>{if(!confirm('تأكيد رفض طلب التمييز؟'))return;reject.disabled=true;const {error}=await supabase.rpc('reject_promotion_request',{p_request_id:req.id});reject.disabled=false;if(error){status($('adminStatus'),'تعذر رفض الطلب: '+error.message,true);return}await loadAdmin()});actions.append(approve,reject);row.append(info,actions);ph.append(row);
  }
+ const ch=$('businessClaimRequests');ch.replaceChildren();
+ if(e3)ch.append(textEl('p','تعذر تحميل طلبات إثبات الملكية: '+e3.message));
+ else if(!claims?.length)ch.append(textEl('p','لا توجد طلبات إثبات ملكية معلّقة.'));
+ else claims.forEach(req=>{
+  const row=document.createElement('div');row.className='dashboard-item';
+  const info=document.createElement('div');
+  info.append(textEl('b',req.business_name),textEl('p',[req.governorate,req.area,req.business_phone].filter(Boolean).join(' — ')),textEl('p','صاحب الطلب: '+req.requester_id),textEl('p','التفاصيل: '+req.proof_details),textEl('p','الرابط: '+(req.evidence_url||'غير مرفق')),textEl('p','تاريخ الطلب: '+new Date(req.created_at).toLocaleString('ar-SY')));
+  const actions=document.createElement('div');actions.className='actions';
+  const approve=textEl('button','تأكيد الملكية','primary small');approve.addEventListener('click',async()=>{
+   if(!confirm('هل تحققت من هوية صاحب الطلب وعلاقته بالمنشأة من مصدر موثوق؟'))return;
+   approve.disabled=true;
+   const {error}=await supabase.rpc('approve_business_claim_request',{p_request_id:req.id});
+   approve.disabled=false;
+   if(error){status($('adminStatus'),'تعذر تأكيد الملكية: '+error.message,true);return}
+   await loadAdmin();await loadPublicListings();status($('adminStatus'),'تم تأكيد ملكية المنشأة وإظهار شارة التحقق.');
+  });
+  const reject=textEl('button','رفض الطلب','danger small');reject.addEventListener('click',async()=>{
+   const note=prompt('سبب الرفض أو المعلومات الناقصة (اختياري):')||'';
+   reject.disabled=true;const now=new Date().toISOString();
+   const {error}=await supabase.from('business_claim_requests').update({status:'rejected',reviewed_by:user.id,reviewed_at:now,updated_at:now,admin_notes:note.slice(0,1000)}).eq('id',req.id);
+   reject.disabled=false;if(error){status($('adminStatus'),'تعذر تحديث الطلب: '+error.message,true);return}await loadAdmin();
+  });
+  actions.append(approve,reject);row.append(info,actions);ch.append(row);
+ });
  const rh=$('reportsList');rh.replaceChildren();
  if(e2)rh.append(textEl('p','خطأ: '+e2.message));else if(!reports?.length)rh.append(textEl('p','لا توجد بلاغات جديدة.'));
  else reports.forEach(r=>{
