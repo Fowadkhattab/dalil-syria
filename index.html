@@ -438,7 +438,7 @@ function runComprehensiveSearch(){activeCategory='';activeOwnerId='';$('shopView
 $('searchBtn').addEventListener('click',runComprehensiveSearch);$('q').addEventListener('keydown',e=>{if(e.key==='Enter')runComprehensiveSearch()});$('city').addEventListener('change',applyFilter);
 document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeCategory=b.dataset.cat;applyFilter();closeSidebar();$('listings').scrollIntoView({behavior:'smooth',block:'start'})}));
 function openDirectory(){activeCategory='';activeOwnerId='';$('shopViewBar').classList.add('hidden');$('shopViewTitle').textContent='';document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('active'));$('q').value='';$('city').value='';applyFilter();closeSidebar();$('listings').scrollIntoView({behavior:'smooth',block:'start'})}
-function openShop(ownerId){if(!ownerId)return;activeOwnerId=ownerId;const shopName=businessProfiles[ownerId]?.business_name||allListings.find(x=>x.owner_id===ownerId)?.name||'المحل';$('shopViewTitle').textContent='إعلانات: '+shopName;$('shopViewBar').classList.remove('hidden');$('q').value='';$('city').value='';activeCategory='';document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('active'));applyFilter();$('listings').scrollIntoView({behavior:'smooth',block:'start'})}
+function openShop(ownerId){if(!ownerId)return;activeOwnerId=ownerId;const shopName=verifiedBusinessProfiles[ownerId]?.business_name||businessProfiles[ownerId]?.business_name||allListings.find(x=>x.owner_id===ownerId)?.name||'المحل';$('shopViewTitle').textContent='إعلانات: '+shopName;$('shopViewBar').classList.remove('hidden');$('q').value='';$('city').value='';activeCategory='';document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('active'));applyFilter();$('listings').scrollIntoView({behavior:'smooth',block:'start'})}
 $('allShopsBtn').addEventListener('click',openDirectory);
 
 $('openAccountSidebar').addEventListener('click',openAccountView);
@@ -694,12 +694,9 @@ async function loadAdmin(){
   const approve=textEl('button','تأكيد الملكية','primary small');approve.addEventListener('click',async()=>{
    if(!confirm('هل تحققت من هوية صاحب الطلب وعلاقته بالمنشأة من مصدر موثوق؟'))return;
    approve.disabled=true;
-   const now=new Date().toISOString();
-   const {error:verifyError}=await supabase.from('verified_business_profiles').upsert({user_id:req.requester_id,business_name:req.business_name,governorate:req.governorate,area:req.area||null,verified_by:user.id,verified_at:now},{onConflict:'user_id'});
-   if(verifyError){approve.disabled=false;status($('adminStatus'),'تعذر تسجيل التحقق: '+verifyError.message,true);return}
-   const {error:updateError}=await supabase.from('business_claim_requests').update({status:'approved',reviewed_by:user.id,reviewed_at:now,updated_at:now,admin_notes:'تم التحقق من الملكية.'}).eq('id',req.id);
+   const {error}=await supabase.rpc('approve_business_claim_request',{p_request_id:req.id});
    approve.disabled=false;
-   if(updateError){status($('adminStatus'),'سُجل ملف التحقق لكن تعذر تحديث الطلب: '+updateError.message,true);return}
+   if(error){status($('adminStatus'),'تعذر تأكيد الملكية: '+error.message,true);return}
    await loadAdmin();await loadPublicListings();status($('adminStatus'),'تم تأكيد ملكية المنشأة وإظهار شارة التحقق.');
   });
   const reject=textEl('button','رفض الطلب','danger small');reject.addEventListener('click',async()=>{
